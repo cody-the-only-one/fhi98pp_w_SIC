@@ -17,6 +17,10 @@ async function api(path, opts) {
   return data;
 }
 
+function flash(msg) {
+  $("#status").innerHTML = `<div class="errbox">${esc(msg)}</div>`;
+}
+
 /* ---------------- tabs ---------------- */
 document.querySelectorAll("nav button").forEach(b =>
   b.addEventListener("click", () => {
@@ -71,6 +75,41 @@ async function initForm() {
   $("#help_xc").innerHTML = XCINFO.notes.xc + builtinTableHtml();
   $("#help_sic").innerHTML = XCINFO.sic_help;
   $("#help_units").innerHTML = XCINFO.notes.units;
+
+  /* LibXC functional browser (catalog from libxc.gitlab.io, LDA/GGA only,
+     filtered to the locally installed LibXC) */
+  try {
+    const lx = await api("/api/libxc");
+    const byName = new Map(lx.map(e => [e.name.toLowerCase(), e]));
+    const kindName = k => k === "x" ? "exchange" : k === "c" ? "correlation" : "exchange-correlation";
+    const fill = (id, arr) => {
+      document.getElementById(id).innerHTML = arr.map(e =>
+        `<option value="${esc(e.name)}" label="${e.id} · ${e.family} ${kindName(e.kind)} — ${esc(e.desc)}"></option>`).join("");
+    };
+    fill("dl_x", lx.filter(e => e.kind === "x"));
+    fill("dl_c", lx.filter(e => e.kind === "c"));
+    fill("dl_one", lx.filter(e => e.kind === "xc"));
+    $("#libxc_count").textContent = `— ${lx.length} LDA/GGA functionals loaded from libxc.gitlab.io`;
+    const pick = inp => {
+      const e = byName.get(inp.value.trim().toLowerCase());
+      inp.classList.toggle("badinput", !e);
+      return e;
+    };
+    $("#btn_xcpair").addEventListener("click", () => {
+      const x = pick($("#f_xc_x")), c = pick($("#f_xc_c"));
+      if (!x || !c) { flash("Pick a valid exchange and correlation functional from the LibXC dropdowns (select the entry — the exact name is required)."); return; }
+      $("#f_iexc").value = `${x.name}+${c.name}`;
+      $("#f_builtin").value = "";
+    });
+    $("#btn_xcone").addEventListener("click", () => {
+      const e = pick($("#f_xc_one"));
+      if (!e) { flash("Pick a valid combined X+C functional from the LibXC dropdown."); return; }
+      $("#f_iexc").value = e.name;
+      $("#f_builtin").value = "";
+    });
+  } catch (err) {
+    $("#libxc_count").textContent = "— catalog unavailable (run webapp/build_libxc_catalog.py)";
+  }
   $("#gen_notes").innerHTML = `
     <p><b>Hamann</b> PPs build the pseudo-wavefunction regionwise (flat deep
     inside r<sub>c</sub>); they are robust but need larger matching radii.

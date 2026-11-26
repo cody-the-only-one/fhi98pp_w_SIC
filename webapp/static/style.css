@@ -28,6 +28,13 @@ input[type=text], input[type=number], select {
   width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px;
   font-size: 14px; background: #fff; color: var(--ink); }
 input[type=checkbox] { margin-right: 6px; }
+input.badinput { border-color: var(--bad); background: #fdf0ee; }
+/* keep the angular-momentum / quantum-number columns readable */
+table.states th:nth-child(2), table.states td:nth-child(2) { width: 58px; }
+table.states th:nth-child(3), table.states td:nth-child(3) { width: 86px; }
+table.states th:nth-child(4), table.states td:nth-child(4) { width: 96px; }
+table#channels th:nth-child(1), table#channels td:nth-child(1) { width: 78px; }
+table.states select, table#channels select { width: 100%; font-size: 14px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 12px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 12px; }

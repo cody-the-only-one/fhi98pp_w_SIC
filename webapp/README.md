@@ -4,9 +4,14 @@ A Python/Flask **wrapper** around the FHI98PP (Dfhipp) pseudopotential
 package. It provides a browser UI to:
 
 1. pick an element setup (from the bundled `bin/Elements` database or by hand),
-2. choose the exchange–correlation functional — built-in FHI98PP ids **1–11**
-   or any **LibXC 7.0.0** LDA/GGA functional / X+C pair (`GGA_X_RPBE+GGA_C_PBE`,
-   `101+130`, `LDA_XC_TETER93`, …),
+2. choose the exchange–correlation functional — built-in FHI98PP ids **1–11**,
+   LibXC quick-pick chips, free-form LibXC tokens, **or the LibXC functional
+   browser**: searchable pick-lists (HTML datalists) for any LibXC exchange,
+   correlation, or combined X+C LDA/GGA functional; a pair is combined into
+   `GGA_X_RPBE+GGA_C_PBE`-style tokens (the catalog comes from
+   https://libxc.gitlab.io/functionals/, LDA/GGA only, filtered to the
+   locally installed LibXC — regenerate with
+   `python3 build_libxc_catalog.py`),
 3. configure pseudopotential generation (Hamann / Troullier–Martins, cutoff
    radii, NLCC, scalar-relativistic vs non-relativistic),
 4. optionally enable the **self-interaction correction** (Baumeier, Krüger &
@@ -45,6 +50,7 @@ webapp/
   engine.py         input generation, subprocess orchestration, output parsing
   element_db.py     parser/loader for bin/Elements database
   xc_catalog.py     built-in + LibXC functional catalog & help texts
+  build_libxc_catalog.py  regenerates static/libxc_functionals.json from libxc.gitlab.io
   static/index.html single-page UI (Builder / Help / Past runs)
   static/app.js     UI logic + results rendering
   static/charts.js  small dependency-free SVG chart library

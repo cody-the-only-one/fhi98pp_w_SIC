@@ -63,6 +63,21 @@
   <label>xc token written to the .ini file</label>
   <input type="text" id="f_iexc" value="8">
   <div class="chips" id="xc_presets"></div>
+  <label style="margin-top:12px">LibXC functional browser <span class="muted" id="libxc_count"></span></label>
+  <div class="grid2">
+    <div><label>Exchange (X)</label><input type="text" id="f_xc_x" list="dl_x"
+         placeholder="type to search — e.g. RPBE, PBE_SOL, B88"></div>
+    <div><label>Correlation (C)</label><input type="text" id="f_xc_c" list="dl_c"
+         placeholder="type to search — e.g. PBE, LYP, PW92"></div>
+  </div>
+  <button type="button" class="ghost" id="btn_xcpair" style="margin-top:6px">use X + C pair as xc token</button>
+  <div class="grid2" style="margin-top:8px">
+    <div><label>Combined X+C functional</label><input type="text" id="f_xc_one" list="dl_one"
+         placeholder="type to search — e.g. HCTH_93, TETER93"></div>
+    <div style="display:flex;align-items:flex-end">
+      <button type="button" class="ghost" id="btn_xcone">use single functional as xc token</button></div>
+  </div>
+  <datalist id="dl_x"></datalist><datalist id="dl_c"></datalist><datalist id="dl_one"></datalist>
   <div class="why"><details><summary>&#9432; Supported xc options &amp; LibXC syntax</summary>
     <div id="xc_notes">loading…</div></details></div>
 </div>

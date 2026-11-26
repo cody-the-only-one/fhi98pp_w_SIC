@@ -11,6 +11,7 @@ import argparse
 import json
 import re
 import time
+from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_from_directory
 
@@ -55,6 +56,14 @@ def api_xc():
                     "libxc_presets": xc_catalog.LIBXC_PRESETS,
                     "notes": xc_catalog.NOTES,
                     "sic_help": xc_catalog.SIC_HELP})
+
+
+@app.get("/api/libxc")
+def api_libxc():
+    path = Path(__file__).resolve().parent / "static" / "libxc_functionals.json"
+    if not path.exists():
+        abort(501, "libxc catalog missing - run webapp/build_libxc_catalog.py")
+    return jsonify(json.loads(path.read_text()))
 
 
 # ---------------------------------------------------------------------------
