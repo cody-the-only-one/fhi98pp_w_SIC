@@ -1,0 +1,4231 @@
+# ACE/gr parameter file
+#
+#
+@page 5
+@page inout 5
+@link page off
+@with string
+@    string on
+@    string loctype view
+@    string 0.875, 0.660
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 1.0
+@string def "d"
+@with string
+@    string on
+@    string loctype view
+@    string 0.875, 0.410
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 1.0
+@string def "p"
+@with string
+@    string on
+@    string loctype view
+@    string 0.875, 0.160
+@    string linewidth 1
+@    string color 1
+@    string rot 0
+@    string font 4
+@    string just 0
+@    string char size 1.0
+@string def "s"
+@with g0
+@g0 on
+@g0 label off
+@g0 hidden false
+@g0 type xy
+@g0 autoscale type AUTO
+@g0 fixedpoint off
+@g0 fixedpoint type 0
+@g0 fixedpoint xy 0.000000, 0.000000
+@g0 fixedpoint format general general
+@g0 fixedpoint prec 6, 6
+@    default linestyle 1
+@    default linewidth 1
+@    default color 1
+@    default char size 1.000000
+@    default font 2
+@    default font source 0
+@    default symbol size 1.000000
+@    world xmin -2
+@    world xmax 2
+@    world ymin -20
+@    world ymax 20
+@    view xmin 0.200000
+@    view xmax 0.850000
+@    view ymin 0.100000
+@    view ymax 0.350000
+@    title ""
+@    title font 4
+@    title size 1.500000
+@    title color 1
+@    title linewidth 1
+@    subtitle ""
+@    subtitle font 4
+@    subtitle size 1.000000
+@    subtitle color 1
+@    subtitle linewidth 1
+@    s0 type xy
+@    s0 symbol 0
+@    s0 symbol size 1.000000
+@    s0 symbol fill 0
+@    s0 symbol center false
+@    s0 symbol char 0
+@    s0 skip 0
+@    s0 linestyle 1
+@    s0 linewidth 1
+@    s0 color 4
+@    s0 fill 0
+@    s0 fill with color
+@    s0 fill color 0
+@    s0 fill pattern 0
+@    s0 errorbar type BOTH
+@    s0 errorbar length 1.000000
+@    s0 errorbar linewidth 1
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser on
+@    s0 errorbar riser linewidth 1
+@    s0 errorbar riser linestyle 1
+@    s0 xyz 0.000000, 0.000000
+@    s0 comment "xv.ncpp.lder"
+@    s1 type xy
+@    s1 symbol 0
+@    s1 symbol size 1.000000
+@    s1 symbol fill 0
+@    s1 symbol center false
+@    s1 symbol char 0
+@    s1 skip 0
+@    s1 linestyle 3
+@    s1 linewidth 1
+@    s1 color 2
+@    s1 fill 0
+@    s1 fill with color
+@    s1 fill color 0
+@    s1 fill pattern 0
+@    s1 errorbar type BOTH
+@    s1 errorbar length 1.000000
+@    s1 errorbar linewidth 1
+@    s1 errorbar linestyle 1
+@    s1 errorbar riser on
+@    s1 errorbar riser linewidth 1
+@    s1 errorbar riser linestyle 1
+@    s1 xyz 0.000000, 0.000000
+@    s1 comment "xv.ncpp.lder"
+@    s2 type xy
+@    s2 symbol 0
+@    s2 symbol size 1.000000
+@    s2 symbol fill 0
+@    s2 symbol center false
+@    s2 symbol char 0
+@    s2 skip 0
+@    s2 linestyle 5
+@    s2 linewidth 1
+@    s2 color 1
+@    s2 fill 0
+@    s2 fill with color
+@    s2 fill color 0
+@    s2 fill pattern 0
+@    s2 errorbar type BOTH
+@    s2 errorbar length 1.000000
+@    s2 errorbar linewidth 1
+@    s2 errorbar linestyle 1
+@    s2 errorbar riser on
+@    s2 errorbar riser linewidth 1
+@    s2 errorbar riser linestyle 1
+@    s2 xyz 0.000000, 0.000000
+@    s2 comment "xv.ncpp.lder"
+@    s3 type xy
+@    s3 symbol 7
+@    s3 symbol size 1.000000
+@    s3 symbol fill 1
+@    s3 symbol center false
+@    s3 symbol char 0
+@    s3 skip 0
+@    s3 linestyle 1
+@    s3 linewidth 0
+@    s3 color 1
+@    s3 fill 0
+@    s3 fill with color
+@    s3 fill color 0
+@    s3 fill pattern 0
+@    s3 errorbar type BOTH
+@    s3 errorbar length 1.000000
+@    s3 errorbar linewidth 1
+@    s3 errorbar linestyle 1
+@    s3 errorbar riser on
+@    s3 errorbar riser linewidth 1
+@    s3 errorbar riser linestyle 1
+@    s3 xyz 0.000000, 0.000000
+@    s3 comment "xv.ncpp.lder"
+@    xaxis  tick on
+@    xaxis  tick major 1
+@    xaxis  tick minor 1
+@    xaxis  tick offsetx 0.000000
+@    xaxis  tick offsety 0.000000
+@    xaxis  tick alt off
+@    xaxis  tick min 0
+@    xaxis  tick max 1
+@    xaxis  label "\6E \4(hartree)"
+@    xaxis  label layout para
+@    xaxis  label place auto
+@    xaxis  label char size 1.000000
+@    xaxis  label font 4
+@    xaxis  label color 1
+@    xaxis  label linewidth 1
+@    xaxis  ticklabel on
+@    xaxis  ticklabel type auto
+@    xaxis  ticklabel prec 1
+@    xaxis  ticklabel format decimal
+@    xaxis  ticklabel layout horizontal
+@    xaxis  ticklabel skip 0
+@    xaxis  ticklabel stagger 0
+@    xaxis  ticklabel op bottom
+@    xaxis  ticklabel sign normal
+@    xaxis  ticklabel start type auto
+@    xaxis  ticklabel start 0.000000
+@    xaxis  ticklabel stop type auto
+@    xaxis  ticklabel stop 0.000000
+@    xaxis  ticklabel char size 1.000000
+@    xaxis  ticklabel font 4
+@    xaxis  ticklabel color 1
+@    xaxis  ticklabel linewidth 1
+@    xaxis  tick major on
+@    xaxis  tick minor on
+@    xaxis  tick default 6
+@    xaxis  tick in
+@    xaxis  tick major color 1
+@    xaxis  tick major linewidth 1
+@    xaxis  tick major linestyle 1
+@    xaxis  tick minor color 1
+@    xaxis  tick minor linewidth 1
+@    xaxis  tick minor linestyle 1
+@    xaxis  tick log off
+@    xaxis  tick size 0.700000
+@    xaxis  tick minor size 0.500000
+@    xaxis  bar off
+@    xaxis  bar color 1
+@    xaxis  bar linestyle 1
+@    xaxis  bar linewidth 1
+@    xaxis  tick major grid off
+@    xaxis  tick minor grid off
+@    xaxis  tick op both
+@    xaxis  tick type auto
+@    xaxis  tick spec 0
+@    yaxis  tick on
+@    yaxis  tick major 10
+@    yaxis  tick minor 10
+@    yaxis  tick offsetx 0.000000
+@    yaxis  tick offsety 0.000000
+@    yaxis  tick alt off
+@    yaxis  tick min 0
+@    yaxis  tick max 1
+@    yaxis  label ""
+@    yaxis  label layout para
+@    yaxis  label place auto
+@    yaxis  label char size 1.000000
+@    yaxis  label font 4
+@    yaxis  label color 1
+@    yaxis  label linewidth 1
+@    yaxis  ticklabel on
+@    yaxis  ticklabel type spec
+@    yaxis  ticklabel prec 0
+@    yaxis  ticklabel format decimal
+@    yaxis  ticklabel layout horizontal
+@    yaxis  ticklabel skip 0
+@    yaxis  ticklabel stagger 0
+@    yaxis  ticklabel op left
+@    yaxis  ticklabel sign normal
+@    yaxis  ticklabel start type auto
+@    yaxis  ticklabel start 0.000000
+@    yaxis  ticklabel stop type auto
+@    yaxis  ticklabel stop 0.000000
+@    yaxis  ticklabel char size 1.000000
+@    yaxis  ticklabel font 4
+@    yaxis  ticklabel color 1
+@    yaxis  ticklabel linewidth 1
+@    yaxis  tick major on
+@    yaxis  tick minor on
+@    yaxis  tick default 6
+@    yaxis  tick in
+@    yaxis  tick major color 1
+@    yaxis  tick major linewidth 1
+@    yaxis  tick major linestyle 1
+@    yaxis  tick minor color 1
+@    yaxis  tick minor linewidth 1
+@    yaxis  tick minor linestyle 1
+@    yaxis  tick log off
+@    yaxis  tick size 0.700000
+@    yaxis  tick minor size 0.500000
+@    yaxis  bar off
+@    yaxis  bar color 1
+@    yaxis  bar linestyle 1
+@    yaxis  bar linewidth 1
+@    yaxis  tick major grid off
+@    yaxis  tick minor grid off
+@    yaxis  tick op both
+@    yaxis  tick type spec
+@    yaxis  tick spec 3
+@    yaxis  tick 0, 10
+@    yaxis  ticklabel 0, " 10.0"
+@    yaxis  tick 1, 0
+@    yaxis  ticklabel 1, "    0.0"
+@    yaxis  tick 2, -10
+@    yaxis  ticklabel 2, "-10.0"
+@    altxaxis  tick on
+@    altxaxis  tick major 0.5
+@    altxaxis  tick minor 0.25
+@    altxaxis  tick offsetx 0.000000
+@    altxaxis  tick offsety 0.000000
+@    altxaxis  tick alt off
+@    altxaxis  tick min 0
+@    altxaxis  tick max 1
+@    altxaxis  label ""
+@    altxaxis  label layout para
+@    altxaxis  label place auto
+@    altxaxis  label char size 1.000000
+@    altxaxis  label font 4
+@    altxaxis  label color 1
+@    altxaxis  label linewidth 1
+@    altxaxis  ticklabel off
+@    altxaxis  ticklabel type auto
+@    altxaxis  ticklabel prec 1
+@    altxaxis  ticklabel format decimal
+@    altxaxis  ticklabel layout horizontal
+@    altxaxis  ticklabel skip 0
+@    altxaxis  ticklabel stagger 0
+@    altxaxis  ticklabel op bottom
+@    altxaxis  ticklabel sign normal
+@    altxaxis  ticklabel start type auto
+@    altxaxis  ticklabel start 0.000000
+@    altxaxis  ticklabel stop type auto
+@    altxaxis  ticklabel stop 0.000000
+@    altxaxis  ticklabel char size 1.000000
+@    altxaxis  ticklabel font 4
+@    altxaxis  ticklabel color 1
+@    altxaxis  ticklabel linewidth 1
+@    altxaxis  tick major off
+@    altxaxis  tick minor on
+@    altxaxis  tick default 6
+@    altxaxis  tick in
+@    altxaxis  tick major color 1
+@    altxaxis  tick major linewidth 1
+@    altxaxis  tick major linestyle 1
+@    altxaxis  tick minor color 1
+@    altxaxis  tick minor linewidth 1
+@    altxaxis  tick minor linestyle 1
+@    altxaxis  tick log off
+@    altxaxis  tick size 1.000000
+@    altxaxis  tick minor size 0.500000
+@    altxaxis  bar off
+@    altxaxis  bar color 1
+@    altxaxis  bar linestyle 1
+@    altxaxis  bar linewidth 1
+@    altxaxis  tick major grid off
+@    altxaxis  tick minor grid off
+@    altxaxis  tick op both
+@    altxaxis  tick type auto
+@    altxaxis  tick spec 0
+@    altyaxis  tick on
+@    altyaxis  tick major 0.5
+@    altyaxis  tick minor 0.25
+@    altyaxis  tick offsetx 0.000000
+@    altyaxis  tick offsety 0.000000
+@    altyaxis  tick alt off
+@    altyaxis  tick min 0
+@    altyaxis  tick max 1
+@    altyaxis  label ""
+@    altyaxis  label layout para
+@    altyaxis  label place auto
+@    altyaxis  label char size 1.000000
+@    altyaxis  label font 4
+@    altyaxis  label color 1
+@    altyaxis  label linewidth 1
+@    altyaxis  ticklabel off
+@    altyaxis  ticklabel type auto
+@    altyaxis  ticklabel prec 0
+@    altyaxis  ticklabel format decimal
+@    altyaxis  ticklabel layout horizontal
+@    altyaxis  ticklabel skip 0
+@    altyaxis  ticklabel stagger 0
+@    altyaxis  ticklabel op left
+@    altyaxis  ticklabel sign normal
+@    altyaxis  ticklabel start type auto
+@    altyaxis  ticklabel start 0.000000
+@    altyaxis  ticklabel stop type auto
+@    altyaxis  ticklabel stop 0.000000
+@    altyaxis  ticklabel char size 1.000000
+@    altyaxis  ticklabel font 4
+@    altyaxis  ticklabel color 1
+@    altyaxis  ticklabel linewidth 1
+@    altyaxis  tick major off
+@    altyaxis  tick minor on
+@    altyaxis  tick default 6
+@    altyaxis  tick in
+@    altyaxis  tick major color 1
+@    altyaxis  tick major linewidth 1
+@    altyaxis  tick major linestyle 1
+@    altyaxis  tick minor color 1
+@    altyaxis  tick minor linewidth 1
+@    altyaxis  tick minor linestyle 1
+@    altyaxis  tick log off
+@    altyaxis  tick size 1.000000
+@    altyaxis  tick minor size 0.500000
+@    altyaxis  bar off
+@    altyaxis  bar color 1
+@    altyaxis  bar linestyle 1
+@    altyaxis  bar linewidth 1
+@    altyaxis  tick major grid off
+@    altyaxis  tick minor grid off
+@    altyaxis  tick op both
+@    altyaxis  tick type auto
+@    altyaxis  tick spec 0
+@    zeroxaxis  tick on
+@    zeroxaxis  tick major 0.5
+@    zeroxaxis  tick minor 0.25
+@    zeroxaxis  tick offsetx 0.000000
+@    zeroxaxis  tick offsety 0.000000
+@    zeroxaxis  tick alt off
+@    zeroxaxis  tick min 0
+@    zeroxaxis  tick max 1
+@    zeroxaxis  label ""
+@    zeroxaxis  label layout para
+@    zeroxaxis  label place auto
+@    zeroxaxis  label char size 1.000000
+@    zeroxaxis  label font 4
+@    zeroxaxis  label color 1
+@    zeroxaxis  label linewidth 1
+@    zeroxaxis  ticklabel off
+@    zeroxaxis  ticklabel type auto
+@    zeroxaxis  ticklabel prec 1
+@    zeroxaxis  ticklabel format decimal
+@    zeroxaxis  ticklabel layout horizontal
+@    zeroxaxis  ticklabel skip 0
+@    zeroxaxis  ticklabel stagger 0
+@    zeroxaxis  ticklabel op bottom
+@    zeroxaxis  ticklabel sign normal
+@    zeroxaxis  ticklabel start type auto
+@    zeroxaxis  ticklabel start 0.000000
+@    zeroxaxis  ticklabel stop type auto
+@    zeroxaxis  ticklabel stop 0.000000
+@    zeroxaxis  ticklabel char size 1.000000
+@    zeroxaxis  ticklabel font 4
+@    zeroxaxis  ticklabel color 1
+@    zeroxaxis  ticklabel linewidth 1
+@    zeroxaxis  tick major off
+@    zeroxaxis  tick minor on
+@    zeroxaxis  tick default 6
+@    zeroxaxis  tick in
+@    zeroxaxis  tick major color 1
+@    zeroxaxis  tick major linewidth 1
+@    zeroxaxis  tick major linestyle 1
+@    zeroxaxis  tick minor color 1
+@    zeroxaxis  tick minor linewidth 1
+@    zeroxaxis  tick minor linestyle 1
+@    zeroxaxis  tick log off
+@    zeroxaxis  tick size 1.000000
+@    zeroxaxis  tick minor size 0.500000
+@    zeroxaxis  bar off
+@    zeroxaxis  bar color 1
+@    zeroxaxis  bar linestyle 1
+@    zeroxaxis  bar linewidth 1
+@    zeroxaxis  tick major grid off
+@    zeroxaxis  tick minor grid off
+@    zeroxaxis  tick op both
+@    zeroxaxis  tick type auto
+@    zeroxaxis  tick spec 0
+@    zeroyaxis  tick on
+@    zeroyaxis  tick major 0.5
+@    zeroyaxis  tick minor 0.25
+@    zeroyaxis  tick offsetx 0.000000
+@    zeroyaxis  tick offsety 0.000000
+@    zeroyaxis  tick alt off
+@    zeroyaxis  tick min 0
+@    zeroyaxis  tick max 1
+@    zeroyaxis  label ""
+@    zeroyaxis  label layout para
+@    zeroyaxis  label place auto
+@    zeroyaxis  label char size 1.000000
+@    zeroyaxis  label font 4
+@    zeroyaxis  label color 1
+@    zeroyaxis  label linewidth 1
+@    zeroyaxis  ticklabel off
+@    zeroyaxis  ticklabel type auto
+@    zeroyaxis  ticklabel prec 0
+@    zeroyaxis  ticklabel format decimal
+@    zeroyaxis  ticklabel layout horizontal
+@    zeroyaxis  ticklabel skip 0
+@    zeroyaxis  ticklabel stagger 0
+@    zeroyaxis  ticklabel op left
+@    zeroyaxis  ticklabel sign normal
+@    zeroyaxis  ticklabel start type auto
+@    zeroyaxis  ticklabel start 0.000000
+@    zeroyaxis  ticklabel stop type auto
+@    zeroyaxis  ticklabel stop 0.000000
+@    zeroyaxis  ticklabel char size 1.000000
+@    zeroyaxis  ticklabel font 4
+@    zeroyaxis  ticklabel color 1
+@    zeroyaxis  ticklabel linewidth 1
+@    zeroyaxis  tick major off
+@    zeroyaxis  tick minor on
+@    zeroyaxis  tick default 6
+@    zeroyaxis  tick in
+@    zeroyaxis  tick major color 1
+@    zeroyaxis  tick major linewidth 1
+@    zeroyaxis  tick major linestyle 1
+@    zeroyaxis  tick minor color 1
+@    zeroyaxis  tick minor linewidth 1
+@    zeroyaxis  tick minor linestyle 1
+@    zeroyaxis  tick log off
+@    zeroyaxis  tick size 1.000000
+@    zeroyaxis  tick minor size 0.500000
+@    zeroyaxis  bar off
+@    zeroyaxis  bar color 1
+@    zeroyaxis  bar linestyle 1
+@    zeroyaxis  bar linewidth 1
+@    zeroyaxis  tick major grid off
+@    zeroyaxis  tick minor grid off
+@    zeroyaxis  tick op both
+@    zeroyaxis  tick type auto
+@    zeroyaxis  tick spec 0
+@    legend on
+@    legend loctype view
+@    legend layout 0
+@    legend vgap 2
+@    legend hgap 1
+@    legend length 4
+@    legend box off
+@    legend box fill off
+@    legend box fill with color
+@    legend box fill color 0
+@    legend box fill pattern 1
+@    legend box color 1
+@    legend box linewidth 1
+@    legend box linestyle 1
+@    legend x1 0.78
+@    legend y1 0.98
+@    legend font 4
+@    legend char size 0.7
+@    legend linestyle 1
+@    legend linewidth 1
+@    legend color 1
+@    legend string 0 "all-electron"
+@    legend string 1 "semilocal"
+@    legend string 2 "separable"
+@    legend string 3 "reference state"
+@    frame on
+@    frame type 0
+@    frame linestyle 1
+@    frame linewidth 1
+@    frame color 1
+@    frame fill off
+@    frame background color 0
+@with g1
+@g1 on
+@g1 label off
+@g1 hidden false
+@g1 type xy
+@g1 autoscale type AUTO
+@g1 fixedpoint off
+@g1 fixedpoint type 0
+@g1 fixedpoint xy 0.000000, 0.000000
+@g1 fixedpoint format general general
+@g1 fixedpoint prec 6, 6
+@    default linestyle 1
+@    default linewidth 1
+@    default color 1
+@    default char size 1.000000
+@    default font 2
+@    default font source 0
+@    default symbol size 1.000000
+@    world xmin -2
+@    world xmax 2
+@    world ymin -20
+@    world ymax 20
+@    view xmin 0.200000
+@    view xmax 0.850000
+@    view ymin 0.350000
+@    view ymax 0.600000
+@    title ""
+@    title font 4
+@    title size 1.500000
+@    title color 1
+@    title linewidth 1
+@    subtitle ""
+@    subtitle font 4
+@    subtitle size 1.000000
+@    subtitle color 1
+@    subtitle linewidth 1
+@    s0 type xy
+@    s0 symbol 0
+@    s0 symbol size 1.000000
+@    s0 symbol fill 0
+@    s0 symbol center false
+@    s0 symbol char 0
+@    s0 skip 0
+@    s0 linestyle 1
+@    s0 linewidth 1
+@    s0 color 4
+@    s0 fill 0
+@    s0 fill with color
+@    s0 fill color 0
+@    s0 fill pattern 0
+@    s0 errorbar type BOTH
+@    s0 errorbar length 1.000000
+@    s0 errorbar linewidth 1
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser on
+@    s0 errorbar riser linewidth 1
+@    s0 errorbar riser linestyle 1
+@    s0 xyz 0.000000, 0.000000
+@    s0 comment "xv.ncpp.lder"
+@    s1 type xy
+@    s1 symbol 0
+@    s1 symbol size 1.000000
+@    s1 symbol fill 0
+@    s1 symbol center false
+@    s1 symbol char 0
+@    s1 skip 0
+@    s1 linestyle 3
+@    s1 linewidth 1
+@    s1 color 2
+@    s1 fill 0
+@    s1 fill with color
+@    s1 fill color 0
+@    s1 fill pattern 0
+@    s1 errorbar type BOTH
+@    s1 errorbar length 1.000000
+@    s1 errorbar linewidth 1
+@    s1 errorbar linestyle 1
+@    s1 errorbar riser on
+@    s1 errorbar riser linewidth 1
+@    s1 errorbar riser linestyle 1
+@    s1 xyz 0.000000, 0.000000
+@    s1 comment "xv.ncpp.lder"
+@    s2 type xy
+@    s2 symbol 0
+@    s2 symbol size 1.000000
+@    s2 symbol fill 0
+@    s2 symbol center false
+@    s2 symbol char 0
+@    s2 skip 0
+@    s2 linestyle 5
+@    s2 linewidth 1
+@    s2 color 1
+@    s2 fill 0
+@    s2 fill with color
+@    s2 fill color 0
+@    s2 fill pattern 0
+@    s2 errorbar type BOTH
+@    s2 errorbar length 1.000000
+@    s2 errorbar linewidth 1
+@    s2 errorbar linestyle 1
+@    s2 errorbar riser on
+@    s2 errorbar riser linewidth 1
+@    s2 errorbar riser linestyle 1
+@    s2 xyz 0.000000, 0.000000
+@    s2 comment "xv.ncpp.lder"
+@    s3 type xy
+@    s3 symbol 7
+@    s3 symbol size 1.000000
+@    s3 symbol fill 1
+@    s3 symbol center false
+@    s3 symbol char 0
+@    s3 skip 0
+@    s3 linestyle 1
+@    s3 linewidth 0
+@    s3 color 1
+@    s3 fill 0
+@    s3 fill with color
+@    s3 fill color 0
+@    s3 fill pattern 0
+@    s3 errorbar type BOTH
+@    s3 errorbar length 1.000000
+@    s3 errorbar linewidth 1
+@    s3 errorbar linestyle 1
+@    s3 errorbar riser on
+@    s3 errorbar riser linewidth 1
+@    s3 errorbar riser linestyle 1
+@    s3 xyz 0.000000, 0.000000
+@    s3 comment "xv.ncpp.lder"
+@    xaxis  tick on
+@    xaxis  tick major 1
+@    xaxis  tick minor 1
+@    xaxis  tick offsetx 0.000000
+@    xaxis  tick offsety 0.000000
+@    xaxis  tick alt off
+@    xaxis  tick min 0
+@    xaxis  tick max 1
+@    xaxis  label ""
+@    xaxis  label layout para
+@    xaxis  label place auto
+@    xaxis  label char size 1.000000
+@    xaxis  label font 4
+@    xaxis  label color 1
+@    xaxis  label linewidth 1
+@    xaxis  ticklabel off
+@    xaxis  ticklabel type auto
+@    xaxis  ticklabel prec 1
+@    xaxis  ticklabel format decimal
+@    xaxis  ticklabel layout horizontal
+@    xaxis  ticklabel skip 0
+@    xaxis  ticklabel stagger 0
+@    xaxis  ticklabel op bottom
+@    xaxis  ticklabel sign normal
+@    xaxis  ticklabel start type auto
+@    xaxis  ticklabel start 0.000000
+@    xaxis  ticklabel stop type auto
+@    xaxis  ticklabel stop 0.000000
+@    xaxis  ticklabel char size 1.000000
+@    xaxis  ticklabel font 4
+@    xaxis  ticklabel color 1
+@    xaxis  ticklabel linewidth 1
+@    xaxis  tick major on
+@    xaxis  tick minor on
+@    xaxis  tick default 6
+@    xaxis  tick in
+@    xaxis  tick major color 1
+@    xaxis  tick major linewidth 1
+@    xaxis  tick major linestyle 1
+@    xaxis  tick minor color 1
+@    xaxis  tick minor linewidth 1
+@    xaxis  tick minor linestyle 1
+@    xaxis  tick log off
+@    xaxis  tick size 0.700000
+@    xaxis  tick minor size 0.500000
+@    xaxis  bar off
+@    xaxis  bar color 1
+@    xaxis  bar linestyle 1
+@    xaxis  bar linewidth 1
+@    xaxis  tick major grid off
+@    xaxis  tick minor grid off
+@    xaxis  tick op both
+@    xaxis  tick type auto
+@    xaxis  tick spec 0
+@    yaxis  tick on
+@    yaxis  tick major 10
+@    yaxis  tick minor 10
+@    yaxis  tick offsetx 0.000000
+@    yaxis  tick offsety 0.000000
+@    yaxis  tick alt off
+@    yaxis  tick min 0
+@    yaxis  tick max 1
+@    yaxis  label "\6D(E)  \4(arbitrary scale)"
+@    yaxis  label layout para
+@    yaxis  label place auto
+@    yaxis  label char size 1.000000
+@    yaxis  label font 4
+@    yaxis  label color 1
+@    yaxis  label linewidth 1
+@    yaxis  ticklabel on
+@    yaxis  ticklabel type spec
+@    yaxis  ticklabel prec 0
+@    yaxis  ticklabel format decimal
+@    yaxis  ticklabel layout horizontal
+@    yaxis  ticklabel skip 0
+@    yaxis  ticklabel stagger 0
+@    yaxis  ticklabel op left
+@    yaxis  ticklabel sign normal
+@    yaxis  ticklabel start type auto
+@    yaxis  ticklabel start 0.000000
+@    yaxis  ticklabel stop type auto
+@    yaxis  ticklabel stop 0.000000
+@    yaxis  ticklabel char size 1.000000
+@    yaxis  ticklabel font 4
+@    yaxis  ticklabel color 1
+@    yaxis  ticklabel linewidth 1
+@    yaxis  tick major on
+@    yaxis  tick minor on
+@    yaxis  tick default 6
+@    yaxis  tick in
+@    yaxis  tick major color 1
+@    yaxis  tick major linewidth 1
+@    yaxis  tick major linestyle 1
+@    yaxis  tick minor color 1
+@    yaxis  tick minor linewidth 1
+@    yaxis  tick minor linestyle 1
+@    yaxis  tick log off
+@    yaxis  tick size 0.700000
+@    yaxis  tick minor size 0.500000
+@    yaxis  bar off
+@    yaxis  bar color 1
+@    yaxis  bar linestyle 1
+@    yaxis  bar linewidth 1
+@    yaxis  tick major grid off
+@    yaxis  tick minor grid off
+@    yaxis  tick op both
+@    yaxis  tick type spec
+@    yaxis  tick spec 3
+@    yaxis  tick 0, 10
+@    yaxis  ticklabel 0, " 10.0"
+@    yaxis  tick 1, 0
+@    yaxis  ticklabel 1, "    0.0"
+@    yaxis  tick 2, -10
+@    yaxis  ticklabel 2, "-10.0"
+@    altxaxis  tick on
+@    altxaxis  tick major 0.5
+@    altxaxis  tick minor 0.25
+@    altxaxis  tick offsetx 0.000000
+@    altxaxis  tick offsety 0.000000
+@    altxaxis  tick alt off
+@    altxaxis  tick min 0
+@    altxaxis  tick max 1
+@    altxaxis  label ""
+@    altxaxis  label layout para
+@    altxaxis  label place auto
+@    altxaxis  label char size 1.000000
+@    altxaxis  label font 4
+@    altxaxis  label color 1
+@    altxaxis  label linewidth 1
+@    altxaxis  ticklabel off
+@    altxaxis  ticklabel type auto
+@    altxaxis  ticklabel prec 1
+@    altxaxis  ticklabel format decimal
+@    altxaxis  ticklabel layout horizontal
+@    altxaxis  ticklabel skip 0
+@    altxaxis  ticklabel stagger 0
+@    altxaxis  ticklabel op bottom
+@    altxaxis  ticklabel sign normal
+@    altxaxis  ticklabel start type auto
+@    altxaxis  ticklabel start 0.000000
+@    altxaxis  ticklabel stop type auto
+@    altxaxis  ticklabel stop 0.000000
+@    altxaxis  ticklabel char size 1.000000
+@    altxaxis  ticklabel font 4
+@    altxaxis  ticklabel color 1
+@    altxaxis  ticklabel linewidth 1
+@    altxaxis  tick major off
+@    altxaxis  tick minor on
+@    altxaxis  tick default 6
+@    altxaxis  tick in
+@    altxaxis  tick major color 1
+@    altxaxis  tick major linewidth 1
+@    altxaxis  tick major linestyle 1
+@    altxaxis  tick minor color 1
+@    altxaxis  tick minor linewidth 1
+@    altxaxis  tick minor linestyle 1
+@    altxaxis  tick log off
+@    altxaxis  tick size 1.000000
+@    altxaxis  tick minor size 0.500000
+@    altxaxis  bar off
+@    altxaxis  bar color 1
+@    altxaxis  bar linestyle 1
+@    altxaxis  bar linewidth 1
+@    altxaxis  tick major grid off
+@    altxaxis  tick minor grid off
+@    altxaxis  tick op both
+@    altxaxis  tick type auto
+@    altxaxis  tick spec 0
+@    altyaxis  tick on
+@    altyaxis  tick major 0.5
+@    altyaxis  tick minor 0.25
+@    altyaxis  tick offsetx 0.000000
+@    altyaxis  tick offsety 0.000000
+@    altyaxis  tick alt off
+@    altyaxis  tick min 0
+@    altyaxis  tick max 1
+@    altyaxis  label ""
+@    altyaxis  label layout para
+@    altyaxis  label place auto
+@    altyaxis  label char size 1.000000
+@    altyaxis  label font 4
+@    altyaxis  label color 1
+@    altyaxis  label linewidth 1
+@    altyaxis  ticklabel off
+@    altyaxis  ticklabel type auto
+@    altyaxis  ticklabel prec 0
+@    altyaxis  ticklabel format decimal
+@    altyaxis  ticklabel layout horizontal
+@    altyaxis  ticklabel skip 0
+@    altyaxis  ticklabel stagger 0
+@    altyaxis  ticklabel op left
+@    altyaxis  ticklabel sign normal
+@    altyaxis  ticklabel start type auto
+@    altyaxis  ticklabel start 0.000000
+@    altyaxis  ticklabel stop type auto
+@    altyaxis  ticklabel stop 0.000000
+@    altyaxis  ticklabel char size 1.000000
+@    altyaxis  ticklabel font 4
+@    altyaxis  ticklabel color 1
+@    altyaxis  ticklabel linewidth 1
+@    altyaxis  tick major off
+@    altyaxis  tick minor on
+@    altyaxis  tick default 6
+@    altyaxis  tick in
+@    altyaxis  tick major color 1
+@    altyaxis  tick major linewidth 1
+@    altyaxis  tick major linestyle 1
+@    altyaxis  tick minor color 1
+@    altyaxis  tick minor linewidth 1
+@    altyaxis  tick minor linestyle 1
+@    altyaxis  tick log off
+@    altyaxis  tick size 1.000000
+@    altyaxis  tick minor size 0.500000
+@    altyaxis  bar off
+@    altyaxis  bar color 1
+@    altyaxis  bar linestyle 1
+@    altyaxis  bar linewidth 1
+@    altyaxis  tick major grid off
+@    altyaxis  tick minor grid off
+@    altyaxis  tick op both
+@    altyaxis  tick type auto
+@    altyaxis  tick spec 0
+@    zeroxaxis  tick on
+@    zeroxaxis  tick major 0.5
+@    zeroxaxis  tick minor 0.25
+@    zeroxaxis  tick offsetx 0.000000
+@    zeroxaxis  tick offsety 0.000000
+@    zeroxaxis  tick alt off
+@    zeroxaxis  tick min 0
+@    zeroxaxis  tick max 1
+@    zeroxaxis  label ""
+@    zeroxaxis  label layout para
+@    zeroxaxis  label place auto
+@    zeroxaxis  label char size 1.000000
+@    zeroxaxis  label font 4
+@    zeroxaxis  label color 1
+@    zeroxaxis  label linewidth 1
+@    zeroxaxis  ticklabel off
+@    zeroxaxis  ticklabel type auto
+@    zeroxaxis  ticklabel prec 1
+@    zeroxaxis  ticklabel format decimal
+@    zeroxaxis  ticklabel layout horizontal
+@    zeroxaxis  ticklabel skip 0
+@    zeroxaxis  ticklabel stagger 0
+@    zeroxaxis  ticklabel op bottom
+@    zeroxaxis  ticklabel sign normal
+@    zeroxaxis  ticklabel start type auto
+@    zeroxaxis  ticklabel start 0.000000
+@    zeroxaxis  ticklabel stop type auto
+@    zeroxaxis  ticklabel stop 0.000000
+@    zeroxaxis  ticklabel char size 1.000000
+@    zeroxaxis  ticklabel font 4
+@    zeroxaxis  ticklabel color 1
+@    zeroxaxis  ticklabel linewidth 1
+@    zeroxaxis  tick major off
+@    zeroxaxis  tick minor on
+@    zeroxaxis  tick default 6
+@    zeroxaxis  tick in
+@    zeroxaxis  tick major color 1
+@    zeroxaxis  tick major linewidth 1
+@    zeroxaxis  tick major linestyle 1
+@    zeroxaxis  tick minor color 1
+@    zeroxaxis  tick minor linewidth 1
+@    zeroxaxis  tick minor linestyle 1
+@    zeroxaxis  tick log off
+@    zeroxaxis  tick size 1.000000
+@    zeroxaxis  tick minor size 0.500000
+@    zeroxaxis  bar off
+@    zeroxaxis  bar color 1
+@    zeroxaxis  bar linestyle 1
+@    zeroxaxis  bar linewidth 1
+@    zeroxaxis  tick major grid off
+@    zeroxaxis  tick minor grid off
+@    zeroxaxis  tick op both
+@    zeroxaxis  tick type auto
+@    zeroxaxis  tick spec 0
+@    zeroyaxis  tick on
+@    zeroyaxis  tick major 0.5
+@    zeroyaxis  tick minor 0.25
+@    zeroyaxis  tick offsetx 0.000000
+@    zeroyaxis  tick offsety 0.000000
+@    zeroyaxis  tick alt off
+@    zeroyaxis  tick min 0
+@    zeroyaxis  tick max 1
+@    zeroyaxis  label ""
+@    zeroyaxis  label layout para
+@    zeroyaxis  label place auto
+@    zeroyaxis  label char size 1.000000
+@    zeroyaxis  label font 4
+@    zeroyaxis  label color 1
+@    zeroyaxis  label linewidth 1
+@    zeroyaxis  ticklabel off
+@    zeroyaxis  ticklabel type auto
+@    zeroyaxis  ticklabel prec 0
+@    zeroyaxis  ticklabel format decimal
+@    zeroyaxis  ticklabel layout horizontal
+@    zeroyaxis  ticklabel skip 0
+@    zeroyaxis  ticklabel stagger 0
+@    zeroyaxis  ticklabel op left
+@    zeroyaxis  ticklabel sign normal
+@    zeroyaxis  ticklabel start type auto
+@    zeroyaxis  ticklabel start 0.000000
+@    zeroyaxis  ticklabel stop type auto
+@    zeroyaxis  ticklabel stop 0.000000
+@    zeroyaxis  ticklabel char size 1.000000
+@    zeroyaxis  ticklabel font 4
+@    zeroyaxis  ticklabel color 1
+@    zeroyaxis  ticklabel linewidth 1
+@    zeroyaxis  tick major off
+@    zeroyaxis  tick minor on
+@    zeroyaxis  tick default 6
+@    zeroyaxis  tick in
+@    zeroyaxis  tick major color 1
+@    zeroyaxis  tick major linewidth 1
+@    zeroyaxis  tick major linestyle 1
+@    zeroyaxis  tick minor color 1
+@    zeroyaxis  tick minor linewidth 1
+@    zeroyaxis  tick minor linestyle 1
+@    zeroyaxis  tick log off
+@    zeroyaxis  tick size 1.000000
+@    zeroyaxis  tick minor size 0.500000
+@    zeroyaxis  bar off
+@    zeroyaxis  bar color 1
+@    zeroyaxis  bar linestyle 1
+@    zeroyaxis  bar linewidth 1
+@    zeroyaxis  tick major grid off
+@    zeroyaxis  tick minor grid off
+@    zeroyaxis  tick op both
+@    zeroyaxis  tick type auto
+@    zeroyaxis  tick spec 0
+@    legend on
+@    legend loctype view
+@    legend layout 0
+@    legend vgap 2
+@    legend hgap 1
+@    legend length 4
+@    legend box off
+@    legend box fill off
+@    legend box fill with color
+@    legend box fill color 0
+@    legend box fill pattern 1
+@    legend box color 1
+@    legend box linewidth 1
+@    legend box linestyle 1
+@    legend x1 0.78
+@    legend y1 0.98
+@    legend font 4
+@    legend char size 0.7
+@    legend linestyle 1
+@    legend linewidth 1
+@    legend color 1
+@    legend string 0 "all-electron"
+@    legend string 1 "semilocal"
+@    legend string 2 "separable"
+@    legend string 3 "reference state"
+@    frame on
+@    frame type 0
+@    frame linestyle 1
+@    frame linewidth 1
+@    frame color 1
+@    frame fill off
+@    frame background color 0
+@with g2
+@g2 on
+@g2 label off
+@g2 hidden false
+@g2 type xy
+@g2 autoscale type AUTO
+@g2 fixedpoint off
+@g2 fixedpoint type 0
+@g2 fixedpoint xy 0.000000, 0.000000
+@g2 fixedpoint format general general
+@g2 fixedpoint prec 6, 6
+@    default linestyle 1
+@    default linewidth 1
+@    default color 1
+@    default char size 1.000000
+@    default font 2
+@    default font source 0
+@    default symbol size 1.000000
+@    world xmin -2
+@    world xmax 2
+@    world ymin -20
+@    world ymax 20
+@    view xmin 0.200000
+@    view xmax 0.850000
+@    view ymin 0.600000
+@    view ymax 0.850000
+@    title "Logarithmic derivatives \6D(E)"
+@    title font 4
+@    title size 1.000000
+@    title color 1
+@    title linewidth 1
+@    subtitle ""
+@    subtitle font 4
+@    subtitle size 0.800000
+@    subtitle color 1
+@    subtitle linewidth 1
+@    s0 type xy
+@    s0 symbol 0
+@    s0 symbol size 1.000000
+@    s0 symbol fill 0
+@    s0 symbol center false
+@    s0 symbol char 0
+@    s0 skip 0
+@    s0 linestyle 1
+@    s0 linewidth 1
+@    s0 color 4
+@    s0 fill 0
+@    s0 fill with color
+@    s0 fill color 0
+@    s0 fill pattern 0
+@    s0 errorbar type BOTH
+@    s0 errorbar length 1.000000
+@    s0 errorbar linewidth 1
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser on
+@    s0 errorbar riser linewidth 1
+@    s0 errorbar riser linestyle 1
+@    s0 xyz 0.000000, 0.000000
+@    s0 comment "xv.ncpp.lder"
+@    s1 type xy
+@    s1 symbol 0
+@    s1 symbol size 1.000000
+@    s1 symbol fill 0
+@    s1 symbol center false
+@    s1 symbol char 0
+@    s1 skip 0
+@    s1 linestyle 3
+@    s1 linewidth 1
+@    s1 color 2
+@    s1 fill 0
+@    s1 fill with color
+@    s1 fill color 0
+@    s1 fill pattern 0
+@    s1 errorbar type BOTH
+@    s1 errorbar length 1.000000
+@    s1 errorbar linewidth 1
+@    s1 errorbar linestyle 1
+@    s1 errorbar riser on
+@    s1 errorbar riser linewidth 1
+@    s1 errorbar riser linestyle 1
+@    s1 xyz 0.000000, 0.000000
+@    s1 comment "xv.ncpp.lder"
+@    s2 type xy
+@    s2 symbol 0
+@    s2 symbol size 1.000000
+@    s2 symbol fill 0
+@    s2 symbol center false
+@    s2 symbol char 0
+@    s2 skip 0
+@    s2 linestyle 5
+@    s2 linewidth 1
+@    s2 color 1
+@    s2 fill 0
+@    s2 fill with color
+@    s2 fill color 0
+@    s2 fill pattern 0
+@    s2 errorbar type BOTH
+@    s2 errorbar length 1.000000
+@    s2 errorbar linewidth 1
+@    s2 errorbar linestyle 1
+@    s2 errorbar riser on
+@    s2 errorbar riser linewidth 1
+@    s2 errorbar riser linestyle 1
+@    s2 xyz 0.000000, 0.000000
+@    s2 comment "xv.ncpp.lder"
+@    s3 type xy
+@    s3 symbol 7
+@    s3 symbol size 1.000000
+@    s3 symbol fill 1
+@    s3 symbol center false
+@    s3 symbol char 0
+@    s3 skip 0
+@    s3 linestyle 1
+@    s3 linewidth 0
+@    s3 color 1
+@    s3 fill 0
+@    s3 fill with color
+@    s3 fill color 0
+@    s3 fill pattern 0
+@    s3 errorbar type BOTH
+@    s3 errorbar length 1.000000
+@    s3 errorbar linewidth 1
+@    s3 errorbar linestyle 1
+@    s3 errorbar riser on
+@    s3 errorbar riser linewidth 1
+@    s3 errorbar riser linestyle 1
+@    s3 xyz 0.000000, 0.000000
+@    s3 comment "junk"
+@    xaxis  tick on
+@    xaxis  tick major 1
+@    xaxis  tick minor 1
+@    xaxis  tick offsetx 0.000000
+@    xaxis  tick offsety 0.000000
+@    xaxis  tick alt off
+@    xaxis  tick min 0
+@    xaxis  tick max 1
+@    xaxis  label ""
+@    xaxis  label layout para
+@    xaxis  label place auto
+@    xaxis  label char size 1.000000
+@    xaxis  label font 4
+@    xaxis  label color 1
+@    xaxis  label linewidth 1
+@    xaxis  ticklabel off
+@    xaxis  ticklabel type auto
+@    xaxis  ticklabel prec 1
+@    xaxis  ticklabel format decimal
+@    xaxis  ticklabel layout horizontal
+@    xaxis  ticklabel skip 0
+@    xaxis  ticklabel stagger 0
+@    xaxis  ticklabel op bottom
+@    xaxis  ticklabel sign normal
+@    xaxis  ticklabel start type auto
+@    xaxis  ticklabel start 0.000000
+@    xaxis  ticklabel stop type auto
+@    xaxis  ticklabel stop 0.000000
+@    xaxis  ticklabel char size 1.000000
+@    xaxis  ticklabel font 4
+@    xaxis  ticklabel color 1
+@    xaxis  ticklabel linewidth 1
+@    xaxis  tick major on
+@    xaxis  tick minor on
+@    xaxis  tick default 6
+@    xaxis  tick in
+@    xaxis  tick major color 1
+@    xaxis  tick major linewidth 1
+@    xaxis  tick major linestyle 1
+@    xaxis  tick minor color 1
+@    xaxis  tick minor linewidth 1
+@    xaxis  tick minor linestyle 1
+@    xaxis  tick log off
+@    xaxis  tick size 0.700000
+@    xaxis  tick minor size 0.500000
+@    xaxis  bar off
+@    xaxis  bar color 1
+@    xaxis  bar linestyle 1
+@    xaxis  bar linewidth 1
+@    xaxis  tick major grid off
+@    xaxis  tick minor grid off
+@    xaxis  tick op both
+@    xaxis  tick type auto
+@    xaxis  tick spec 0
+@    yaxis  tick on
+@    yaxis  tick major 10
+@    yaxis  tick minor 10
+@    yaxis  tick offsetx 0.000000
+@    yaxis  tick offsety 0.000000
+@    yaxis  tick alt off
+@    yaxis  tick min 0
+@    yaxis  tick max 1
+@    yaxis  label ""
+@    yaxis  label layout para
+@    yaxis  label place auto
+@    yaxis  label char size 1.000000
+@    yaxis  label font 4
+@    yaxis  label color 1
+@    yaxis  label linewidth 1
+@    yaxis  ticklabel on
+@    yaxis  ticklabel type spec
+@    yaxis  ticklabel prec 0
+@    yaxis  ticklabel format decimal
+@    yaxis  ticklabel layout horizontal
+@    yaxis  ticklabel skip 0
+@    yaxis  ticklabel stagger 0
+@    yaxis  ticklabel op left
+@    yaxis  ticklabel sign normal
+@    yaxis  ticklabel start type auto
+@    yaxis  ticklabel start 0.000000
+@    yaxis  ticklabel stop type auto
+@    yaxis  ticklabel stop 0.000000
+@    yaxis  ticklabel char size 1.000000
+@    yaxis  ticklabel font 4
+@    yaxis  ticklabel color 1
+@    yaxis  ticklabel linewidth 1
+@    yaxis  tick major on
+@    yaxis  tick minor on
+@    yaxis  tick default 6
+@    yaxis  tick in
+@    yaxis  tick major color 1
+@    yaxis  tick major linewidth 1
+@    yaxis  tick major linestyle 1
+@    yaxis  tick minor color 1
+@    yaxis  tick minor linewidth 1
+@    yaxis  tick minor linestyle 1
+@    yaxis  tick log off
+@    yaxis  tick size 0.700000
+@    yaxis  tick minor size 0.500000
+@    yaxis  bar off
+@    yaxis  bar color 1
+@    yaxis  bar linestyle 1
+@    yaxis  bar linewidth 1
+@    yaxis  tick major grid off
+@    yaxis  tick minor grid off
+@    yaxis  tick op both
+@    yaxis  tick type spec
+@    yaxis  tick spec 3
+@    yaxis  tick 0, 10
+@    yaxis  ticklabel 0, " 10.0"
+@    yaxis  tick 1, 0
+@    yaxis  ticklabel 1, "    0.0"
+@    yaxis  tick 2, -10
+@    yaxis  ticklabel 2, "-10.0"
+@    altxaxis  tick on
+@    altxaxis  tick major 0.5
+@    altxaxis  tick minor 0.25
+@    altxaxis  tick offsetx 0.000000
+@    altxaxis  tick offsety 0.000000
+@    altxaxis  tick alt off
+@    altxaxis  tick min 0
+@    altxaxis  tick max 1
+@    altxaxis  label ""
+@    altxaxis  label layout para
+@    altxaxis  label place auto
+@    altxaxis  label char size 1.000000
+@    altxaxis  label font 4
+@    altxaxis  label color 1
+@    altxaxis  label linewidth 1
+@    altxaxis  ticklabel off
+@    altxaxis  ticklabel type auto
+@    altxaxis  ticklabel prec 1
+@    altxaxis  ticklabel format decimal
+@    altxaxis  ticklabel layout horizontal
+@    altxaxis  ticklabel skip 0
+@    altxaxis  ticklabel stagger 0
+@    altxaxis  ticklabel op bottom
+@    altxaxis  ticklabel sign normal
+@    altxaxis  ticklabel start type auto
+@    altxaxis  ticklabel start 0.000000
+@    altxaxis  ticklabel stop type auto
+@    altxaxis  ticklabel stop 0.000000
+@    altxaxis  ticklabel char size 1.000000
+@    altxaxis  ticklabel font 4
+@    altxaxis  ticklabel color 1
+@    altxaxis  ticklabel linewidth 1
+@    altxaxis  tick major off
+@    altxaxis  tick minor on
+@    altxaxis  tick default 6
+@    altxaxis  tick in
+@    altxaxis  tick major color 1
+@    altxaxis  tick major linewidth 1
+@    altxaxis  tick major linestyle 1
+@    altxaxis  tick minor color 1
+@    altxaxis  tick minor linewidth 1
+@    altxaxis  tick minor linestyle 1
+@    altxaxis  tick log off
+@    altxaxis  tick size 1.000000
+@    altxaxis  tick minor size 0.500000
+@    altxaxis  bar off
+@    altxaxis  bar color 1
+@    altxaxis  bar linestyle 1
+@    altxaxis  bar linewidth 1
+@    altxaxis  tick major grid off
+@    altxaxis  tick minor grid off
+@    altxaxis  tick op both
+@    altxaxis  tick type auto
+@    altxaxis  tick spec 0
+@    altyaxis  tick on
+@    altyaxis  tick major 0.5
+@    altyaxis  tick minor 0.25
+@    altyaxis  tick offsetx 0.000000
+@    altyaxis  tick offsety 0.000000
+@    altyaxis  tick alt off
+@    altyaxis  tick min 0
+@    altyaxis  tick max 1
+@    altyaxis  label ""
+@    altyaxis  label layout para
+@    altyaxis  label place auto
+@    altyaxis  label char size 1.000000
+@    altyaxis  label font 4
+@    altyaxis  label color 1
+@    altyaxis  label linewidth 1
+@    altyaxis  ticklabel off
+@    altyaxis  ticklabel type auto
+@    altyaxis  ticklabel prec 0
+@    altyaxis  ticklabel format decimal
+@    altyaxis  ticklabel layout horizontal
+@    altyaxis  ticklabel skip 0
+@    altyaxis  ticklabel stagger 0
+@    altyaxis  ticklabel op left
+@    altyaxis  ticklabel sign normal
+@    altyaxis  ticklabel start type auto
+@    altyaxis  ticklabel start 0.000000
+@    altyaxis  ticklabel stop type auto
+@    altyaxis  ticklabel stop 0.000000
+@    altyaxis  ticklabel char size 1.000000
+@    altyaxis  ticklabel font 4
+@    altyaxis  ticklabel color 1
+@    altyaxis  ticklabel linewidth 1
+@    altyaxis  tick major off
+@    altyaxis  tick minor on
+@    altyaxis  tick default 6
+@    altyaxis  tick in
+@    altyaxis  tick major color 1
+@    altyaxis  tick major linewidth 1
+@    altyaxis  tick major linestyle 1
+@    altyaxis  tick minor color 1
+@    altyaxis  tick minor linewidth 1
+@    altyaxis  tick minor linestyle 1
+@    altyaxis  tick log off
+@    altyaxis  tick size 1.000000
+@    altyaxis  tick minor size 0.500000
+@    altyaxis  bar off
+@    altyaxis  bar color 1
+@    altyaxis  bar linestyle 1
+@    altyaxis  bar linewidth 1
+@    altyaxis  tick major grid off
+@    altyaxis  tick minor grid off
+@    altyaxis  tick op both
+@    altyaxis  tick type auto
+@    altyaxis  tick spec 0
+@    zeroxaxis  tick on
+@    zeroxaxis  tick major 0.5
+@    zeroxaxis  tick minor 0.25
+@    zeroxaxis  tick offsetx 0.000000
+@    zeroxaxis  tick offsety 0.000000
+@    zeroxaxis  tick alt off
+@    zeroxaxis  tick min 0
+@    zeroxaxis  tick max 1
+@    zeroxaxis  label ""
+@    zeroxaxis  label layout para
+@    zeroxaxis  label place auto
+@    zeroxaxis  label char size 1.000000
+@    zeroxaxis  label font 4
+@    zeroxaxis  label color 1
+@    zeroxaxis  label linewidth 1
+@    zeroxaxis  ticklabel off
+@    zeroxaxis  ticklabel type auto
+@    zeroxaxis  ticklabel prec 1
+@    zeroxaxis  ticklabel format decimal
+@    zeroxaxis  ticklabel layout horizontal
+@    zeroxaxis  ticklabel skip 0
+@    zeroxaxis  ticklabel stagger 0
+@    zeroxaxis  ticklabel op bottom
+@    zeroxaxis  ticklabel sign normal
+@    zeroxaxis  ticklabel start type auto
+@    zeroxaxis  ticklabel start 0.000000
+@    zeroxaxis  ticklabel stop type auto
+@    zeroxaxis  ticklabel stop 0.000000
+@    zeroxaxis  ticklabel char size 1.000000
+@    zeroxaxis  ticklabel font 4
+@    zeroxaxis  ticklabel color 1
+@    zeroxaxis  ticklabel linewidth 1
+@    zeroxaxis  tick major off
+@    zeroxaxis  tick minor on
+@    zeroxaxis  tick default 6
+@    zeroxaxis  tick in
+@    zeroxaxis  tick major color 1
+@    zeroxaxis  tick major linewidth 1
+@    zeroxaxis  tick major linestyle 1
+@    zeroxaxis  tick minor color 1
+@    zeroxaxis  tick minor linewidth 1
+@    zeroxaxis  tick minor linestyle 1
+@    zeroxaxis  tick log off
+@    zeroxaxis  tick size 1.000000
+@    zeroxaxis  tick minor size 0.500000
+@    zeroxaxis  bar off
+@    zeroxaxis  bar color 1
+@    zeroxaxis  bar linestyle 1
+@    zeroxaxis  bar linewidth 1
+@    zeroxaxis  tick major grid off
+@    zeroxaxis  tick minor grid off
+@    zeroxaxis  tick op both
+@    zeroxaxis  tick type auto
+@    zeroxaxis  tick spec 0
+@    zeroyaxis  tick on
+@    zeroyaxis  tick major 0.5
+@    zeroyaxis  tick minor 0.25
+@    zeroyaxis  tick offsetx 0.000000
+@    zeroyaxis  tick offsety 0.000000
+@    zeroyaxis  tick alt off
+@    zeroyaxis  tick min 0
+@    zeroyaxis  tick max 1
+@    zeroyaxis  label ""
+@    zeroyaxis  label layout para
+@    zeroyaxis  label place auto
+@    zeroyaxis  label char size 1.000000
+@    zeroyaxis  label font 4
+@    zeroyaxis  label color 1
+@    zeroyaxis  label linewidth 1
+@    zeroyaxis  ticklabel off
+@    zeroyaxis  ticklabel type auto
+@    zeroyaxis  ticklabel prec 0
+@    zeroyaxis  ticklabel format decimal
+@    zeroyaxis  ticklabel layout horizontal
+@    zeroyaxis  ticklabel skip 0
+@    zeroyaxis  ticklabel stagger 0
+@    zeroyaxis  ticklabel op left
+@    zeroyaxis  ticklabel sign normal
+@    zeroyaxis  ticklabel start type auto
+@    zeroyaxis  ticklabel start 0.000000
+@    zeroyaxis  ticklabel stop type auto
+@    zeroyaxis  ticklabel stop 0.000000
+@    zeroyaxis  ticklabel char size 1.000000
+@    zeroyaxis  ticklabel font 4
+@    zeroyaxis  ticklabel color 1
+@    zeroyaxis  ticklabel linewidth 1
+@    zeroyaxis  tick major off
+@    zeroyaxis  tick minor on
+@    zeroyaxis  tick default 6
+@    zeroyaxis  tick in
+@    zeroyaxis  tick major color 1
+@    zeroyaxis  tick major linewidth 1
+@    zeroyaxis  tick major linestyle 1
+@    zeroyaxis  tick minor color 1
+@    zeroyaxis  tick minor linewidth 1
+@    zeroyaxis  tick minor linestyle 1
+@    zeroyaxis  tick log off
+@    zeroyaxis  tick size 1.000000
+@    zeroyaxis  tick minor size 0.500000
+@    zeroyaxis  bar off
+@    zeroyaxis  bar color 1
+@    zeroyaxis  bar linestyle 1
+@    zeroyaxis  bar linewidth 1
+@    zeroyaxis  tick major grid off
+@    zeroyaxis  tick minor grid off
+@    zeroyaxis  tick op both
+@    zeroyaxis  tick type auto
+@    zeroyaxis  tick spec 0
+@    legend on
+@    legend loctype view
+@    legend layout 0
+@    legend vgap 2
+@    legend hgap 1
+@    legend length 4
+@    legend box off
+@    legend box fill off
+@    legend box fill with color
+@    legend box fill color 0
+@    legend box fill pattern 1
+@    legend box color 1
+@    legend box linewidth 1
+@    legend box linestyle 1
+@    legend x1 0.78
+@    legend y1 0.98
+@    legend font 4
+@    legend char size 0.7
+@    legend linestyle 1
+@    legend linewidth 1
+@    legend color 1
+@    legend string 0 "all-electron"
+@    legend string 1 "semilocal"
+@    legend string 2 "separable"
+@    legend string 3 "reference state"
+@    frame on
+@    frame type 0
+@    frame linestyle 1
+@    frame linewidth 1
+@    frame color 1
+@    frame fill off
+@    frame background color 0
+@ with g2
+@ g2 on
+@ subtitle "as-bad fuchs r=2.9763 loc d"
+@ with g0
+@ g0 on
+  -.2000000E+01   .4255465E+01
+  -.1721894E+01   .3725687E+01
+  -.1477878E+01   .3188949E+01
+  -.1269146E+01   .2643637E+01
+  -.1096100E+01   .2088721E+01
+  -.9574771E+00   .1524793E+01
+  -.8498028E+00   .9545912E+00
+  -.7678130E+00   .3821353E+00
+  -.7057107E+00  -.1889164E+00
+  -.6583316E+00  -.7562424E+00
+  -.6216456E+00  -.1318823E+01
+  -.5927238E+00  -.1876483E+01
+  -.5695009E+00  -.2429477E+01
+  -.5505281E+00  -.2978228E+01
+  -.5347818E+00  -.3523198E+01
+  -.5215285E+00  -.4064827E+01
+  -.5102336E+00  -.4603509E+01
+  -.5005012E+00  -.5139590E+01
+  -.4920329E+00  -.5673367E+01
+  -.4846004E+00  -.6205096E+01
+  -.4780265E+00  -.6734997E+01
+  -.4721717E+00  -.7263259E+01
+  -.4669247E+00  -.7790045E+01
+  -.4621960E+00  -.8315495E+01
+  -.4579127E+00  -.8839733E+01
+  -.4540149E+00  -.9362866E+01
+  -.4504528E+00  -.9884987E+01
+  -.4471849E+00  -.1040618E+02
+  -.4441762E+00  -.1092652E+02
+  -.4413971E+00  -.1144607E+02
+  -.4388221E+00  -.1196489E+02
+  -.4364297E+00  -.1248303E+02
+  -.4342010E+00  -.1300054E+02
+  -.4321197E+00  -.1351746E+02
+  -.4301718E+00  -.1403382E+02
+  -.4283446E+00  -.1454967E+02
+  -.4266273E+00  -.1506504E+02
+  -.4250104E+00  -.1557995E+02
+  -.4234851E+00  -.1609442E+02
+  -.4220439E+00  -.1660850E+02
+  -.4206800E+00  -.1712218E+02
+  -.4193874E+00  -.1763551E+02
+  -.4181605E+00  -.1814849E+02
+  -.4169945E+00  -.1866114E+02
+  -.4158850E+00  -.1917348E+02
+  -.4148278E+00  -.1968552E+02
+  -.4138195E+00  -.2019728E+02
+  -.4128112E+00  -.2073351E+02
+  -.4118028E+00  -.2129601E+02
+  -.4107945E+00  -.2188676E+02
+  -.4097861E+00  -.2250796E+02
+  -.4087778E+00  -.2316204E+02
+  -.4077694E+00  -.2385168E+02
+  -.4067611E+00  -.2457988E+02
+  -.4057528E+00  -.2534998E+02
+  -.4047444E+00  -.2616571E+02
+  -.4037361E+00  -.2703126E+02
+  -.4027277E+00  -.2795136E+02
+  -.4017194E+00  -.2893135E+02
+  -.4007110E+00  -.2997728E+02
+  -.3997027E+00  -.3109605E+02
+  -.3986944E+00  -.3229557E+02
+  -.3976860E+00  -.3358494E+02
+  -.3966777E+00  -.3497464E+02
+  -.3956693E+00  -.3647691E+02
+  -.3946610E+00  -.3810600E+02
+  -.3936526E+00  -.3987872E+02
+  -.3926443E+00  -.4181497E+02
+  -.3916360E+00  -.4393850E+02
+  -.3906276E+00  -.4627789E+02
+  -.3896193E+00  -.4886787E+02
+  -.3886109E+00  -.5175102E+02
+  -.3876026E+00  -.5498015E+02
+  -.3865942E+00  -.5862158E+02
+  -.3855859E+00  -.6275970E+02
+  -.3845776E+00  -.6750367E+02
+  -.3835692E+00  -.7299713E+02
+  -.3825609E+00  -.7943302E+02
+  -.3815525E+00  -.8707675E+02
+  -.3805442E+00  -.9630367E+02
+  -.3795358E+00  -.1076627E+03
+  -.3785275E+00  -.1219896E+03
+  -.3775192E+00  -.1406226E+03
+  -.3765108E+00  -.1658469E+03
+  -.3755025E+00  -.2019120E+03
+  -.3744941E+00  -.2577209E+03
+  -.3734858E+00  -.3555983E+03
+  -.3724774E+00  -.5718886E+03
+  -.3714691E+00  -.1450505E+04
+  -.3704608E+00   .2736635E+04
+  -.3694524E+00   .7062487E+03
+  -.3684441E+00   .4061432E+03
+  -.3674357E+00   .2853707E+03
+  -.3664274E+00   .2201645E+03
+  -.3654190E+00   .1793477E+03
+  -.3644107E+00   .1513922E+03
+  -.3634024E+00   .1310463E+03
+  -.3623940E+00   .1155749E+03
+  -.3613857E+00   .1034134E+03
+  -.3603773E+00   .9360230E+02
+  -.3593690E+00   .8552007E+02
+  -.3583606E+00   .7874665E+02
+  -.3573523E+00   .7298785E+02
+  -.3563440E+00   .6803153E+02
+  -.3553356E+00   .6372080E+02
+  -.3543273E+00   .5993720E+02
+  -.3533189E+00   .5658955E+02
+  -.3523106E+00   .5360658E+02
+  -.3513022E+00   .5093172E+02
+  -.3502939E+00   .4851956E+02
+  -.3492856E+00   .4633318E+02
+  -.3482772E+00   .4434226E+02
+  -.3472689E+00   .4252170E+02
+  -.3462605E+00   .4085049E+02
+  -.3452522E+00   .3931096E+02
+  -.3442438E+00   .3788811E+02
+  -.3432355E+00   .3656916E+02
+  -.3422272E+00   .3534309E+02
+  -.3412188E+00   .3420042E+02
+  -.3402105E+00   .3313290E+02
+  -.3392021E+00   .3213334E+02
+  -.3381938E+00   .3119543E+02
+  -.3371854E+00   .3031364E+02
+  -.3361771E+00   .2948305E+02
+  -.3351688E+00   .2869932E+02
+  -.3341604E+00   .2795859E+02
+  -.3331521E+00   .2725740E+02
+  -.3321437E+00   .2659265E+02
+  -.3311354E+00   .2596158E+02
+  -.3301270E+00   .2536166E+02
+  -.3291187E+00   .2479065E+02
+  -.3281104E+00   .2424650E+02
+  -.3271020E+00   .2372734E+02
+  -.3260937E+00   .2323148E+02
+  -.3250853E+00   .2275740E+02
+  -.3240770E+00   .2230366E+02
+  -.3230686E+00   .2186899E+02
+  -.3220603E+00   .2145220E+02
+  -.3210520E+00   .2105221E+02
+  -.3200436E+00   .2066801E+02
+  -.3190353E+00   .2029869E+02
+  -.3180269E+00   .1994338E+02
+  -.3165805E+00   .1945661E+02
+  -.3150543E+00   .1897018E+02
+  -.3134416E+00   .1848412E+02
+  -.3117351E+00   .1799843E+02
+  -.3099264E+00   .1751315E+02
+  -.3080064E+00   .1702829E+02
+  -.3059645E+00   .1654388E+02
+  -.3037892E+00   .1605993E+02
+  -.3014671E+00   .1557649E+02
+  -.2989833E+00   .1509358E+02
+  -.2963207E+00   .1461123E+02
+  -.2934599E+00   .1412947E+02
+  -.2903785E+00   .1364835E+02
+  -.2870508E+00   .1316791E+02
+  -.2834469E+00   .1268820E+02
+  -.2795324E+00   .1220925E+02
+  -.2752668E+00   .1173114E+02
+  -.2706025E+00   .1125391E+02
+  -.2654836E+00   .1077764E+02
+  -.2598433E+00   .1030238E+02
+  -.2536021E+00   .9828234E+01
+  -.2466641E+00   .9355267E+01
+  -.2389135E+00   .8883573E+01
+  -.2302087E+00   .8413244E+01
+  -.2203763E+00   .7944377E+01
+  -.2092021E+00   .7477070E+01
+  -.1964195E+00   .7011412E+01
+  -.1816957E+00   .6547478E+01
+  -.1646129E+00   .6085312E+01
+  -.1446465E+00   .5624905E+01
+  -.1211391E+00   .5166153E+01
+  -.9327482E-01   .4708814E+01
+  -.6006118E-01   .4252425E+01
+  -.2033583E-01   .3796223E+01
+   .2717229E-01   .3339054E+01
+   .8368564E-01   .2879343E+01
+   .1500919E+00   .2415180E+01
+   .2265552E+00   .1944613E+01
+   .3121679E+00   .1466103E+01
+   .4048745E+00   .9789504E+00
+   .5018028E+00   .4834313E+00
+   .5998669E+00  -.1942834E-01
+   .6963331E+00  -.5282529E+00
+   .7891331E+00  -.1041658E+01
+   .8769161E+00  -.1558435E+01
+   .9589472E+00  -.2077608E+01
+   .1034953E+01  -.2598416E+01
+   .1104974E+01  -.3120284E+01
+   .1169250E+01  -.3642778E+01
+   .1228134E+01  -.4165572E+01
+   .1282031E+01  -.4688425E+01
+   .1331365E+01  -.5211161E+01
+   .1376550E+01  -.5733649E+01
+   .1417982E+01  -.6255796E+01
+   .1456025E+01  -.6777538E+01
+   .1491016E+01  -.7298830E+01
+   .1523256E+01  -.7819645E+01
+   .1553018E+01  -.8339966E+01
+   .1580546E+01  -.8859788E+01
+   .1606057E+01  -.9379109E+01
+   .1629746E+01  -.9897935E+01
+   .1651784E+01  -.1041627E+02
+   .1672326E+01  -.1093414E+02
+   .1691509E+01  -.1145154E+02
+   .1709454E+01  -.1196849E+02
+   .1726270E+01  -.1248501E+02
+   .1742055E+01  -.1300111E+02
+   .1756896E+01  -.1351681E+02
+   .1770872E+01  -.1403211E+02
+   .1784052E+01  -.1454705E+02
+   .1796500E+01  -.1506162E+02
+   .1808272E+01  -.1557585E+02
+   .1819421E+01  -.1608974E+02
+   .1829993E+01  -.1660331E+02
+   .1840029E+01  -.1711658E+02
+   .1849570E+01  -.1762955E+02
+   .1858648E+01  -.1814224E+02
+   .1867297E+01  -.1865465E+02
+   .1875545E+01  -.1916680E+02
+   .1883418E+01  -.1967870E+02
+   .1890942E+01  -.2019035E+02
+   .1898466E+01  -.2072559E+02
+   .1905989E+01  -.2128614E+02
+   .1913513E+01  -.2187389E+02
+   .1921037E+01  -.2249092E+02
+   .1928561E+01  -.2313955E+02
+   .1936084E+01  -.2382233E+02
+   .1943608E+01  -.2454208E+02
+   .1951132E+01  -.2530198E+02
+   .1958655E+01  -.2610556E+02
+   .1966179E+01  -.2695678E+02
+   .1973703E+01  -.2786008E+02
+   .1981227E+01  -.2882049E+02
+   .1988750E+01  -.2984371E+02
+   .1996274E+01  -.3093621E+02
+   .2003798E+01  -.3210539E+02
+&
+  -.2000000E+01   .4254855E+01
+  -.1721998E+01   .3725030E+01
+  -.1478076E+01   .3188270E+01
+  -.1269415E+01   .2642970E+01
+  -.1096403E+01   .2088100E+01
+  -.9577767E+00   .1524235E+01
+  -.8500735E+00   .9540906E+00
+  -.7680481E+00   .3816675E+00
+  -.7059163E+00  -.1893767E+00
+  -.6585182E+00  -.7567110E+00
+  -.6218228E+00  -.1319306E+01
+  -.5928990E+00  -.1876979E+01
+  -.5696788E+00  -.2429982E+01
+  -.5507120E+00  -.2978737E+01
+  -.5349734E+00  -.3523705E+01
+  -.5217286E+00  -.4065325E+01
+  -.5104427E+00  -.4603994E+01
+  -.5007193E+00  -.5140057E+01
+  -.4922599E+00  -.5673812E+01
+  -.4848361E+00  -.6205515E+01
+  -.4782704E+00  -.6735387E+01
+  -.4724235E+00  -.7263618E+01
+  -.4671840E+00  -.7790369E+01
+  -.4624624E+00  -.8315783E+01
+  -.4581858E+00  -.8839982E+01
+  -.4542944E+00  -.9363075E+01
+  -.4507383E+00  -.9885155E+01
+  -.4474761E+00  -.1040631E+02
+  -.4444728E+00  -.1092660E+02
+  -.4416988E+00  -.1144611E+02
+  -.4391287E+00  -.1196488E+02
+  -.4367409E+00  -.1248297E+02
+  -.4345165E+00  -.1300043E+02
+  -.4324394E+00  -.1351730E+02
+  -.4304954E+00  -.1403362E+02
+  -.4286720E+00  -.1454942E+02
+  -.4269583E+00  -.1506473E+02
+  -.4253448E+00  -.1557959E+02
+  -.4238228E+00  -.1609401E+02
+  -.4223847E+00  -.1660803E+02
+  -.4210238E+00  -.1712167E+02
+  -.4197340E+00  -.1763494E+02
+  -.4185099E+00  -.1814786E+02
+  -.4173465E+00  -.1866046E+02
+  -.4162395E+00  -.1917275E+02
+  -.4151848E+00  -.1968474E+02
+  -.4141788E+00  -.2019644E+02
+  -.4131728E+00  -.2073262E+02
+  -.4121668E+00  -.2129508E+02
+  -.4111608E+00  -.2188580E+02
+  -.4101547E+00  -.2250698E+02
+  -.4091487E+00  -.2316104E+02
+  -.4081427E+00  -.2385069E+02
+  -.4071367E+00  -.2457892E+02
+  -.4061307E+00  -.2534906E+02
+  -.4051247E+00  -.2616486E+02
+  -.4041186E+00  -.2703050E+02
+  -.4031126E+00  -.2795073E+02
+  -.4021066E+00  -.2893088E+02
+  -.4011006E+00  -.2997702E+02
+  -.4000946E+00  -.3109607E+02
+  -.3990886E+00  -.3229593E+02
+  -.3980826E+00  -.3358570E+02
+  -.3970765E+00  -.3497592E+02
+  -.3960705E+00  -.3647880E+02
+  -.3950645E+00  -.3810865E+02
+  -.3940585E+00  -.3988230E+02
+  -.3930525E+00  -.4181968E+02
+  -.3920465E+00  -.4394459E+02
+  -.3910404E+00  -.4628569E+02
+  -.3900344E+00  -.4887776E+02
+  -.3890284E+00  -.5176352E+02
+  -.3880224E+00  -.5499590E+02
+  -.3870164E+00  -.5864141E+02
+  -.3860104E+00  -.6278472E+02
+  -.3850043E+00  -.6753535E+02
+  -.3839983E+00  -.7303747E+02
+  -.3829923E+00  -.7948480E+02
+  -.3819863E+00  -.8714394E+02
+  -.3809803E+00  -.9639210E+02
+  -.3799743E+00  -.1077812E+03
+  -.3789683E+00  -.1221523E+03
+  -.3779622E+00  -.1408533E+03
+  -.3769562E+00  -.1661884E+03
+  -.3759502E+00  -.2024496E+03
+  -.3749442E+00  -.2586492E+03
+  -.3739382E+00  -.3574694E+03
+  -.3729322E+00  -.5770132E+03
+  -.3719261E+00  -.1485755E+04
+  -.3709201E+00   .2613614E+04
+  -.3699141E+00   .6973544E+03
+  -.3689081E+00   .4030437E+03
+  -.3679021E+00   .2837651E+03
+  -.3668961E+00   .2191640E+03
+  -.3658901E+00   .1786538E+03
+  -.3648840E+00   .1508761E+03
+  -.3638780E+00   .1306430E+03
+  -.3628720E+00   .1152482E+03
+  -.3618660E+00   .1031413E+03
+  -.3608600E+00   .9337061E+02
+  -.3598540E+00   .8531922E+02
+  -.3588479E+00   .7856995E+02
+  -.3578419E+00   .7283049E+02
+  -.3568359E+00   .6788990E+02
+  -.3558299E+00   .6359218E+02
+  -.3548239E+00   .5981948E+02
+  -.3538179E+00   .5648108E+02
+  -.3528118E+00   .5350602E+02
+  -.3518058E+00   .5083802E+02
+  -.3507998E+00   .4843182E+02
+  -.3497938E+00   .4625068E+02
+  -.3487878E+00   .4426439E+02
+  -.3477818E+00   .4244793E+02
+  -.3467758E+00   .4078040E+02
+  -.3457697E+00   .3924417E+02
+  -.3447637E+00   .3782431E+02
+  -.3437577E+00   .3650805E+02
+  -.3427517E+00   .3528444E+02
+  -.3417457E+00   .3414402E+02
+  -.3407397E+00   .3307855E+02
+  -.3397336E+00   .3208088E+02
+  -.3387276E+00   .3114472E+02
+  -.3377216E+00   .3026453E+02
+  -.3367156E+00   .2943543E+02
+  -.3357096E+00   .2865309E+02
+  -.3347036E+00   .2791365E+02
+  -.3336976E+00   .2721366E+02
+  -.3326915E+00   .2655004E+02
+  -.3316855E+00   .2592001E+02
+  -.3306795E+00   .2532109E+02
+  -.3296735E+00   .2475100E+02
+  -.3286675E+00   .2420772E+02
+  -.3276615E+00   .2368939E+02
+  -.3266554E+00   .2319431E+02
+  -.3256494E+00   .2272096E+02
+  -.3246434E+00   .2226792E+02
+  -.3236374E+00   .2183391E+02
+  -.3226314E+00   .2141775E+02
+  -.3216254E+00   .2101835E+02
+  -.3206193E+00   .2063472E+02
+  -.3196133E+00   .2026593E+02
+  -.3186073E+00   .1991113E+02
+  -.3171623E+00   .1942444E+02
+  -.3156376E+00   .1893810E+02
+  -.3140264E+00   .1845211E+02
+  -.3123213E+00   .1796651E+02
+  -.3105141E+00   .1748131E+02
+  -.3085954E+00   .1699653E+02
+  -.3065549E+00   .1651220E+02
+  -.3043809E+00   .1602835E+02
+  -.3020601E+00   .1554499E+02
+  -.2995774E+00   .1506216E+02
+  -.2969158E+00   .1457990E+02
+  -.2940558E+00   .1409824E+02
+  -.2909751E+00   .1361721E+02
+  -.2876477E+00   .1313686E+02
+  -.2840439E+00   .1265724E+02
+  -.2801290E+00   .1217839E+02
+  -.2758625E+00   .1170037E+02
+  -.2711967E+00   .1122325E+02
+  -.2660755E+00   .1074707E+02
+  -.2604320E+00   .1027193E+02
+  -.2541863E+00   .9797882E+01
+  -.2472423E+00   .9325023E+01
+  -.2394837E+00   .8853438E+01
+  -.2307686E+00   .8383221E+01
+  -.2209230E+00   .7914467E+01
+  -.2097318E+00   .7447273E+01
+  -.1969276E+00   .6981727E+01
+  -.1821766E+00   .6517901E+01
+  -.1650600E+00   .6055837E+01
+  -.1450519E+00   .5595518E+01
+  -.1214943E+00   .5136836E+01
+  -.9357201E-01   .4679535E+01
+  -.6029577E-01   .4223137E+01
+  -.2051200E-01   .3766859E+01
+   .2703181E-01   .3309525E+01
+   .8352425E-01   .2849534E+01
+   .1497992E+00   .2384964E+01
+   .2259489E+00   .1913867E+01
+   .3109889E+00   .1434730E+01
+   .4028053E+00   .9468936E+00
+   .4985051E+00   .4506716E+00
+   .5950236E+00  -.5288664E-01
+   .6896767E+00  -.5623956E+00
+   .7804583E+00  -.1076468E+01
+   .8660791E+00  -.1593896E+01
+   .9458590E+00  -.2113700E+01
+   .1019570E+01  -.2635118E+01
+   .1087292E+01  -.3157571E+01
+   .1149291E+01  -.3680621E+01
+   .1205944E+01  -.4203939E+01
+   .1257671E+01  -.4727284E+01
+   .1304907E+01  -.5250476E+01
+   .1348076E+01  -.5773386E+01
+   .1387574E+01  -.6295921E+01
+   .1423771E+01  -.6818016E+01
+   .1457001E+01  -.7339630E+01
+   .1487565E+01  -.7860735E+01
+   .1515734E+01  -.8381318E+01
+   .1541748E+01  -.8901373E+01
+   .1565822E+01  -.9420903E+01
+   .1588145E+01  -.9939915E+01
+   .1608887E+01  -.1045842E+02
+   .1628198E+01  -.1097642E+02
+   .1646210E+01  -.1149395E+02
+   .1663043E+01  -.1201101E+02
+   .1678802E+01  -.1252762E+02
+   .1693580E+01  -.1304379E+02
+   .1707463E+01  -.1355955E+02
+   .1720525E+01  -.1407491E+02
+   .1732835E+01  -.1458988E+02
+   .1744451E+01  -.1510448E+02
+   .1755430E+01  -.1561872E+02
+   .1765821E+01  -.1613262E+02
+   .1775667E+01  -.1664619E+02
+   .1785010E+01  -.1715945E+02
+   .1793886E+01  -.1767240E+02
+   .1802327E+01  -.1818506E+02
+   .1810365E+01  -.1869745E+02
+   .1818027E+01  -.1920956E+02
+   .1825338E+01  -.1972142E+02
+   .1832320E+01  -.2023302E+02
+   .1839303E+01  -.2076844E+02
+   .1846286E+01  -.2132942E+02
+   .1853269E+01  -.2191791E+02
+   .1860252E+01  -.2253601E+02
+   .1867234E+01  -.2318610E+02
+   .1874217E+01  -.2387079E+02
+   .1881200E+01  -.2459298E+02
+   .1888183E+01  -.2535591E+02
+   .1895165E+01  -.2616320E+02
+   .1902148E+01  -.2701894E+02
+   .1909131E+01  -.2792769E+02
+   .1916114E+01  -.2889463E+02
+   .1923096E+01  -.2992565E+02
+   .1930079E+01  -.3102743E+02
+   .1937062E+01  -.3220765E+02
+   .1944045E+01  -.3347510E+02
+   .1951028E+01  -.3483998E+02
+   .1958010E+01  -.3631410E+02
+   .1964993E+01  -.3791130E+02
+   .1971976E+01  -.3964783E+02
+   .1978959E+01  -.4154297E+02
+   .1985941E+01  -.4361968E+02
+   .1992924E+01  -.4590562E+02
+   .1999907E+01  -.4843435E+02
+   .2006890E+01  -.5124700E+02
+&
+  -.2000000E+01   .4257949E+01
+  -.1970000E+01   .4203628E+01
+  -.1940000E+01   .4148600E+01
+  -.1910000E+01   .4092833E+01
+  -.1880000E+01   .4036297E+01
+  -.1850000E+01   .3978957E+01
+  -.1820000E+01   .3920774E+01
+  -.1790000E+01   .3861711E+01
+  -.1760000E+01   .3801723E+01
+  -.1730000E+01   .3740764E+01
+  -.1700000E+01   .3678784E+01
+  -.1670000E+01   .3615728E+01
+  -.1640000E+01   .3551537E+01
+  -.1610000E+01   .3486147E+01
+  -.1580000E+01   .3419488E+01
+  -.1550000E+01   .3351483E+01
+  -.1520000E+01   .3282047E+01
+  -.1490000E+01   .3211089E+01
+  -.1460000E+01   .3138505E+01
+  -.1430000E+01   .3064183E+01
+  -.1400000E+01   .2987999E+01
+  -.1370000E+01   .2909813E+01
+  -.1340000E+01   .2829469E+01
+  -.1310000E+01   .2746794E+01
+  -.1280000E+01   .2661592E+01
+  -.1250000E+01   .2573642E+01
+  -.1220000E+01   .2482694E+01
+  -.1190000E+01   .2388460E+01
+  -.1160000E+01   .2290616E+01
+  -.1130000E+01   .2188782E+01
+  -.1100000E+01   .2082524E+01
+  -.1070000E+01   .1971332E+01
+  -.1040000E+01   .1854609E+01
+  -.1010000E+01   .1731649E+01
+  -.9800000E+00   .1601613E+01
+  -.9770000E+00   .1588183E+01
+  -.9740000E+00   .1574671E+01
+  -.9710000E+00   .1561076E+01
+  -.9680000E+00   .1547397E+01
+  -.9650000E+00   .1533632E+01
+  -.9620000E+00   .1519781E+01
+  -.9590000E+00   .1505843E+01
+  -.9560000E+00   .1491815E+01
+  -.9530000E+00   .1477697E+01
+  -.9500000E+00   .1463487E+01
+  -.9470000E+00   .1449185E+01
+  -.9440000E+00   .1434788E+01
+  -.9410000E+00   .1420296E+01
+  -.9380000E+00   .1405706E+01
+  -.9350000E+00   .1391018E+01
+  -.9320000E+00   .1376230E+01
+  -.9290000E+00   .1361340E+01
+  -.9260000E+00   .1346347E+01
+  -.9230000E+00   .1331249E+01
+  -.9200000E+00   .1316046E+01
+  -.9170000E+00   .1300734E+01
+  -.9140000E+00   .1285312E+01
+  -.9110000E+00   .1269780E+01
+  -.9080000E+00   .1254134E+01
+  -.9050000E+00   .1238373E+01
+  -.9020000E+00   .1222496E+01
+  -.8990000E+00   .1206500E+01
+  -.8960000E+00   .1190383E+01
+  -.8930000E+00   .1174144E+01
+  -.8900000E+00   .1157781E+01
+  -.8870000E+00   .1141291E+01
+  -.8840000E+00   .1124672E+01
+  -.8810000E+00   .1107922E+01
+  -.8780000E+00   .1091040E+01
+  -.8750000E+00   .1074022E+01
+  -.8720000E+00   .1056866E+01
+  -.8690000E+00   .1039571E+01
+  -.8660000E+00   .1022133E+01
+  -.8630000E+00   .1004551E+01
+  -.8600000E+00   .9868209E+00
+  -.8570000E+00   .9689410E+00
+  -.8540000E+00   .9509084E+00
+  -.8510000E+00   .9327205E+00
+  -.8480000E+00   .9143744E+00
+  -.8450000E+00   .8958673E+00
+  -.8420000E+00   .8771961E+00
+  -.8390000E+00   .8583580E+00
+  -.8360000E+00   .8393497E+00
+  -.8330000E+00   .8201682E+00
+  -.8300000E+00   .8008101E+00
+  -.8270000E+00   .7812721E+00
+  -.8240000E+00   .7615508E+00
+  -.8210000E+00   .7416426E+00
+  -.8180000E+00   .7215440E+00
+  -.8150000E+00   .7012511E+00
+  -.8120000E+00   .6807603E+00
+  -.8090000E+00   .6600675E+00
+  -.8060000E+00   .6391687E+00
+  -.8030000E+00   .6180598E+00
+  -.8000000E+00   .5967366E+00
+  -.7970000E+00   .5751946E+00
+  -.7940000E+00   .5534293E+00
+  -.7910000E+00   .5314361E+00
+  -.7880000E+00   .5092103E+00
+  -.7850000E+00   .4867468E+00
+  -.7820000E+00   .4640408E+00
+  -.7790000E+00   .4410869E+00
+  -.7760000E+00   .4178798E+00
+  -.7730000E+00   .3944140E+00
+  -.7700000E+00   .3706839E+00
+  -.7670000E+00   .3466835E+00
+  -.7640000E+00   .3224068E+00
+  -.7610000E+00   .2978476E+00
+  -.7580000E+00   .2729994E+00
+  -.7550000E+00   .2478558E+00
+  -.7520000E+00   .2224097E+00
+  -.7490000E+00   .1966542E+00
+  -.7460000E+00   .1705820E+00
+  -.7430000E+00   .1441856E+00
+  -.7400000E+00   .1174572E+00
+  -.7370000E+00   .9038879E-01
+  -.7340000E+00   .6297207E-01
+  -.7310000E+00   .3519849E-01
+  -.7280000E+00   .7059179E-02
+  -.7250000E+00  -.2145502E-01
+  -.7220000E+00  -.5035360E-01
+  -.7190000E+00  -.7964636E-01
+  -.7160000E+00  -.1093435E+00
+  -.7130000E+00  -.1394555E+00
+  -.7100000E+00  -.1699932E+00
+  -.7070000E+00  -.2009680E+00
+  -.7040000E+00  -.2323917E+00
+  -.7010000E+00  -.2642762E+00
+  -.6980000E+00  -.2966342E+00
+  -.6950000E+00  -.3294789E+00
+  -.6920000E+00  -.3628237E+00
+  -.6890000E+00  -.3966828E+00
+  -.6860000E+00  -.4310708E+00
+  -.6830000E+00  -.4660029E+00
+  -.6800000E+00  -.5014950E+00
+  -.6770000E+00  -.5375634E+00
+  -.6740000E+00  -.5742254E+00
+  -.6710000E+00  -.6114987E+00
+  -.6680000E+00  -.6494019E+00
+  -.6650000E+00  -.6879544E+00
+  -.6620000E+00  -.7271762E+00
+  -.6590000E+00  -.7670885E+00
+  -.6560000E+00  -.8077131E+00
+  -.6530000E+00  -.8490728E+00
+  -.6500000E+00  -.8911918E+00
+  -.6470000E+00  -.9340947E+00
+  -.6440000E+00  -.9778079E+00
+  -.6410000E+00  -.1022358E+01
+  -.6380000E+00  -.1067775E+01
+  -.6350000E+00  -.1114087E+01
+  -.6320000E+00  -.1161327E+01
+  -.6290000E+00  -.1209527E+01
+  -.6260000E+00  -.1258721E+01
+  -.6230000E+00  -.1308945E+01
+  -.6200000E+00  -.1360238E+01
+  -.6170000E+00  -.1412640E+01
+  -.6140000E+00  -.1466191E+01
+  -.6110000E+00  -.1520937E+01
+  -.6080000E+00  -.1576922E+01
+  -.6050000E+00  -.1634198E+01
+  -.6020000E+00  -.1692814E+01
+  -.5990000E+00  -.1752824E+01
+  -.5960000E+00  -.1814288E+01
+  -.5930000E+00  -.1877264E+01
+  -.5900000E+00  -.1941816E+01
+  -.5870000E+00  -.2008013E+01
+  -.5840000E+00  -.2075927E+01
+  -.5810000E+00  -.2145632E+01
+  -.5780000E+00  -.2217210E+01
+  -.5750000E+00  -.2290746E+01
+  -.5720000E+00  -.2366331E+01
+  -.5690000E+00  -.2444062E+01
+  -.5660000E+00  -.2524042E+01
+  -.5630000E+00  -.2606380E+01
+  -.5600000E+00  -.2691194E+01
+  -.5570000E+00  -.2778608E+01
+  -.5540000E+00  -.2868756E+01
+  -.5510000E+00  -.2961781E+01
+  -.5480000E+00  -.3057838E+01
+  -.5450000E+00  -.3157089E+01
+  -.5420000E+00  -.3259713E+01
+  -.5390000E+00  -.3365898E+01
+  -.5360000E+00  -.3475852E+01
+  -.5330000E+00  -.3589794E+01
+  -.5300000E+00  -.3707964E+01
+  -.5270000E+00  -.3830620E+01
+  -.5240000E+00  -.3958043E+01
+  -.5210000E+00  -.4090537E+01
+  -.5180000E+00  -.4228433E+01
+  -.5150000E+00  -.4372093E+01
+  -.5120000E+00  -.4521910E+01
+  -.5090000E+00  -.4678315E+01
+  -.5060000E+00  -.4841781E+01
+  -.5030000E+00  -.5012826E+01
+  -.5000000E+00  -.5192023E+01
+  -.4970000E+00  -.5380001E+01
+  -.4940000E+00  -.5577459E+01
+  -.4910000E+00  -.5785171E+01
+  -.4880000E+00  -.6003998E+01
+  -.4850000E+00  -.6234901E+01
+  -.4820000E+00  -.6478957E+01
+  -.4790000E+00  -.6737372E+01
+  -.4760000E+00  -.7011509E+01
+  -.4730000E+00  -.7302907E+01
+  -.4700000E+00  -.7613313E+01
+  -.4670000E+00  -.7944722E+01
+  -.4640000E+00  -.8299414E+01
+  -.4610000E+00  -.8680019E+01
+  -.4580000E+00  -.9089574E+01
+  -.4550000E+00  -.9531614E+01
+  -.4520000E+00  -.1001028E+02
+  -.4490000E+00  -.1053043E+02
+  -.4460000E+00  -.1109785E+02
+  -.4430000E+00  -.1171944E+02
+  -.4400000E+00  -.1240352E+02
+  -.4370000E+00  -.1316020E+02
+  -.4340000E+00  -.1400190E+02
+  -.4310000E+00  -.1494407E+02
+  -.4280000E+00  -.1600612E+02
+  -.4250000E+00  -.1721281E+02
+  -.4220000E+00  -.1859626E+02
+  -.4190000E+00  -.2019883E+02
+  -.4160000E+00  -.2207761E+02
+  -.4130000E+00  -.2431143E+02
+  -.4100000E+00  -.2701229E+02
+  -.4070000E+00  -.3034483E+02
+  -.4040000E+00  -.3456141E+02
+  -.4010000E+00  -.4006949E+02
+  -.3980000E+00  -.4757246E+02
+  -.3950000E+00  -.5839782E+02
+  -.3920000E+00  -.7538683E+02
+  -.3890000E+00  -.1059124E+03
+  -.3860000E+00  -.1769056E+03
+  -.3830000E+00  -.5273958E+03
+  -.3800000E+00   .5465111E+03
+  -.3770000E+00   .1809424E+03
+  -.3740000E+00   .1087427E+03
+  -.3710000E+00   .7788395E+02
+  -.3680000E+00   .6075703E+02
+  -.3650000E+00   .4986095E+02
+  -.3620000E+00   .4231638E+02
+  -.3590000E+00   .3678122E+02
+  -.3560000E+00   .3254555E+02
+  -.3530000E+00   .2919859E+02
+  -.3500000E+00   .2648619E+02
+  -.3470000E+00   .2424264E+02
+  -.3440000E+00   .2235529E+02
+  -.3410000E+00   .2074490E+02
+  -.3380000E+00   .1935408E+02
+  -.3350000E+00   .1814027E+02
+  -.3320000E+00   .1707123E+02
+  -.3290000E+00   .1612209E+02
+  -.3260000E+00   .1527336E+02
+  -.3230000E+00   .1450953E+02
+  -.3200000E+00   .1381814E+02
+  -.3170000E+00   .1318905E+02
+  -.3140000E+00   .1261389E+02
+  -.3110000E+00   .1208575E+02
+  -.3080000E+00   .1159883E+02
+  -.3050000E+00   .1114823E+02
+  -.3020000E+00   .1072981E+02
+  -.2990000E+00   .1034002E+02
+  -.2960000E+00   .9975801E+01
+  -.2930000E+00   .9634517E+01
+  -.2900000E+00   .9313871E+01
+  -.2870000E+00   .9011859E+01
+  -.2840000E+00   .8726721E+01
+  -.2810000E+00   .8456906E+01
+  -.2780000E+00   .8201041E+01
+  -.2750000E+00   .7957907E+01
+  -.2720000E+00   .7726416E+01
+  -.2690000E+00   .7505595E+01
+  -.2660000E+00   .7294570E+01
+  -.2630000E+00   .7092554E+01
+  -.2600000E+00   .6898836E+01
+  -.2570000E+00   .6712771E+01
+  -.2540000E+00   .6533774E+01
+  -.2510000E+00   .6361310E+01
+  -.2480000E+00   .6194893E+01
+  -.2450000E+00   .6034075E+01
+  -.2420000E+00   .5878444E+01
+  -.2390000E+00   .5727624E+01
+  -.2360000E+00   .5581263E+01
+  -.2330000E+00   .5439038E+01
+  -.2300000E+00   .5300648E+01
+  -.2270000E+00   .5165814E+01
+  -.2240000E+00   .5034273E+01
+  -.2210000E+00   .4905781E+01
+  -.2180000E+00   .4780108E+01
+  -.2150000E+00   .4657038E+01
+  -.2120000E+00   .4536365E+01
+  -.2090000E+00   .4417896E+01
+  -.2060000E+00   .4301447E+01
+  -.2030000E+00   .4186842E+01
+  -.2000000E+00   .4073913E+01
+  -.1970000E+00   .3962499E+01
+  -.1940000E+00   .3852443E+01
+  -.1910000E+00   .3743597E+01
+  -.1880000E+00   .3635812E+01
+  -.1850000E+00   .3528947E+01
+  -.1820000E+00   .3422862E+01
+  -.1790000E+00   .3317418E+01
+  -.1760000E+00   .3212482E+01
+  -.1730000E+00   .3107917E+01
+  -.1700000E+00   .3003589E+01
+  -.1670000E+00   .2899364E+01
+  -.1640000E+00   .2795107E+01
+  -.1610000E+00   .2690679E+01
+  -.1580000E+00   .2585943E+01
+  -.1550000E+00   .2480756E+01
+  -.1520000E+00   .2374973E+01
+  -.1490000E+00   .2268443E+01
+  -.1460000E+00   .2161013E+01
+  -.1430000E+00   .2052520E+01
+  -.1400000E+00   .1942797E+01
+  -.1370000E+00   .1831667E+01
+  -.1340000E+00   .1718946E+01
+  -.1310000E+00   .1604437E+01
+  -.1280000E+00   .1487933E+01
+  -.1250000E+00   .1369213E+01
+  -.1220000E+00   .1248041E+01
+  -.1190000E+00   .1124162E+01
+  -.1160000E+00   .9973053E+00
+  -.1130000E+00   .8671753E+00
+  -.1100000E+00   .7334528E+00
+  -.1070000E+00   .5957903E+00
+  -.1040000E+00   .4538085E+00
+  -.1010000E+00   .3070921E+00
+  -.9800002E-01   .1551844E+00
+  -.9500002E-01  -.2418353E-02
+  -.9200002E-01  -.1662739E+00
+  -.8900002E-01  -.3370018E+00
+  -.8600002E-01  -.5152931E+00
+  -.8300002E-01  -.7019217E+00
+  -.8000001E-01  -.8977574E+00
+  -.7700001E-01  -.1103782E+01
+  -.7400001E-01  -.1321109E+01
+  -.7100001E-01  -.1551006E+01
+  -.6800001E-01  -.1794924E+01
+  -.6500001E-01  -.2054533E+01
+  -.6200001E-01  -.2331764E+01
+  -.5900001E-01  -.2628864E+01
+  -.5600001E-01  -.2948462E+01
+  -.5300001E-01  -.3293660E+01
+  -.5000001E-01  -.3668136E+01
+  -.4700001E-01  -.4076295E+01
+  -.4400001E-01  -.4523453E+01
+  -.4100001E-01  -.5016086E+01
+  -.3800001E-01  -.5562168E+01
+  -.3500001E-01  -.6171632E+01
+  -.3200001E-01  -.6857009E+01
+  -.2900001E-01  -.7634340E+01
+  -.2600001E-01  -.8524499E+01
+  -.2300001E-01  -.9555164E+01
+  -.2000001E-01  -.1076383E+02
+  -.1700001E-01  -.1220260E+02
+  -.1400001E-01  -.1394607E+02
+  -.1100001E-01  -.1610488E+02
+  -.8000014E-02  -.1885060E+02
+  -.5000014E-02  -.2246424E+02
+  -.2000014E-02  -.2744020E+02
+   .9999857E-03  -.3473611E+02
+   .3999986E-02  -.4648160E+02
+   .6999986E-02  -.6856141E+02
+   .9999986E-02  -.1254169E+03
+   .1299999E-01  -.6056106E+03
+   .1599999E-01   .2270282E+03
+   .1899999E-01   .9788892E+02
+   .2199999E-01   .6328893E+02
+   .2499999E-01   .4722207E+02
+   .2799999E-01   .3793759E+02
+   .3099999E-01   .3188553E+02
+   .3399999E-01   .2762540E+02
+   .3699999E-01   .2446196E+02
+   .3999999E-01   .2201847E+02
+   .4299999E-01   .2007304E+02
+   .4599999E-01   .1848649E+02
+   .4899999E-01   .1716707E+02
+   .5199999E-01   .1605190E+02
+   .5499999E-01   .1509636E+02
+   .5799999E-01   .1426800E+02
+   .6099999E-01   .1354257E+02
+   .6399999E-01   .1290166E+02
+   .6699999E-01   .1233099E+02
+   .6999999E-01   .1181932E+02
+   .7299999E-01   .1135771E+02
+   .7599999E-01   .1093893E+02
+   .7899999E-01   .1055708E+02
+   .8199999E-01   .1020732E+02
+   .8499999E-01   .9885586E+01
+   .8799999E-01   .9588503E+01
+   .9099999E-01   .9313209E+01
+   .9399999E-01   .9057269E+01
+   .9699999E-01   .8818602E+01
+   .9999999E-01   .8595413E+01
+   .1030000E+00   .8386152E+01
+   .1060000E+00   .8189468E+01
+   .1090000E+00   .8004180E+01
+   .1120000E+00   .7829253E+01
+   .1150000E+00   .7663772E+01
+   .1180000E+00   .7506929E+01
+   .1210000E+00   .7358007E+01
+   .1240000E+00   .7216363E+01
+   .1270000E+00   .7081426E+01
+   .1300000E+00   .6952683E+01
+   .1330000E+00   .6829671E+01
+   .1360000E+00   .6711974E+01
+   .1390000E+00   .6599214E+01
+   .1420000E+00   .6491050E+01
+   .1450000E+00   .6387170E+01
+   .1480000E+00   .6287293E+01
+   .1510000E+00   .6191159E+01
+   .1540000E+00   .6098532E+01
+   .1570000E+00   .6009195E+01
+   .1600000E+00   .5922950E+01
+   .1630000E+00   .5839614E+01
+   .1660000E+00   .5759017E+01
+   .1690000E+00   .5681004E+01
+   .1720000E+00   .5605430E+01
+   .1750000E+00   .5532163E+01
+   .1780000E+00   .5461079E+01
+   .1810000E+00   .5392063E+01
+   .1840000E+00   .5325007E+01
+   .1870000E+00   .5259813E+01
+   .1900000E+00   .5196387E+01
+   .1930000E+00   .5134643E+01
+   .1960000E+00   .5074500E+01
+   .1990000E+00   .5015882E+01
+   .2020000E+00   .4958718E+01
+   .2050000E+00   .4902941E+01
+   .2080000E+00   .4848489E+01
+   .2110000E+00   .4795302E+01
+   .2140000E+00   .4743327E+01
+   .2170000E+00   .4692510E+01
+   .2200000E+00   .4642802E+01
+   .2230000E+00   .4594157E+01
+   .2260000E+00   .4546532E+01
+   .2290000E+00   .4499885E+01
+   .2320000E+00   .4454176E+01
+   .2350000E+00   .4409369E+01
+   .2380000E+00   .4365429E+01
+   .2410000E+00   .4322323E+01
+   .2440000E+00   .4280018E+01
+   .2470000E+00   .4238485E+01
+   .2500000E+00   .4197696E+01
+   .2530000E+00   .4157623E+01
+   .2560000E+00   .4118240E+01
+   .2590000E+00   .4079524E+01
+   .2620000E+00   .4041451E+01
+   .2650000E+00   .4003998E+01
+   .2680000E+00   .3967144E+01
+   .2710000E+00   .3930869E+01
+   .2740000E+00   .3895154E+01
+   .2770000E+00   .3859979E+01
+   .2800000E+00   .3825328E+01
+   .2830000E+00   .3791184E+01
+   .2860000E+00   .3757530E+01
+   .2890000E+00   .3724350E+01
+   .2920000E+00   .3691631E+01
+   .2950000E+00   .3659357E+01
+   .2980000E+00   .3627515E+01
+   .3010000E+00   .3596092E+01
+   .3040000E+00   .3565076E+01
+   .3070000E+00   .3534453E+01
+   .3100000E+00   .3504213E+01
+   .3130000E+00   .3474345E+01
+   .3160000E+00   .3444837E+01
+   .3190000E+00   .3415680E+01
+   .3220000E+00   .3386864E+01
+   .3250000E+00   .3358378E+01
+   .3280000E+00   .3330214E+01
+   .3310000E+00   .3302362E+01
+   .3340000E+00   .3274815E+01
+   .3370000E+00   .3247564E+01
+   .3400000E+00   .3220602E+01
+   .3430000E+00   .3193919E+01
+   .3460000E+00   .3167510E+01
+   .3490000E+00   .3141366E+01
+   .3520000E+00   .3115481E+01
+   .3550000E+00   .3089849E+01
+   .3580000E+00   .3064462E+01
+   .3610000E+00   .3039314E+01
+   .3640000E+00   .3014401E+01
+   .3670000E+00   .2989714E+01
+   .3700000E+00   .2965250E+01
+   .3730000E+00   .2941002E+01
+   .3760000E+00   .2916966E+01
+   .3790000E+00   .2893135E+01
+   .3820000E+00   .2869506E+01
+   .3850000E+00   .2846072E+01
+   .3880000E+00   .2822831E+01
+   .3910000E+00   .2799776E+01
+   .3940000E+00   .2776904E+01
+   .3970000E+00   .2754210E+01
+   .4000000E+00   .2731690E+01
+   .4030000E+00   .2709341E+01
+   .4060000E+00   .2687158E+01
+   .4090000E+00   .2665137E+01
+   .4120000E+00   .2643275E+01
+   .4150000E+00   .2621568E+01
+   .4180000E+00   .2600013E+01
+   .4210000E+00   .2578606E+01
+   .4240000E+00   .2557344E+01
+   .4270000E+00   .2536224E+01
+   .4300000E+00   .2515242E+01
+   .4330000E+00   .2494396E+01
+   .4360000E+00   .2473683E+01
+   .4390000E+00   .2453100E+01
+   .4420000E+00   .2432643E+01
+   .4450000E+00   .2412311E+01
+   .4480000E+00   .2392100E+01
+   .4510000E+00   .2372008E+01
+   .4540000E+00   .2352033E+01
+   .4570000E+00   .2332172E+01
+   .4600000E+00   .2312422E+01
+   .4630000E+00   .2292781E+01
+   .4660000E+00   .2273248E+01
+   .4690000E+00   .2253819E+01
+   .4720000E+00   .2234493E+01
+   .4750000E+00   .2215267E+01
+   .4780000E+00   .2196139E+01
+   .4810000E+00   .2177108E+01
+   .4840000E+00   .2158171E+01
+   .4870000E+00   .2139326E+01
+   .4900000E+00   .2120572E+01
+   .4930000E+00   .2101906E+01
+   .4960000E+00   .2083328E+01
+   .4990000E+00   .2064834E+01
+   .5020000E+00   .2046424E+01
+   .5050000E+00   .2028095E+01
+   .5080000E+00   .2009847E+01
+   .5110000E+00   .1991677E+01
+   .5140000E+00   .1973583E+01
+   .5170000E+00   .1955565E+01
+   .5200000E+00   .1937621E+01
+   .5230000E+00   .1919749E+01
+   .5260000E+00   .1901948E+01
+   .5290000E+00   .1884216E+01
+   .5320000E+00   .1866552E+01
+   .5350000E+00   .1848955E+01
+   .5380000E+00   .1831424E+01
+   .5410000E+00   .1813956E+01
+   .5440000E+00   .1796551E+01
+   .5470000E+00   .1779208E+01
+   .5500000E+00   .1761925E+01
+   .5530000E+00   .1744701E+01
+   .5560000E+00   .1727534E+01
+   .5590000E+00   .1710425E+01
+   .5620000E+00   .1693371E+01
+   .5650000E+00   .1676372E+01
+   .5680000E+00   .1659425E+01
+   .5710000E+00   .1642532E+01
+   .5740000E+00   .1625689E+01
+   .5770000E+00   .1608897E+01
+   .5800000E+00   .1592154E+01
+   .5830000E+00   .1575459E+01
+   .5860000E+00   .1558811E+01
+   .5890000E+00   .1542210E+01
+   .5920000E+00   .1525653E+01
+   .5950000E+00   .1509142E+01
+   .5980000E+00   .1492673E+01
+   .6010000E+00   .1476248E+01
+   .6040000E+00   .1459863E+01
+   .6070000E+00   .1443520E+01
+   .6100000E+00   .1427217E+01
+   .6130000E+00   .1410953E+01
+   .6160000E+00   .1394727E+01
+   .6190000E+00   .1378539E+01
+   .6220000E+00   .1362387E+01
+   .6250000E+00   .1346271E+01
+   .6280000E+00   .1330191E+01
+   .6310000E+00   .1314145E+01
+   .6340000E+00   .1298132E+01
+   .6370000E+00   .1282153E+01
+   .6400000E+00   .1266205E+01
+   .6430000E+00   .1250290E+01
+   .6460000E+00   .1234404E+01
+   .6490000E+00   .1218549E+01
+   .6520000E+00   .1202724E+01
+   .6550000E+00   .1186927E+01
+   .6580000E+00   .1171158E+01
+   .6610000E+00   .1155417E+01
+   .6640000E+00   .1139702E+01
+   .6670000E+00   .1124014E+01
+   .6700000E+00   .1108351E+01
+   .6730000E+00   .1092713E+01
+   .6760000E+00   .1077100E+01
+   .6790000E+00   .1061510E+01
+   .6820000E+00   .1045943E+01
+   .6850000E+00   .1030399E+01
+   .6880000E+00   .1014877E+01
+   .6910000E+00   .9993760E+00
+   .6940000E+00   .9838962E+00
+   .6970000E+00   .9684367E+00
+   .7000000E+00   .9529969E+00
+   .7030000E+00   .9375764E+00
+   .7060000E+00   .9221746E+00
+   .7090000E+00   .9067910E+00
+   .7120000E+00   .8914251E+00
+   .7150000E+00   .8760764E+00
+   .7180000E+00   .8607443E+00
+   .7210000E+00   .8454284E+00
+   .7240000E+00   .8301283E+00
+   .7270000E+00   .8148433E+00
+   .7300000E+00   .7995730E+00
+   .7330000E+00   .7843170E+00
+   .7360000E+00   .7690748E+00
+   .7390000E+00   .7538459E+00
+   .7420000E+00   .7386299E+00
+   .7450000E+00   .7234264E+00
+   .7480000E+00   .7082348E+00
+   .7510000E+00   .6930547E+00
+   .7540000E+00   .6778857E+00
+   .7570000E+00   .6627274E+00
+   .7600000E+00   .6475794E+00
+   .7630000E+00   .6324411E+00
+   .7660000E+00   .6173123E+00
+   .7690000E+00   .6021925E+00
+   .7720000E+00   .5870812E+00
+   .7750000E+00   .5719782E+00
+   .7780000E+00   .5568829E+00
+   .7810000E+00   .5417950E+00
+   .7840000E+00   .5267140E+00
+   .7870000E+00   .5116397E+00
+   .7900000E+00   .4965716E+00
+   .7930000E+00   .4815093E+00
+   .7960000E+00   .4664525E+00
+   .7990000E+00   .4514008E+00
+   .8020000E+00   .4363537E+00
+   .8050000E+00   .4213110E+00
+   .8080000E+00   .4062723E+00
+   .8110000E+00   .3912372E+00
+   .8140000E+00   .3762054E+00
+   .8170000E+00   .3611765E+00
+   .8200000E+00   .3461501E+00
+   .8230000E+00   .3311259E+00
+   .8260000E+00   .3161036E+00
+   .8290000E+00   .3010828E+00
+   .8320000E+00   .2860632E+00
+   .8350000E+00   .2710444E+00
+   .8380000E+00   .2560261E+00
+   .8410000E+00   .2410079E+00
+   .8440000E+00   .2259896E+00
+   .8470000E+00   .2109708E+00
+   .8500000E+00   .1959512E+00
+   .8530000E+00   .1809305E+00
+   .8560000E+00   .1659082E+00
+   .8590000E+00   .1508843E+00
+   .8620000E+00   .1358582E+00
+   .8650000E+00   .1208297E+00
+   .8680000E+00   .1057984E+00
+   .8710000E+00   .9076416E-01
+   .8740000E+00   .7572656E-01
+   .8770000E+00   .6068530E-01
+   .8800000E+00   .4564009E-01
+   .8830000E+00   .3059062E-01
+   .8860000E+00   .1553660E-01
+   .8890000E+00   .4777168E-03
+   .8920000E+00  -.1458632E-01
+   .8950000E+00  -.2965581E-01
+   .8980000E+00  -.4473104E-01
+   .9010000E+00  -.5981231E-01
+   .9040000E+00  -.7489990E-01
+   .9070000E+00  -.8999412E-01
+   .9100000E+00  -.1050952E+00
+   .9130000E+00  -.1202036E+00
+   .9160000E+00  -.1353193E+00
+   .9190000E+00  -.1504429E+00
+   .9220000E+00  -.1655745E+00
+   .9250000E+00  -.1807144E+00
+   .9280000E+00  -.1958630E+00
+   .9310000E+00  -.2110204E+00
+   .9340000E+00  -.2261870E+00
+   .9370000E+00  -.2413630E+00
+   .9400000E+00  -.2565488E+00
+   .9430000E+00  -.2717445E+00
+   .9460000E+00  -.2869505E+00
+   .9490000E+00  -.3021670E+00
+   .9520000E+00  -.3173944E+00
+   .9550000E+00  -.3326328E+00
+   .9580000E+00  -.3478826E+00
+   .9610000E+00  -.3631440E+00
+   .9640000E+00  -.3784173E+00
+   .9670000E+00  -.3937027E+00
+   .9700000E+00  -.4090006E+00
+   .9730000E+00  -.4243112E+00
+   .9760000E+00  -.4396347E+00
+   .9790000E+00  -.4549714E+00
+   .9820000E+00  -.4703216E+00
+   .9850000E+00  -.4856856E+00
+   .9880000E+00  -.5010635E+00
+   .9910000E+00  -.5164558E+00
+   .9940000E+00  -.5318625E+00
+   .9970000E+00  -.5472841E+00
+   .1000000E+01  -.5627207E+00
+   .1003000E+01  -.5781726E+00
+   .1033000E+01  -.7335911E+00
+   .1063000E+01  -.8908248E+00
+   .1093000E+01  -.1050130E+01
+   .1123000E+01  -.1211765E+01
+   .1153000E+01  -.1375988E+01
+   .1183000E+01  -.1543067E+01
+   .1213000E+01  -.1713272E+01
+   .1243000E+01  -.1886886E+01
+   .1273000E+01  -.2064202E+01
+   .1303000E+01  -.2245526E+01
+   .1333000E+01  -.2431180E+01
+   .1363000E+01  -.2621505E+01
+   .1393000E+01  -.2816864E+01
+   .1423000E+01  -.3017641E+01
+   .1453000E+01  -.3224251E+01
+   .1483000E+01  -.3437136E+01
+   .1513000E+01  -.3656775E+01
+   .1543000E+01  -.3883687E+01
+   .1573000E+01  -.4118433E+01
+   .1603000E+01  -.4361625E+01
+   .1633000E+01  -.4613934E+01
+   .1663000E+01  -.4876091E+01
+   .1693000E+01  -.5148904E+01
+   .1723000E+01  -.5433261E+01
+   .1753000E+01  -.5730147E+01
+   .1783000E+01  -.6040654E+01
+   .1813000E+01  -.6365998E+01
+   .1843000E+01  -.6707539E+01
+   .1873000E+01  -.7066804E+01
+   .1903000E+01  -.7445509E+01
+   .1933000E+01  -.7845598E+01
+   .1963000E+01  -.8269275E+01
+   .1993000E+01  -.8719055E+01
+&
+-0.540203 -19
+&
+@ with g1
+@ g1 on
+  -.2000000E+01   .4514214E+01
+  -.1699170E+01   .3990379E+01
+  -.1429090E+01   .3462285E+01
+  -.1190151E+01   .2929244E+01
+  -.9824129E+00   .2390656E+01
+  -.8053163E+00   .1846271E+01
+  -.6573873E+00   .1296476E+01
+  -.5360983E+00   .7424306E+00
+  -.4380345E+00   .1858847E+00
+  -.3593403E+00  -.3712702E+00
+  -.2962361E+00  -.9274309E+00
+  -.2453890E+00  -.1481491E+01
+  -.2040664E+00  -.2032833E+01
+  -.1701272E+00  -.2581204E+01
+  -.1419345E+00  -.3126594E+01
+  -.1182495E+00  -.3669124E+01
+  -.9813580E-01  -.4208983E+01
+  -.8088223E-01  -.4746384E+01
+  -.6594435E-01  -.5281542E+01
+  -.5290143E-01  -.5814660E+01
+  -.4142497E-01  -.6345925E+01
+  -.3125581E-01  -.6875509E+01
+  -.2218739E-01  -.7403563E+01
+  -.1405344E-01  -.7930224E+01
+  -.6718871E-02  -.8455613E+01
+  -.7298115E-04  -.8979837E+01
+   .5975734E-02  -.9502993E+01
+   .1150348E-01  -.1002517E+02
+   .1657419E-01  -.1054643E+02
+   .2124185E-01  -.1106686E+02
+   .2555238E-01  -.1158651E+02
+   .2954501E-01  -.1210543E+02
+   .3325348E-01  -.1262369E+02
+   .3670696E-01  -.1314131E+02
+   .3993079E-01  -.1365835E+02
+   .4294705E-01  -.1417484E+02
+   .4577513E-01  -.1469081E+02
+   .4843207E-01  -.1520630E+02
+   .5093291E-01  -.1572133E+02
+   .5329100E-01  -.1623593E+02
+   .5551821E-01  -.1675012E+02
+   .5762514E-01  -.1726393E+02
+   .5962127E-01  -.1777737E+02
+   .6151511E-01  -.1829046E+02
+   .6331433E-01  -.1880322E+02
+   .6502585E-01  -.1931567E+02
+   .6665593E-01  -.1982782E+02
+   .6821025E-01  -.2033969E+02
+   .6976457E-01  -.2087622E+02
+   .7131889E-01  -.2143923E+02
+   .7287321E-01  -.2203077E+02
+   .7442753E-01  -.2265307E+02
+   .7598184E-01  -.2330860E+02
+   .7753616E-01  -.2400013E+02
+   .7909048E-01  -.2473070E+02
+   .8064480E-01  -.2550376E+02
+   .8219912E-01  -.2632312E+02
+   .8375344E-01  -.2719310E+02
+   .8530776E-01  -.2811857E+02
+   .8686208E-01  -.2910503E+02
+   .8841640E-01  -.3015874E+02
+   .8997072E-01  -.3128685E+02
+   .9152504E-01  -.3249754E+02
+   .9307936E-01  -.3380028E+02
+   .9463368E-01  -.3520600E+02
+   .9618800E-01  -.3672745E+02
+   .9774232E-01  -.3837959E+02
+   .9929664E-01  -.4018004E+02
+   .1008510E+00  -.4214976E+02
+   .1024053E+00  -.4431387E+02
+   .1039596E+00  -.4670268E+02
+   .1055139E+00  -.4935317E+02
+   .1070682E+00  -.5231092E+02
+   .1086226E+00  -.5563271E+02
+   .1101769E+00  -.5939025E+02
+   .1117312E+00  -.6367543E+02
+   .1132855E+00  -.6860789E+02
+   .1148398E+00  -.7434641E+02
+   .1163942E+00  -.8110636E+02
+   .1179485E+00  -.8918729E+02
+   .1195028E+00  -.9901860E+02
+   .1210571E+00  -.1112384E+03
+   .1226114E+00  -.1268379E+03
+   .1241658E+00  -.1474448E+03
+   .1257201E+00  -.1759318E+03
+   .1272744E+00  -.2178890E+03
+   .1288287E+00  -.2858306E+03
+   .1303830E+00  -.4147272E+03
+   .1319374E+00  -.7533566E+03
+   .1334917E+00  -.4047926E+04
+   .1350460E+00   .1204998E+04
+   .1366003E+00   .5253755E+03
+   .1381546E+00   .3362958E+03
+   .1397090E+00   .2474981E+03
+   .1412633E+00   .1959236E+03
+   .1428176E+00   .1622219E+03
+   .1443719E+00   .1384739E+03
+   .1459262E+00   .1208371E+03
+   .1474806E+00   .1072210E+03
+   .1490349E+00   .9639124E+02
+   .1505892E+00   .8757170E+02
+   .1521435E+00   .8025006E+02
+   .1536978E+00   .7407443E+02
+   .1552521E+00   .6879517E+02
+   .1568065E+00   .6423021E+02
+   .1583608E+00   .6024368E+02
+   .1599151E+00   .5673210E+02
+   .1614694E+00   .5361530E+02
+   .1630237E+00   .5083018E+02
+   .1645781E+00   .4832642E+02
+   .1661324E+00   .4606337E+02
+   .1676867E+00   .4400787E+02
+   .1692410E+00   .4213256E+02
+   .1707953E+00   .4041472E+02
+   .1723497E+00   .3883527E+02
+   .1739040E+00   .3737809E+02
+   .1754583E+00   .3602949E+02
+   .1770126E+00   .3477773E+02
+   .1785669E+00   .3361272E+02
+   .1801213E+00   .3252572E+02
+   .1816756E+00   .3150911E+02
+   .1832299E+00   .3055626E+02
+   .1847842E+00   .2966133E+02
+   .1863385E+00   .2881916E+02
+   .1878929E+00   .2802522E+02
+   .1894472E+00   .2727544E+02
+   .1910015E+00   .2656624E+02
+   .1925558E+00   .2589438E+02
+   .1941101E+00   .2525698E+02
+   .1956645E+00   .2465144E+02
+   .1972188E+00   .2407541E+02
+   .1987731E+00   .2352677E+02
+   .2003274E+00   .2300360E+02
+   .2018817E+00   .2250416E+02
+   .2034361E+00   .2202686E+02
+   .2049904E+00   .2157024E+02
+   .2065447E+00   .2113298E+02
+   .2080990E+00   .2071385E+02
+   .2096533E+00   .2031176E+02
+   .2112077E+00   .1992566E+02
+   .2132614E+00   .1943846E+02
+   .2154243E+00   .1895158E+02
+   .2177053E+00   .1846503E+02
+   .2201140E+00   .1797883E+02
+   .2226613E+00   .1749300E+02
+   .2253591E+00   .1700755E+02
+   .2282208E+00   .1652250E+02
+   .2312614E+00   .1603789E+02
+   .2344978E+00   .1555372E+02
+   .2379488E+00   .1507003E+02
+   .2416360E+00   .1458683E+02
+   .2455835E+00   .1410417E+02
+   .2498190E+00   .1362207E+02
+   .2543738E+00   .1314055E+02
+   .2592840E+00   .1265967E+02
+   .2645910E+00   .1217945E+02
+   .2703425E+00   .1169994E+02
+   .2765941E+00   .1122117E+02
+   .2834101E+00   .1074320E+02
+   .2908659E+00   .1026607E+02
+   .2990500E+00   .9789827E+01
+   .3080667E+00   .9314531E+01
+   .3180395E+00   .8840229E+01
+   .3291153E+00   .8366971E+01
+   .3414692E+00   .7894803E+01
+   .3553112E+00   .7423761E+01
+   .3708928E+00   .6953870E+01
+   .3885159E+00   .6485128E+01
+   .4085423E+00   .6017501E+01
+   .4314034E+00   .5550902E+01
+   .4576083E+00   .5085170E+01
+   .4877481E+00   .4620040E+01
+   .5224892E+00   .4155110E+01
+   .5625494E+00   .3689809E+01
+   .6086433E+00   .3223366E+01
+   .6613882E+00   .2754822E+01
+   .7211669E+00   .2283077E+01
+   .7879660E+00   .1807014E+01
+   .8612376E+00   .1325674E+01
+   .9398526E+00   .8384371E+00
+   .1022195E+01   .3451407E+00
+   .1106384E+01  -.1539291E+00
+   .1190545E+01  -.6581485E+00
+   .1273038E+01  -.1166715E+01
+   .1352584E+01  -.1678790E+01
+   .1428300E+01  -.2193592E+01
+   .1499653E+01  -.2710441E+01
+   .1566402E+01  -.3228774E+01
+   .1628513E+01  -.3748138E+01
+   .1686103E+01  -.4268173E+01
+   .1739379E+01  -.4788598E+01
+   .1788603E+01  -.5309196E+01
+   .1834061E+01  -.5829802E+01
+   .1876049E+01  -.6350291E+01
+   .1914853E+01  -.6870568E+01
+   .1950748E+01  -.7390565E+01
+   .1983990E+01  -.7910232E+01
+   .2014817E+01  -.8429535E+01
+&
+  -.2000000E+01   .4512869E+01
+  -.1699332E+01   .3988992E+01
+  -.1429395E+01   .3460886E+01
+  -.1190560E+01   .2927870E+01
+  -.9828675E+00   .2389350E+01
+  -.8057512E+00   .1845066E+01
+  -.6577445E+00   .1295381E+01
+  -.5363434E+00   .7414244E+00
+  -.4381626E+00   .1849189E+00
+  -.3593701E+00  -.3722513E+00
+  -.2961980E+00  -.9284746E+00
+  -.2453145E+00  -.1482629E+01
+  -.2039824E+00  -.2034079E+01
+  -.1700540E+00  -.2582562E+01
+  -.1418864E+00  -.3128059E+01
+  -.1182358E+00  -.3670687E+01
+  -.9816209E-01  -.4210634E+01
+  -.8095152E-01  -.4748111E+01
+  -.6605783E-01  -.5283332E+01
+  -.5305912E-01  -.5816504E+01
+  -.4162609E-01  -.6347813E+01
+  -.3149911E-01  -.6877431E+01
+  -.2247133E-01  -.7405512E+01
+  -.1437631E-01  -.7932192E+01
+  -.7078927E-02  -.8457594E+01
+  -.4684528E-03  -.8981825E+01
+   .5546577E-02  -.9504981E+01
+   .1104231E-01  -.1002715E+02
+   .1608261E-01  -.1054841E+02
+   .2072139E-01  -.1106882E+02
+   .2500447E-01  -.1158846E+02
+   .2897102E-01  -.1210736E+02
+   .3265469E-01  -.1262560E+02
+   .3608457E-01  -.1314320E+02
+   .3928592E-01  -.1366021E+02
+   .4228077E-01  -.1417667E+02
+   .4508843E-01  -.1469261E+02
+   .4772588E-01  -.1520807E+02
+   .5020810E-01  -.1572306E+02
+   .5254841E-01  -.1623763E+02
+   .5475860E-01  -.1675178E+02
+   .5684924E-01  -.1726555E+02
+   .5882976E-01  -.1777895E+02
+   .6070863E-01  -.1829200E+02
+   .6249350E-01  -.1880472E+02
+   .6419123E-01  -.1931712E+02
+   .6580806E-01  -.1982923E+02
+   .6734964E-01  -.2034105E+02
+   .6889122E-01  -.2087757E+02
+   .7043280E-01  -.2144061E+02
+   .7197438E-01  -.2203222E+02
+   .7351596E-01  -.2265465E+02
+   .7505754E-01  -.2331037E+02
+   .7659912E-01  -.2400215E+02
+   .7814070E-01  -.2473307E+02
+   .7968228E-01  -.2550656E+02
+   .8122387E-01  -.2632647E+02
+   .8276545E-01  -.2719714E+02
+   .8430703E-01  -.2812344E+02
+   .8584861E-01  -.2911092E+02
+   .8739019E-01  -.3016585E+02
+   .8893177E-01  -.3129543E+02
+   .9047335E-01  -.3250791E+02
+   .9201493E-01  -.3381277E+02
+   .9355651E-01  -.3522105E+02
+   .9509809E-01  -.3674556E+02
+   .9663967E-01  -.3840138E+02
+   .9818125E-01  -.4020626E+02
+   .9972284E-01  -.4218133E+02
+   .1012644E+00  -.4435192E+02
+   .1028060E+00  -.4674862E+02
+   .1043476E+00  -.4940877E+02
+   .1058892E+00  -.5237842E+02
+   .1074307E+00  -.5571500E+02
+   .1089723E+00  -.5949109E+02
+   .1105139E+00  -.6379977E+02
+   .1120555E+00  -.6876239E+02
+   .1135971E+00  -.7454019E+02
+   .1151386E+00  -.8135219E+02
+   .1166802E+00  -.8950359E+02
+   .1182218E+00  -.9943274E+02
+   .1197634E+00  -.1117927E+03
+   .1213050E+00  -.1276012E+03
+   .1228465E+00  -.1485358E+03
+   .1243881E+00  -.1775735E+03
+   .1259297E+00  -.2205489E+03
+   .1274713E+00  -.2906680E+03
+   .1290129E+00  -.4255222E+03
+   .1305545E+00  -.7916359E+03
+   .1320960E+00  -.5562730E+04
+   .1336376E+00   .1110733E+04
+   .1351792E+00   .5058024E+03
+   .1367208E+00   .3278123E+03
+   .1382624E+00   .2426740E+03
+   .1398039E+00   .1927605E+03
+   .1413455E+00   .1599576E+03
+   .1428871E+00   .1367538E+03
+   .1444287E+00   .1194731E+03
+   .1459703E+00   .1061040E+03
+   .1475118E+00   .9545306E+02
+   .1490534E+00   .8676769E+02
+   .1505950E+00   .7954956E+02
+   .1521366E+00   .7345571E+02
+   .1536782E+00   .6824230E+02
+   .1552197E+00   .6373129E+02
+   .1567613E+00   .5978959E+02
+   .1583029E+00   .5631574E+02
+   .1598445E+00   .5323104E+02
+   .1613861E+00   .5047350E+02
+   .1629277E+00   .4799364E+02
+   .1644692E+00   .4575146E+02
+   .1660108E+00   .4371432E+02
+   .1675524E+00   .4185527E+02
+   .1690940E+00   .4015190E+02
+   .1706356E+00   .3858539E+02
+   .1721771E+00   .3713986E+02
+   .1737187E+00   .3580178E+02
+   .1752603E+00   .3455957E+02
+   .1768019E+00   .3340325E+02
+   .1783435E+00   .3232418E+02
+   .1798850E+00   .3131486E+02
+   .1814266E+00   .3036870E+02
+   .1829682E+00   .2947993E+02
+   .1845098E+00   .2864347E+02
+   .1860514E+00   .2785481E+02
+   .1875929E+00   .2710995E+02
+   .1891345E+00   .2640532E+02
+   .1906761E+00   .2573773E+02
+   .1922177E+00   .2510432E+02
+   .1937593E+00   .2450251E+02
+   .1953008E+00   .2392998E+02
+   .1968424E+00   .2338464E+02
+   .1983840E+00   .2286458E+02
+   .1999256E+00   .2236806E+02
+   .2014672E+00   .2189351E+02
+   .2030088E+00   .2143950E+02
+   .2045503E+00   .2100471E+02
+   .2060919E+00   .2058793E+02
+   .2076335E+00   .2018805E+02
+   .2091751E+00   .1980407E+02
+   .2112228E+00   .1931699E+02
+   .2133798E+00   .1883022E+02
+   .2156550E+00   .1834380E+02
+   .2180582E+00   .1785773E+02
+   .2206001E+00   .1737202E+02
+   .2232929E+00   .1688671E+02
+   .2261500E+00   .1640180E+02
+   .2291866E+00   .1591732E+02
+   .2324195E+00   .1543330E+02
+   .2358678E+00   .1494975E+02
+   .2395532E+00   .1446671E+02
+   .2435000E+00   .1398420E+02
+   .2477361E+00   .1350225E+02
+   .2522932E+00   .1302090E+02
+   .2572077E+00   .1254018E+02
+   .2625214E+00   .1206014E+02
+   .2682825E+00   .1158080E+02
+   .2745472E+00   .1110222E+02
+   .2813805E+00   .1062443E+02
+   .2888587E+00   .1014750E+02
+   .2970714E+00   .9671454E+01
+   .3061242E+00   .9196360E+01
+   .3161421E+00   .8722263E+01
+   .3272738E+00   .8249210E+01
+   .3396968E+00   .7777246E+01
+   .3536233E+00   .7306403E+01
+   .3693077E+00   .6836699E+01
+   .3870549E+00   .6368125E+01
+   .4072293E+00   .5900635E+01
+   .4302639E+00   .5434125E+01
+   .4566674E+00   .4968414E+01
+   .4870259E+00   .4503208E+01
+   .5219928E+00   .4038070E+01
+   .5622591E+00   .3572384E+01
+   .6084925E+00   .3105339E+01
+   .6612361E+00   .2635934E+01
+   .7207672E+00   .2163051E+01
+   .7869413E+00   .1685582E+01
+   .8590726E+00   .1202616E+01
+   .9359187E+00   .7136126E+00
+   .1015805E+01   .2184963E+00
+   .1096862E+01  -.2823686E+00
+   .1177292E+01  -.7883046E+00
+   .1255573E+01  -.1298481E+01
+   .1330560E+01  -.1812048E+01
+   .1401496E+01  -.2328224E+01
+   .1467965E+01  -.2846335E+01
+   .1529816E+01  -.3365825E+01
+   .1587088E+01  -.3886245E+01
+   .1639950E+01  -.4407242E+01
+   .1688646E+01  -.4928542E+01
+   .1733465E+01  -.5449932E+01
+   .1774706E+01  -.5971253E+01
+   .1812672E+01  -.6492385E+01
+   .1847652E+01  -.7013240E+01
+   .1879918E+01  -.7533754E+01
+   .1909721E+01  -.8053882E+01
+   .1937293E+01  -.8573595E+01
+   .1962841E+01  -.9092874E+01
+   .1986556E+01  -.9611708E+01
+   .2008605E+01  -.1013010E+02
+&
+  -.2000000E+01   .4523264E+01
+  -.1970000E+01   .4473444E+01
+  -.1940000E+01   .4423125E+01
+  -.1910000E+01   .4372291E+01
+  -.1880000E+01   .4320926E+01
+  -.1850000E+01   .4269013E+01
+  -.1820000E+01   .4216533E+01
+  -.1790000E+01   .4163467E+01
+  -.1760000E+01   .4109796E+01
+  -.1730000E+01   .4055497E+01
+  -.1700000E+01   .4000548E+01
+  -.1670000E+01   .3944924E+01
+  -.1640000E+01   .3888602E+01
+  -.1610000E+01   .3831552E+01
+  -.1580000E+01   .3773748E+01
+  -.1550000E+01   .3715157E+01
+  -.1520000E+01   .3655748E+01
+  -.1490000E+01   .3595486E+01
+  -.1460000E+01   .3534333E+01
+  -.1430000E+01   .3472250E+01
+  -.1400000E+01   .3409193E+01
+  -.1370000E+01   .3345118E+01
+  -.1340000E+01   .3279976E+01
+  -.1310000E+01   .3213712E+01
+  -.1280000E+01   .3146270E+01
+  -.1250000E+01   .3077588E+01
+  -.1220000E+01   .3007599E+01
+  -.1190000E+01   .2936230E+01
+  -.1160000E+01   .2863403E+01
+  -.1130000E+01   .2789032E+01
+  -.1100000E+01   .2713022E+01
+  -.1070000E+01   .2635270E+01
+  -.1040000E+01   .2555665E+01
+  -.1010000E+01   .2474081E+01
+  -.9800000E+00   .2390382E+01
+  -.9770000E+00   .2381890E+01
+  -.9740000E+00   .2373375E+01
+  -.9710000E+00   .2364838E+01
+  -.9680000E+00   .2356277E+01
+  -.9650000E+00   .2347693E+01
+  -.9620000E+00   .2339085E+01
+  -.9590000E+00   .2330454E+01
+  -.9560000E+00   .2321799E+01
+  -.9530000E+00   .2313120E+01
+  -.9500000E+00   .2304416E+01
+  -.9470000E+00   .2295689E+01
+  -.9440000E+00   .2286937E+01
+  -.9410000E+00   .2278160E+01
+  -.9380000E+00   .2269358E+01
+  -.9350000E+00   .2260532E+01
+  -.9320000E+00   .2251680E+01
+  -.9290000E+00   .2242802E+01
+  -.9260000E+00   .2233900E+01
+  -.9230000E+00   .2224971E+01
+  -.9200000E+00   .2216016E+01
+  -.9170000E+00   .2207035E+01
+  -.9140000E+00   .2198028E+01
+  -.9110000E+00   .2188994E+01
+  -.9080000E+00   .2179933E+01
+  -.9050000E+00   .2170845E+01
+  -.9020000E+00   .2161730E+01
+  -.8990000E+00   .2152588E+01
+  -.8960000E+00   .2143418E+01
+  -.8930000E+00   .2134220E+01
+  -.8900000E+00   .2124994E+01
+  -.8870000E+00   .2115740E+01
+  -.8840000E+00   .2106457E+01
+  -.8810000E+00   .2097146E+01
+  -.8780000E+00   .2087805E+01
+  -.8750000E+00   .2078436E+01
+  -.8720000E+00   .2069036E+01
+  -.8690000E+00   .2059608E+01
+  -.8660000E+00   .2050149E+01
+  -.8630000E+00   .2040661E+01
+  -.8600000E+00   .2031141E+01
+  -.8570000E+00   .2021592E+01
+  -.8540000E+00   .2012011E+01
+  -.8510000E+00   .2002399E+01
+  -.8480000E+00   .1992756E+01
+  -.8450000E+00   .1983082E+01
+  -.8420000E+00   .1973375E+01
+  -.8390000E+00   .1963636E+01
+  -.8360000E+00   .1953865E+01
+  -.8330000E+00   .1944061E+01
+  -.8300000E+00   .1934224E+01
+  -.8270000E+00   .1924354E+01
+  -.8240000E+00   .1914451E+01
+  -.8210000E+00   .1904513E+01
+  -.8180000E+00   .1894542E+01
+  -.8150000E+00   .1884536E+01
+  -.8120000E+00   .1874495E+01
+  -.8090000E+00   .1864420E+01
+  -.8060000E+00   .1854309E+01
+  -.8030000E+00   .1844162E+01
+  -.8000000E+00   .1833980E+01
+  -.7970000E+00   .1823761E+01
+  -.7940000E+00   .1813506E+01
+  -.7910000E+00   .1803214E+01
+  -.7880000E+00   .1792885E+01
+  -.7850000E+00   .1782518E+01
+  -.7820000E+00   .1772114E+01
+  -.7790000E+00   .1761671E+01
+  -.7760000E+00   .1751190E+01
+  -.7730000E+00   .1740670E+01
+  -.7700000E+00   .1730111E+01
+  -.7670000E+00   .1719512E+01
+  -.7640000E+00   .1708873E+01
+  -.7610000E+00   .1698194E+01
+  -.7580000E+00   .1687474E+01
+  -.7550000E+00   .1676713E+01
+  -.7520000E+00   .1665911E+01
+  -.7490000E+00   .1655067E+01
+  -.7460000E+00   .1644181E+01
+  -.7430000E+00   .1633252E+01
+  -.7400000E+00   .1622280E+01
+  -.7370000E+00   .1611265E+01
+  -.7340000E+00   .1600205E+01
+  -.7310000E+00   .1589102E+01
+  -.7280000E+00   .1577954E+01
+  -.7250000E+00   .1566761E+01
+  -.7220000E+00   .1555522E+01
+  -.7190000E+00   .1544238E+01
+  -.7160000E+00   .1532907E+01
+  -.7130000E+00   .1521529E+01
+  -.7100000E+00   .1510104E+01
+  -.7070000E+00   .1498631E+01
+  -.7040000E+00   .1487110E+01
+  -.7010000E+00   .1475540E+01
+  -.6980000E+00   .1463921E+01
+  -.6950000E+00   .1452252E+01
+  -.6920000E+00   .1440533E+01
+  -.6890000E+00   .1428763E+01
+  -.6860000E+00   .1416942E+01
+  -.6830000E+00   .1405069E+01
+  -.6800000E+00   .1393144E+01
+  -.6770000E+00   .1381166E+01
+  -.6740000E+00   .1369134E+01
+  -.6710000E+00   .1357049E+01
+  -.6680000E+00   .1344910E+01
+  -.6650000E+00   .1332715E+01
+  -.6620000E+00   .1320464E+01
+  -.6590000E+00   .1308158E+01
+  -.6560000E+00   .1295794E+01
+  -.6530000E+00   .1283374E+01
+  -.6500000E+00   .1270895E+01
+  -.6470000E+00   .1258357E+01
+  -.6440000E+00   .1245760E+01
+  -.6410000E+00   .1233104E+01
+  -.6380000E+00   .1220386E+01
+  -.6350000E+00   .1207608E+01
+  -.6320000E+00   .1194768E+01
+  -.6290000E+00   .1181865E+01
+  -.6260000E+00   .1168898E+01
+  -.6230000E+00   .1155868E+01
+  -.6200000E+00   .1142773E+01
+  -.6170000E+00   .1129613E+01
+  -.6140000E+00   .1116386E+01
+  -.6110000E+00   .1103093E+01
+  -.6080000E+00   .1089732E+01
+  -.6050000E+00   .1076302E+01
+  -.6020000E+00   .1062803E+01
+  -.5990000E+00   .1049235E+01
+  -.5960000E+00   .1035595E+01
+  -.5930000E+00   .1021884E+01
+  -.5900000E+00   .1008100E+01
+  -.5870000E+00   .9942430E+00
+  -.5840000E+00   .9803117E+00
+  -.5810000E+00   .9663054E+00
+  -.5780000E+00   .9522230E+00
+  -.5750000E+00   .9380638E+00
+  -.5720000E+00   .9238268E+00
+  -.5690000E+00   .9095110E+00
+  -.5660000E+00   .8951155E+00
+  -.5630000E+00   .8806393E+00
+  -.5600000E+00   .8660814E+00
+  -.5570000E+00   .8514409E+00
+  -.5540000E+00   .8367167E+00
+  -.5510000E+00   .8219078E+00
+  -.5480000E+00   .8070130E+00
+  -.5450000E+00   .7920314E+00
+  -.5420000E+00   .7769618E+00
+  -.5390000E+00   .7618031E+00
+  -.5360000E+00   .7465543E+00
+  -.5330000E+00   .7312140E+00
+  -.5300000E+00   .7157812E+00
+  -.5270000E+00   .7002546E+00
+  -.5240000E+00   .6846331E+00
+  -.5210000E+00   .6689154E+00
+  -.5180000E+00   .6531002E+00
+  -.5150000E+00   .6371863E+00
+  -.5120000E+00   .6211723E+00
+  -.5090000E+00   .6050569E+00
+  -.5060000E+00   .5888387E+00
+  -.5030000E+00   .5725164E+00
+  -.5000000E+00   .5560886E+00
+  -.4970000E+00   .5395537E+00
+  -.4940000E+00   .5229104E+00
+  -.4910000E+00   .5061572E+00
+  -.4880000E+00   .4892925E+00
+  -.4850000E+00   .4723147E+00
+  -.4820000E+00   .4552224E+00
+  -.4790000E+00   .4380139E+00
+  -.4760000E+00   .4206875E+00
+  -.4730000E+00   .4032416E+00
+  -.4700000E+00   .3856745E+00
+  -.4670000E+00   .3679844E+00
+  -.4640000E+00   .3501696E+00
+  -.4610000E+00   .3322282E+00
+  -.4580000E+00   .3141584E+00
+  -.4550000E+00   .2959584E+00
+  -.4520000E+00   .2776261E+00
+  -.4490000E+00   .2591596E+00
+  -.4460000E+00   .2405570E+00
+  -.4430000E+00   .2218162E+00
+  -.4400000E+00   .2029351E+00
+  -.4370000E+00   .1839115E+00
+  -.4340000E+00   .1647433E+00
+  -.4310000E+00   .1454284E+00
+  -.4280000E+00   .1259643E+00
+  -.4250000E+00   .1063488E+00
+  -.4220000E+00   .8657954E-01
+  -.4190000E+00   .6665410E-01
+  -.4160000E+00   .4657000E-01
+  -.4130000E+00   .2632473E-01
+  -.4100000E+00   .5915710E-02
+  -.4070000E+00  -.1465970E-01
+  -.4040000E+00  -.3540419E-01
+  -.4010000E+00  -.5632050E-01
+  -.3980000E+00  -.7741147E-01
+  -.3950000E+00  -.9867995E-01
+  -.3920000E+00  -.1201289E+00
+  -.3890000E+00  -.1417613E+00
+  -.3860000E+00  -.1635803E+00
+  -.3830000E+00  -.1855890E+00
+  -.3800000E+00  -.2077906E+00
+  -.3770000E+00  -.2301884E+00
+  -.3740000E+00  -.2527858E+00
+  -.3710000E+00  -.2755863E+00
+  -.3680000E+00  -.2985933E+00
+  -.3650000E+00  -.3218106E+00
+  -.3620000E+00  -.3452417E+00
+  -.3590000E+00  -.3688906E+00
+  -.3560000E+00  -.3927611E+00
+  -.3530000E+00  -.4168572E+00
+  -.3500000E+00  -.4411830E+00
+  -.3470000E+00  -.4657426E+00
+  -.3440000E+00  -.4905404E+00
+  -.3410000E+00  -.5155807E+00
+  -.3380000E+00  -.5408681E+00
+  -.3350000E+00  -.5664072E+00
+  -.3320000E+00  -.5922027E+00
+  -.3290000E+00  -.6182595E+00
+  -.3260000E+00  -.6445826E+00
+  -.3230000E+00  -.6711770E+00
+  -.3200000E+00  -.6980481E+00
+  -.3170000E+00  -.7252013E+00
+  -.3140000E+00  -.7526421E+00
+  -.3110000E+00  -.7803761E+00
+  -.3080000E+00  -.8084093E+00
+  -.3050000E+00  -.8367475E+00
+  -.3020000E+00  -.8653971E+00
+  -.2990000E+00  -.8943642E+00
+  -.2960000E+00  -.9236555E+00
+  -.2930000E+00  -.9532776E+00
+  -.2900000E+00  -.9832374E+00
+  -.2870000E+00  -.1013542E+01
+  -.2840000E+00  -.1044199E+01
+  -.2810000E+00  -.1075215E+01
+  -.2780000E+00  -.1106598E+01
+  -.2750000E+00  -.1138357E+01
+  -.2720000E+00  -.1170498E+01
+  -.2690000E+00  -.1203032E+01
+  -.2660000E+00  -.1235966E+01
+  -.2630000E+00  -.1269309E+01
+  -.2600000E+00  -.1303071E+01
+  -.2570000E+00  -.1337261E+01
+  -.2540000E+00  -.1371888E+01
+  -.2510000E+00  -.1406963E+01
+  -.2480000E+00  -.1442497E+01
+  -.2450000E+00  -.1478499E+01
+  -.2420000E+00  -.1514981E+01
+  -.2390000E+00  -.1551954E+01
+  -.2360000E+00  -.1589431E+01
+  -.2330000E+00  -.1627422E+01
+  -.2300000E+00  -.1665942E+01
+  -.2270000E+00  -.1705002E+01
+  -.2240000E+00  -.1744616E+01
+  -.2210000E+00  -.1784798E+01
+  -.2180000E+00  -.1825562E+01
+  -.2150000E+00  -.1866924E+01
+  -.2120000E+00  -.1908897E+01
+  -.2090000E+00  -.1951499E+01
+  -.2060000E+00  -.1994746E+01
+  -.2030000E+00  -.2038654E+01
+  -.2000000E+00  -.2083241E+01
+  -.1970000E+00  -.2128526E+01
+  -.1940000E+00  -.2174527E+01
+  -.1910000E+00  -.2221264E+01
+  -.1880000E+00  -.2268757E+01
+  -.1850000E+00  -.2317028E+01
+  -.1820000E+00  -.2366098E+01
+  -.1790000E+00  -.2415989E+01
+  -.1760000E+00  -.2466726E+01
+  -.1730000E+00  -.2518333E+01
+  -.1700000E+00  -.2570835E+01
+  -.1670000E+00  -.2624260E+01
+  -.1640000E+00  -.2678633E+01
+  -.1610000E+00  -.2733985E+01
+  -.1580000E+00  -.2790344E+01
+  -.1550000E+00  -.2847743E+01
+  -.1520000E+00  -.2906213E+01
+  -.1490000E+00  -.2965788E+01
+  -.1460000E+00  -.3026503E+01
+  -.1430000E+00  -.3088395E+01
+  -.1400000E+00  -.3151501E+01
+  -.1370000E+00  -.3215863E+01
+  -.1340000E+00  -.3281522E+01
+  -.1310000E+00  -.3348521E+01
+  -.1280000E+00  -.3416907E+01
+  -.1250000E+00  -.3486726E+01
+  -.1220000E+00  -.3558028E+01
+  -.1190000E+00  -.3630867E+01
+  -.1160000E+00  -.3705296E+01
+  -.1130000E+00  -.3781373E+01
+  -.1100000E+00  -.3859159E+01
+  -.1070000E+00  -.3938717E+01
+  -.1040000E+00  -.4020113E+01
+  -.1010000E+00  -.4103416E+01
+  -.9800002E-01  -.4188701E+01
+  -.9500002E-01  -.4276044E+01
+  -.9200002E-01  -.4365527E+01
+  -.8900002E-01  -.4457235E+01
+  -.8600002E-01  -.4551258E+01
+  -.8300002E-01  -.4647693E+01
+  -.8000001E-01  -.4746639E+01
+  -.7700001E-01  -.4848202E+01
+  -.7400001E-01  -.4952496E+01
+  -.7100001E-01  -.5059638E+01
+  -.6800001E-01  -.5169755E+01
+  -.6500001E-01  -.5282980E+01
+  -.6200001E-01  -.5399455E+01
+  -.5900001E-01  -.5519329E+01
+  -.5600001E-01  -.5642764E+01
+  -.5300001E-01  -.5769928E+01
+  -.5000001E-01  -.5901003E+01
+  -.4700001E-01  -.6036181E+01
+  -.4400001E-01  -.6175668E+01
+  -.4100001E-01  -.6319684E+01
+  -.3800001E-01  -.6468465E+01
+  -.3500001E-01  -.6622261E+01
+  -.3200001E-01  -.6781343E+01
+  -.2900001E-01  -.6945999E+01
+  -.2600001E-01  -.7116542E+01
+  -.2300001E-01  -.7293304E+01
+  -.2000001E-01  -.7476647E+01
+  -.1700001E-01  -.7666960E+01
+  -.1400001E-01  -.7864663E+01
+  -.1100001E-01  -.8070210E+01
+  -.8000014E-02  -.8284094E+01
+  -.5000014E-02  -.8506850E+01
+  -.2000014E-02  -.8739060E+01
+   .9999857E-03  -.8981358E+01
+   .3999986E-02  -.9234435E+01
+   .6999986E-02  -.9499049E+01
+   .9999986E-02  -.9776028E+01
+   .1299999E-01  -.1006628E+02
+   .1599999E-01  -.1037082E+02
+   .1899999E-01  -.1069074E+02
+   .2199999E-01  -.1102726E+02
+   .2499999E-01  -.1138175E+02
+   .2799999E-01  -.1175572E+02
+   .3099999E-01  -.1215084E+02
+   .3399999E-01  -.1256900E+02
+   .3699999E-01  -.1301231E+02
+   .3999999E-01  -.1348314E+02
+   .4299999E-01  -.1398420E+02
+   .4599999E-01  -.1451852E+02
+   .4899999E-01  -.1508959E+02
+   .5199999E-01  -.1570138E+02
+   .5499999E-01  -.1635847E+02
+   .5799999E-01  -.1706614E+02
+   .6099999E-01  -.1783053E+02
+   .6399999E-01  -.1865882E+02
+   .6699999E-01  -.1955945E+02
+   .6999999E-01  -.2054241E+02
+   .7299999E-01  -.2161964E+02
+   .7599999E-01  -.2280549E+02
+   .7899999E-01  -.2411736E+02
+   .8199999E-01  -.2557662E+02
+   .8499999E-01  -.2720973E+02
+   .8799999E-01  -.2904989E+02
+   .9099999E-01  -.3113934E+02
+   .9399999E-01  -.3353265E+02
+   .9699999E-01  -.3630154E+02
+   .9999999E-01  -.3954228E+02
+   .1030000E+00  -.4338708E+02
+   .1060000E+00  -.4802263E+02
+   .1090000E+00  -.5372143E+02
+   .1120000E+00  -.6089739E+02
+   .1150000E+00  -.7021132E+02
+   .1180000E+00  -.8278724E+02
+   .1210000E+00  -.1007046E+03
+   .1240000E+00  -.1282871E+03
+   .1270000E+00  -.1762496E+03
+   .1300000E+00  -.2804278E+03
+   .1330000E+00  -.6796618E+03
+   .1360000E+00   .1637949E+04
+   .1390000E+00   .3731559E+03
+   .1420000E+00   .2111060E+03
+   .1450000E+00   .1474458E+03
+   .1480000E+00   .1134337E+03
+   .1510000E+00   .9226836E+02
+   .1540000E+00   .7782634E+02
+   .1570000E+00   .6734231E+02
+   .1600000E+00   .5938461E+02
+   .1630000E+00   .5313776E+02
+   .1660000E+00   .4810316E+02
+   .1690000E+00   .4395878E+02
+   .1720000E+00   .4048740E+02
+   .1750000E+00   .3753713E+02
+   .1780000E+00   .3499861E+02
+   .1810000E+00   .3279106E+02
+   .1840000E+00   .3085355E+02
+   .1870000E+00   .2913922E+02
+   .1900000E+00   .2761148E+02
+   .1930000E+00   .2624131E+02
+   .1960000E+00   .2500542E+02
+   .1990000E+00   .2388489E+02
+   .2020000E+00   .2286419E+02
+   .2050000E+00   .2193047E+02
+   .2080000E+00   .2107298E+02
+   .2110000E+00   .2028268E+02
+   .2140000E+00   .1955190E+02
+   .2170000E+00   .1887410E+02
+   .2200000E+00   .1824366E+02
+   .2230000E+00   .1765572E+02
+   .2260000E+00   .1710609E+02
+   .2290000E+00   .1659108E+02
+   .2320000E+00   .1610748E+02
+   .2350000E+00   .1565246E+02
+   .2380000E+00   .1522351E+02
+   .2410000E+00   .1481842E+02
+   .2440000E+00   .1443522E+02
+   .2470000E+00   .1407214E+02
+   .2500000E+00   .1372760E+02
+   .2530000E+00   .1340020E+02
+   .2560000E+00   .1308865E+02
+   .2590000E+00   .1279179E+02
+   .2620000E+00   .1250860E+02
+   .2650000E+00   .1223812E+02
+   .2680000E+00   .1197948E+02
+   .2710000E+00   .1173191E+02
+   .2740000E+00   .1149468E+02
+   .2770000E+00   .1126714E+02
+   .2800000E+00   .1104868E+02
+   .2830000E+00   .1083876E+02
+   .2860000E+00   .1063685E+02
+   .2890000E+00   .1044250E+02
+   .2920000E+00   .1025527E+02
+   .2950000E+00   .1007475E+02
+   .2980000E+00   .9900583E+01
+   .3010000E+00   .9732411E+01
+   .3040000E+00   .9569919E+01
+   .3070000E+00   .9412808E+01
+   .3100000E+00   .9260800E+01
+   .3130000E+00   .9113638E+01
+   .3160000E+00   .8971078E+01
+   .3190000E+00   .8832896E+01
+   .3220000E+00   .8698879E+01
+   .3250000E+00   .8568830E+01
+   .3280000E+00   .8442562E+01
+   .3310000E+00   .8319902E+01
+   .3340000E+00   .8200686E+01
+   .3370000E+00   .8084758E+01
+   .3400000E+00   .7971976E+01
+   .3430000E+00   .7862200E+01
+   .3460000E+00   .7755304E+01
+   .3490000E+00   .7651164E+01
+   .3520000E+00   .7549666E+01
+   .3550000E+00   .7450701E+01
+   .3580000E+00   .7354167E+01
+   .3610000E+00   .7259965E+01
+   .3640000E+00   .7168004E+01
+   .3670000E+00   .7078197E+01
+   .3700000E+00   .6990459E+01
+   .3730000E+00   .6904712E+01
+   .3760000E+00   .6820882E+01
+   .3790000E+00   .6738896E+01
+   .3820000E+00   .6658688E+01
+   .3850000E+00   .6580192E+01
+   .3880000E+00   .6503347E+01
+   .3910000E+00   .6428095E+01
+   .3940000E+00   .6354379E+01
+   .3970000E+00   .6282147E+01
+   .4000000E+00   .6211347E+01
+   .4030000E+00   .6141931E+01
+   .4060000E+00   .6073852E+01
+   .4090000E+00   .6007066E+01
+   .4120000E+00   .5941530E+01
+   .4150000E+00   .5877203E+01
+   .4180000E+00   .5814048E+01
+   .4210000E+00   .5752025E+01
+   .4240000E+00   .5691100E+01
+   .4270000E+00   .5631237E+01
+   .4300000E+00   .5572405E+01
+   .4330000E+00   .5514572E+01
+   .4360000E+00   .5457706E+01
+   .4390000E+00   .5401780E+01
+   .4420000E+00   .5346765E+01
+   .4450000E+00   .5292633E+01
+   .4480000E+00   .5239360E+01
+   .4510000E+00   .5186920E+01
+   .4540000E+00   .5135289E+01
+   .4570000E+00   .5084445E+01
+   .4600000E+00   .5034364E+01
+   .4630000E+00   .4985025E+01
+   .4660000E+00   .4936409E+01
+   .4690000E+00   .4888494E+01
+   .4720000E+00   .4841262E+01
+   .4750000E+00   .4794694E+01
+   .4780000E+00   .4748772E+01
+   .4810000E+00   .4703479E+01
+   .4840000E+00   .4658799E+01
+   .4870000E+00   .4614714E+01
+   .4900000E+00   .4571210E+01
+   .4930000E+00   .4528272E+01
+   .4960000E+00   .4485885E+01
+   .4990000E+00   .4444034E+01
+   .5020000E+00   .4402707E+01
+   .5050000E+00   .4361890E+01
+   .5080000E+00   .4321570E+01
+   .5110000E+00   .4281735E+01
+   .5140000E+00   .4242373E+01
+   .5170000E+00   .4203472E+01
+   .5200000E+00   .4165022E+01
+   .5230000E+00   .4127011E+01
+   .5260000E+00   .4089429E+01
+   .5290000E+00   .4052265E+01
+   .5320000E+00   .4015510E+01
+   .5350000E+00   .3979154E+01
+   .5380000E+00   .3943187E+01
+   .5410000E+00   .3907601E+01
+   .5440000E+00   .3872387E+01
+   .5470000E+00   .3837536E+01
+   .5500000E+00   .3803039E+01
+   .5530000E+00   .3768890E+01
+   .5560000E+00   .3735079E+01
+   .5590000E+00   .3701600E+01
+   .5620000E+00   .3668445E+01
+   .5650000E+00   .3635606E+01
+   .5680000E+00   .3603077E+01
+   .5710000E+00   .3570851E+01
+   .5740000E+00   .3538921E+01
+   .5770000E+00   .3507280E+01
+   .5800000E+00   .3475923E+01
+   .5830000E+00   .3444844E+01
+   .5860000E+00   .3414036E+01
+   .5890000E+00   .3383493E+01
+   .5920000E+00   .3353211E+01
+   .5950000E+00   .3323183E+01
+   .5980000E+00   .3293403E+01
+   .6010000E+00   .3263868E+01
+   .6040000E+00   .3234571E+01
+   .6070000E+00   .3205508E+01
+   .6100000E+00   .3176674E+01
+   .6130000E+00   .3148064E+01
+   .6160000E+00   .3119674E+01
+   .6190000E+00   .3091498E+01
+   .6220000E+00   .3063533E+01
+   .6250000E+00   .3035775E+01
+   .6280000E+00   .3008219E+01
+   .6310000E+00   .2980860E+01
+   .6340000E+00   .2953696E+01
+   .6370000E+00   .2926722E+01
+   .6400000E+00   .2899934E+01
+   .6430000E+00   .2873329E+01
+   .6460000E+00   .2846902E+01
+   .6490000E+00   .2820652E+01
+   .6520000E+00   .2794573E+01
+   .6550000E+00   .2768663E+01
+   .6580000E+00   .2742917E+01
+   .6610000E+00   .2717334E+01
+   .6640000E+00   .2691910E+01
+   .6670000E+00   .2666641E+01
+   .6700000E+00   .2641525E+01
+   .6730000E+00   .2616559E+01
+   .6760000E+00   .2591740E+01
+   .6790000E+00   .2567064E+01
+   .6820000E+00   .2542529E+01
+   .6850000E+00   .2518133E+01
+   .6880000E+00   .2493873E+01
+   .6910000E+00   .2469745E+01
+   .6940000E+00   .2445749E+01
+   .6970000E+00   .2421880E+01
+   .7000000E+00   .2398137E+01
+   .7030000E+00   .2374516E+01
+   .7060000E+00   .2351017E+01
+   .7090000E+00   .2327636E+01
+   .7120000E+00   .2304371E+01
+   .7150000E+00   .2281221E+01
+   .7180000E+00   .2258182E+01
+   .7210000E+00   .2235252E+01
+   .7240000E+00   .2212430E+01
+   .7270000E+00   .2189714E+01
+   .7300000E+00   .2167101E+01
+   .7330000E+00   .2144589E+01
+   .7360000E+00   .2122177E+01
+   .7390000E+00   .2099863E+01
+   .7420000E+00   .2077644E+01
+   .7450000E+00   .2055519E+01
+   .7480000E+00   .2033486E+01
+   .7510000E+00   .2011543E+01
+   .7540000E+00   .1989689E+01
+   .7570000E+00   .1967922E+01
+   .7600000E+00   .1946240E+01
+   .7630000E+00   .1924641E+01
+   .7660000E+00   .1903124E+01
+   .7690000E+00   .1881688E+01
+   .7720000E+00   .1860330E+01
+   .7750000E+00   .1839049E+01
+   .7780000E+00   .1817844E+01
+   .7810000E+00   .1796713E+01
+   .7840000E+00   .1775655E+01
+   .7870000E+00   .1754668E+01
+   .7900000E+00   .1733751E+01
+   .7930000E+00   .1712902E+01
+   .7960000E+00   .1692120E+01
+   .7990000E+00   .1671404E+01
+   .8020000E+00   .1650752E+01
+   .8050000E+00   .1630163E+01
+   .8080000E+00   .1609636E+01
+   .8110000E+00   .1589170E+01
+   .8140000E+00   .1568762E+01
+   .8170000E+00   .1548413E+01
+   .8200000E+00   .1528121E+01
+   .8230000E+00   .1507884E+01
+   .8260000E+00   .1487701E+01
+   .8290000E+00   .1467572E+01
+   .8320000E+00   .1447495E+01
+   .8350000E+00   .1427469E+01
+   .8380000E+00   .1407493E+01
+   .8410000E+00   .1387565E+01
+   .8440000E+00   .1367685E+01
+   .8470000E+00   .1347852E+01
+   .8500000E+00   .1328065E+01
+   .8530000E+00   .1308322E+01
+   .8560000E+00   .1288623E+01
+   .8590000E+00   .1268966E+01
+   .8620000E+00   .1249351E+01
+   .8650000E+00   .1229776E+01
+   .8680000E+00   .1210241E+01
+   .8710000E+00   .1190745E+01
+   .8740000E+00   .1171287E+01
+   .8770000E+00   .1151865E+01
+   .8800000E+00   .1132479E+01
+   .8830000E+00   .1113128E+01
+   .8860000E+00   .1093811E+01
+   .8890000E+00   .1074527E+01
+   .8920000E+00   .1055276E+01
+   .8950000E+00   .1036056E+01
+   .8980000E+00   .1016867E+01
+   .9010000E+00   .9977074E+00
+   .9040000E+00   .9785769E+00
+   .9070000E+00   .9594744E+00
+   .9100000E+00   .9403993E+00
+   .9130000E+00   .9213506E+00
+   .9160000E+00   .9023277E+00
+   .9190000E+00   .8833297E+00
+   .9220000E+00   .8643558E+00
+   .9250000E+00   .8454053E+00
+   .9280000E+00   .8264774E+00
+   .9310000E+00   .8075713E+00
+   .9340000E+00   .7886864E+00
+   .9370000E+00   .7698218E+00
+   .9400000E+00   .7509769E+00
+   .9430000E+00   .7321509E+00
+   .9460000E+00   .7133431E+00
+   .9490000E+00   .6945529E+00
+   .9520000E+00   .6757794E+00
+   .9550000E+00   .6570220E+00
+   .9580000E+00   .6382800E+00
+   .9610000E+00   .6195528E+00
+   .9640000E+00   .6008396E+00
+   .9670000E+00   .5821397E+00
+   .9700000E+00   .5634526E+00
+   .9730000E+00   .5447776E+00
+   .9760000E+00   .5261140E+00
+   .9790000E+00   .5074611E+00
+   .9820000E+00   .4888184E+00
+   .9850000E+00   .4701851E+00
+   .9880000E+00   .4515607E+00
+   .9910000E+00   .4329445E+00
+   .9940000E+00   .4143359E+00
+   .9970000E+00   .3957342E+00
+   .1000000E+01   .3771390E+00
+   .1003000E+01   .3585495E+00
+   .1033000E+01   .1728405E+00
+   .1063000E+01  -.1293292E-01
+   .1093000E+01  -.1993218E+00
+   .1123000E+01  -.3868543E+00
+   .1153000E+01  -.5760432E+00
+   .1183000E+01  -.7673932E+00
+   .1213000E+01  -.9614077E+00
+   .1243000E+01  -.1158595E+01
+   .1273000E+01  -.1359474E+01
+   .1303000E+01  -.1564582E+01
+   .1333000E+01  -.1774479E+01
+   .1363000E+01  -.1989754E+01
+   .1393000E+01  -.2211035E+01
+   .1423000E+01  -.2438996E+01
+   .1453000E+01  -.2674363E+01
+   .1483000E+01  -.2917927E+01
+   .1513000E+01  -.3170553E+01
+   .1543000E+01  -.3433196E+01
+   .1573000E+01  -.3706914E+01
+   .1603000E+01  -.3992887E+01
+   .1633000E+01  -.4292437E+01
+   .1663000E+01  -.4607056E+01
+   .1693000E+01  -.4938437E+01
+   .1723000E+01  -.5288507E+01
+   .1753000E+01  -.5659480E+01
+   .1783000E+01  -.6053909E+01
+   .1813000E+01  -.6474760E+01
+   .1843000E+01  -.6925499E+01
+   .1873000E+01  -.7410207E+01
+   .1903000E+01  -.7933725E+01
+   .1933000E+01  -.8501841E+01
+   .1963000E+01  -.9121539E+01
+   .1993000E+01  -.9801325E+01
+&
+-0.196302 -19
+&
+@ with g2
+@ g2 on
+  -.2000000E+01   .4945809E+01
+  -.1675033E+01   .4400664E+01
+  -.1425755E+01   .4198999E+01
+  -.1291603E+01   .3863792E+01
+  -.1052859E+01   .3378365E+01
+  -.8114151E+00   .2857643E+01
+  -.5919084E+00   .2329420E+01
+  -.3971296E+00   .1796985E+01
+  -.2267167E+00   .1261201E+01
+  -.7929037E-01   .7226610E+00
+   .4709012E-01   .1820228E+00
+   .1547008E+00  -.3599742E+00
+   .2459570E+00  -.9025751E+00
+   .3232376E+00  -.1445089E+01
+   .3887521E+00  -.1986947E+01
+   .4444609E+00  -.2527726E+01
+   .4920445E+00  -.3067141E+01
+   .5329100E+00  -.3605027E+01
+   .5682166E+00  -.4141306E+01
+   .5989107E+00  -.4675968E+01
+   .6257613E+00  -.5209045E+01
+   .6493928E+00  -.5740596E+01
+   .6703129E+00  -.6270694E+01
+   .6889357E+00  -.6799422E+01
+   .7056004E+00  -.7326864E+01
+   .7205863E+00  -.7853103E+01
+   .7341246E+00  -.8378219E+01
+   .7464078E+00  -.8902287E+01
+   .7575970E+00  -.9425378E+01
+   .7678278E+00  -.9947558E+01
+   .7772150E+00  -.1046889E+02
+   .7858564E+00  -.1098942E+02
+   .7938355E+00  -.1150921E+02
+   .8012241E+00  -.1202831E+02
+   .8080843E+00  -.1254676E+02
+   .8144698E+00  -.1306459E+02
+   .8204275E+00  -.1358184E+02
+   .8259984E+00  -.1409856E+02
+   .8312186E+00  -.1461477E+02
+   .8361197E+00  -.1513049E+02
+   .8407299E+00  -.1564576E+02
+   .8450739E+00  -.1616060E+02
+   .8491741E+00  -.1667503E+02
+   .8530503E+00  -.1718907E+02
+   .8567200E+00  -.1770275E+02
+   .8601994E+00  -.1821607E+02
+   .8635027E+00  -.1872907E+02
+   .8666429E+00  -.1924175E+02
+   .8696317E+00  -.1975413E+02
+   .8724798E+00  -.2026621E+02
+   .8753279E+00  -.2080333E+02
+   .8781759E+00  -.2136737E+02
+   .8810240E+00  -.2196043E+02
+   .8838720E+00  -.2258486E+02
+   .8867201E+00  -.2324323E+02
+   .8895681E+00  -.2393841E+02
+   .8924162E+00  -.2467363E+02
+   .8952643E+00  -.2545246E+02
+   .8981123E+00  -.2627895E+02
+   .9009604E+00  -.2715766E+02
+   .9038084E+00  -.2809373E+02
+   .9066565E+00  -.2909302E+02
+   .9095046E+00  -.3016219E+02
+   .9123526E+00  -.3130892E+02
+   .9152007E+00  -.3254199E+02
+   .9180487E+00  -.3387162E+02
+   .9208968E+00  -.3530967E+02
+   .9237448E+00  -.3687004E+02
+   .9265929E+00  -.3856910E+02
+   .9294410E+00  -.4042631E+02
+   .9322890E+00  -.4246491E+02
+   .9351371E+00  -.4471295E+02
+   .9379851E+00  -.4720458E+02
+   .9408332E+00  -.4998178E+02
+   .9436813E+00  -.5309679E+02
+   .9465293E+00  -.5661542E+02
+   .9493774E+00  -.6062172E+02
+   .9522254E+00  -.6522488E+02
+   .9550735E+00  -.7056926E+02
+   .9579215E+00  -.7684991E+02
+   .9607696E+00  -.8433686E+02
+   .9636177E+00  -.9341504E+02
+   .9664657E+00  -.1046526E+03
+   .9693138E+00  -.1189249E+03
+   .9721618E+00  -.1376539E+03
+   .9750099E+00  -.1633151E+03
+   .9778580E+00  -.2006333E+03
+   .9807060E+00  -.2598893E+03
+   .9835541E+00  -.3684881E+03
+   .9864021E+00  -.6320496E+03
+   .9892502E+00  -.2208391E+04
+   .9920982E+00   .1483070E+04
+   .9949463E+00   .5558047E+03
+   .9977944E+00   .3422325E+03
+   .1000642E+01   .2473577E+03
+   .1003490E+01   .1937433E+03
+   .1006339E+01   .1592796E+03
+   .1009187E+01   .1352596E+03
+   .1012035E+01   .1175601E+03
+   .1014883E+01   .1039757E+03
+   .1017731E+01   .9322039E+02
+   .1020579E+01   .8449329E+02
+   .1023427E+01   .7726981E+02
+   .1026275E+01   .7119189E+02
+   .1029123E+01   .6600681E+02
+   .1031971E+01   .6153108E+02
+   .1034819E+01   .5762828E+02
+   .1037667E+01   .5419486E+02
+   .1040515E+01   .5115079E+02
+   .1043363E+01   .4843328E+02
+   .1046211E+01   .4599233E+02
+   .1049059E+01   .4378767E+02
+   .1051907E+01   .4178647E+02
+   .1054756E+01   .3996172E+02
+   .1057604E+01   .3829099E+02
+   .1060452E+01   .3675549E+02
+   .1063300E+01   .3533938E+02
+   .1066148E+01   .3402918E+02
+   .1068996E+01   .3281339E+02
+   .1071844E+01   .3168209E+02
+   .1074692E+01   .3062673E+02
+   .1077540E+01   .2963986E+02
+   .1080388E+01   .2871497E+02
+   .1083236E+01   .2784636E+02
+   .1086084E+01   .2702900E+02
+   .1088932E+01   .2625846E+02
+   .1091780E+01   .2553077E+02
+   .1094628E+01   .2484243E+02
+   .1097476E+01   .2419030E+02
+   .1100324E+01   .2357156E+02
+   .1103173E+01   .2298369E+02
+   .1106021E+01   .2242439E+02
+   .1108869E+01   .2189162E+02
+   .1111717E+01   .2138349E+02
+   .1114565E+01   .2089832E+02
+   .1117413E+01   .2043456E+02
+   .1120261E+01   .1999080E+02
+   .1123540E+01   .1950292E+02
+   .1126984E+01   .1901531E+02
+   .1130605E+01   .1852800E+02
+   .1134417E+01   .1804099E+02
+   .1138433E+01   .1755429E+02
+   .1142672E+01   .1706792E+02
+   .1147150E+01   .1658189E+02
+   .1151888E+01   .1609622E+02
+   .1156910E+01   .1561093E+02
+   .1162238E+01   .1512602E+02
+   .1167903E+01   .1464153E+02
+   .1173933E+01   .1415746E+02
+   .1180365E+01   .1367384E+02
+   .1187238E+01   .1319069E+02
+   .1194595E+01   .1270802E+02
+   .1202487E+01   .1222586E+02
+   .1210971E+01   .1174424E+02
+   .1220109E+01   .1126316E+02
+   .1229975E+01   .1078266E+02
+   .1240652E+01   .1030275E+02
+   .1252234E+01   .9823453E+01
+   .1264829E+01   .9344780E+01
+   .1278562E+01   .8866744E+01
+   .1293572E+01   .8389347E+01
+   .1310023E+01   .7912584E+01
+   .1328098E+01   .7436437E+01
+   .1348007E+01   .6960870E+01
+   .1369986E+01   .6485826E+01
+   .1394302E+01   .6011216E+01
+   .1421247E+01   .5536915E+01
+   .1451139E+01   .5062751E+01
+   .1484313E+01   .4588495E+01
+   .1521107E+01   .4113853E+01
+   .1561839E+01   .3638460E+01
+   .1606778E+01   .3161882E+01
+   .1656098E+01   .2683625E+01
+   .1709836E+01   .2203162E+01
+   .1767841E+01   .1719975E+01
+   .1829742E+01   .1233600E+01
+   .1894941E+01   .7436874E+00
+   .1962633E+01   .2500385E+00
+   .2031872E+01  -.2473698E+00
+&
+  -.2000000E+01   .4971954E+01
+  -.1665699E+01   .4453538E+01
+  -.1359591E+01   .3932512E+01
+  -.1081537E+01   .3408700E+01
+  -.8311952E+00   .2881959E+01
+  -.6079456E+00   .2352221E+01
+  -.4108215E+00   .1819542E+01
+  -.2384606E+00   .1284144E+01
+  -.8910475E-01   .7464256E+00
+   .3934064E-01   .2069395E+00
+   .1491902E+00  -.3336665E+00
+   .2428323E+00  -.8747317E+00
+   .3225867E+00  -.1415653E+01
+   .3905961E+00  -.1955935E+01
+   .4487608E+00  -.2495205E+01
+   .4987159E+00  -.3033210E+01
+   .5418380E+00  -.3569799E+01
+   .5792690E+00  -.4104900E+01
+   .6119482E+00  -.4638497E+01
+   .6406446E+00  -.5170614E+01
+   .6659872E+00  -.5701300E+01
+   .6884907E+00  -.6230621E+01
+   .7085780E+00  -.6758646E+01
+   .7265973E+00  -.7285453E+01
+   .7428371E+00  -.7811115E+01
+   .7575372E+00  -.8335705E+01
+   .7708983E+00  -.8859293E+01
+   .7830890E+00  -.9381943E+01
+   .7942518E+00  -.9903716E+01
+   .8045079E+00  -.1042467E+02
+   .8139605E+00  -.1094485E+02
+   .8226982E+00  -.1146432E+02
+   .8307976E+00  -.1198311E+02
+   .8383247E+00  -.1250127E+02
+   .8453370E+00  -.1301883E+02
+   .8518847E+00  -.1353584E+02
+   .8580118E+00  -.1405231E+02
+   .8637571E+00  -.1456829E+02
+   .8691546E+00  -.1508379E+02
+   .8742347E+00  -.1559885E+02
+   .8790242E+00  -.1611349E+02
+   .8835472E+00  -.1662773E+02
+   .8878250E+00  -.1714159E+02
+   .8918769E+00  -.1765509E+02
+   .8957203E+00  -.1816825E+02
+   .8993706E+00  -.1868108E+02
+   .9028420E+00  -.1919360E+02
+   .9061472E+00  -.1970582E+02
+   .9092978E+00  -.2021776E+02
+   .9124484E+00  -.2075453E+02
+   .9155990E+00  -.2131803E+02
+   .9187496E+00  -.2191032E+02
+   .9219002E+00  -.2253369E+02
+   .9250508E+00  -.2319069E+02
+   .9282014E+00  -.2388414E+02
+   .9313521E+00  -.2461720E+02
+   .9345027E+00  -.2539341E+02
+   .9376533E+00  -.2621672E+02
+   .9408039E+00  -.2709159E+02
+   .9439545E+00  -.2802308E+02
+   .9471051E+00  -.2901690E+02
+   .9502557E+00  -.3007958E+02
+   .9534063E+00  -.3121859E+02
+   .9565569E+00  -.3244253E+02
+   .9597076E+00  -.3376130E+02
+   .9628582E+00  -.3518647E+02
+   .9660088E+00  -.3673151E+02
+   .9691594E+00  -.3841230E+02
+   .9723100E+00  -.4024764E+02
+   .9754606E+00  -.4225997E+02
+   .9786112E+00  -.4447631E+02
+   .9817618E+00  -.4692946E+02
+   .9849124E+00  -.4965964E+02
+   .9880630E+00  -.5271675E+02
+   .9912137E+00  -.5616344E+02
+   .9943643E+00  -.6007943E+02
+   .9975149E+00  -.6456782E+02
+   .1000665E+01  -.6976427E+02
+   .1003816E+01  -.7585100E+02
+   .1006967E+01  -.8307861E+02
+   .1010117E+01  -.9180153E+02
+   .1013268E+01  -.1025379E+03
+   .1016419E+01  -.1160766E+03
+   .1019569E+01  -.1336804E+03
+   .1022720E+01  -.1575051E+03
+   .1025870E+01  -.1915579E+03
+   .1029021E+01  -.2442288E+03
+   .1032172E+01  -.3365377E+03
+   .1035322E+01  -.5402395E+03
+   .1038473E+01  -.1363806E+04
+   .1041623E+01   .2617826E+04
+   .1044774E+01   .6690085E+03
+   .1047925E+01   .3838652E+03
+   .1051075E+01   .2693200E+03
+   .1054226E+01   .2075233E+03
+   .1057376E+01   .1688565E+03
+   .1060527E+01   .1423798E+03
+   .1063678E+01   .1231126E+03
+   .1066828E+01   .1084624E+03
+   .1069979E+01   .9694676E+02
+   .1073130E+01   .8765643E+02
+   .1076280E+01   .8000285E+02
+   .1079431E+01   .7358819E+02
+   .1082581E+01   .6813389E+02
+   .1085732E+01   .6343908E+02
+   .1088883E+01   .5935524E+02
+   .1092033E+01   .5577023E+02
+   .1095184E+01   .5259774E+02
+   .1098334E+01   .4977032E+02
+   .1101485E+01   .4723444E+02
+   .1104636E+01   .4494710E+02
+   .1107786E+01   .4287337E+02
+   .1110937E+01   .4098457E+02
+   .1114087E+01   .3925692E+02
+   .1117238E+01   .3767056E+02
+   .1120389E+01   .3620878E+02
+   .1123539E+01   .3485737E+02
+   .1126690E+01   .3360423E+02
+   .1129841E+01   .3243896E+02
+   .1132991E+01   .3135257E+02
+   .1136142E+01   .3033725E+02
+   .1139292E+01   .2938622E+02
+   .1142443E+01   .2849350E+02
+   .1145594E+01   .2765384E+02
+   .1148744E+01   .2686261E+02
+   .1151895E+01   .2611570E+02
+   .1155045E+01   .2540945E+02
+   .1158196E+01   .2474059E+02
+   .1161347E+01   .2410619E+02
+   .1164497E+01   .2350363E+02
+   .1167648E+01   .2293054E+02
+   .1170798E+01   .2238478E+02
+   .1173949E+01   .2186440E+02
+   .1177100E+01   .2136766E+02
+   .1180250E+01   .2089295E+02
+   .1183401E+01   .2043882E+02
+   .1186552E+01   .2000393E+02
+   .1189702E+01   .1958706E+02
+   .1193560E+01   .1909955E+02
+   .1197615E+01   .1861232E+02
+   .1201884E+01   .1812539E+02
+   .1206381E+01   .1763878E+02
+   .1211127E+01   .1715249E+02
+   .1216141E+01   .1666654E+02
+   .1221445E+01   .1618094E+02
+   .1227064E+01   .1569572E+02
+   .1233027E+01   .1521088E+02
+   .1239364E+01   .1472644E+02
+   .1246109E+01   .1424242E+02
+   .1253301E+01   .1375885E+02
+   .1260983E+01   .1327573E+02
+   .1269204E+01   .1279309E+02
+   .1278020E+01   .1231095E+02
+   .1287491E+01   .1182932E+02
+   .1297688E+01   .1134823E+02
+   .1308691E+01   .1086769E+02
+   .1320591E+01   .1038773E+02
+   .1333489E+01   .9908352E+01
+   .1347503E+01   .9429569E+01
+   .1362767E+01   .8951389E+01
+   .1379433E+01   .8473807E+01
+   .1397672E+01   .7996813E+01
+   .1417681E+01   .7520380E+01
+   .1439681E+01   .7044464E+01
+   .1463919E+01   .6568999E+01
+   .1490669E+01   .6093887E+01
+   .1520231E+01   .5618992E+01
+   .1552924E+01   .5144135E+01
+   .1589078E+01   .4669081E+01
+   .1629017E+01   .4193534E+01
+   .1673035E+01   .3717137E+01
+   .1721364E+01   .3239471E+01
+   .1774134E+01   .2760072E+01
+   .1831324E+01   .2278455E+01
+   .1892728E+01   .1794152E+01
+   .1957923E+01   .1306758E+01
+   .2026271E+01   .8159738E+00
+&
+0.0 0.0
+&

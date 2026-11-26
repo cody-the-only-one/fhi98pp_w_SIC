@@ -1,0 +1,92 @@
+
+fhi pseudopotential tool gncpp - version rev 051697
+
+               chemical symbol  Na
+                nuclear charge  11.00
+                  total charge    .00
+         number of core states   3
+      number of valence states   1
+    exchange-correlation model   8  LDA CA Perdew/Wang 1991       
+      scalar-relativistic mode
+        parameters radial mesh   485    1.024700   .568182E-03
+
+       === all-electron atom ===
+
+<        n     l      occupation  eigenvalue(eV)
+
+<  1     1     0        2.0000        -1028.1059
+<  2     2     0        2.0000          -56.3331
+<  3     2     1        6.0000          -28.8272
+<  4     3     0        1.0000           -2.8194
+
+                                  (Hartree a.u.)
+                  total energy        -161.65563
+                kinetic energy         161.51591
+                orbital energy         -86.16402
+                coulomb energy        -389.45676
+                hartree energy          79.82402
+   exchange-correlation energy         -13.53880
+           xc potential energy         -17.87121
+          number of iterations                27   convergence  0.0E+00
+            integrated density          11.00000
+  ... 1st derivative test 1 =            1.00000
+  ... 2nd derivative test 1 =            1.00000
+ 
+ gncpp - all-electron atom done
+
+    === HAMANN mode ===   h     
+
+  l  n     radius:     node      peak       default core
+x 0  3                1.018      3.204      1.923
+x 1  3                 .000       .000      2.107
+x 2  3                 .000       .000      1.923
+
+          === pseudo atom ===
+
+  l  type  rcore       rmatch          eigenvalue(eV)      norm test   slope test
+                                 all-electron     pseudo
+  0  h     1.9195547   5.3488868  -2.8194025  -2.8194014    .9999997   1.0000013
+  1  h     2.0653359   5.0941290  -2.8194025  -2.8194025   1.0000000   1.0000000
+  2  h     1.9195547   4.6204364  -2.8194025  -2.8194025   1.0000000   1.0000000
+ 
+      -- nlcv XC cutoff radius           1.39779
+         cv equidensity radius           2.27708
+ integrated model core density           4.29235
+              true core charge          10.00000
+
+                                  (Hartree a.u.)
+                  total energy          -2.56600
+                kinetic energy            .06441
+              potential energy           -.23294
+                hartree energy            .11111
+                     xc energy          -2.50857
+    integrated valence density           1.00000
+   ... 1st derivative test 1 =           1.00000
+   ... 2nd derivative test 1 =           1.00000
+                  y range xvgr        -1   2   1
+ 
+ gncpp - done for input @
+ 
+@ 11.00  3  1  8 .14E+01 : z nc nv iexc rnlc
+@     1  0   2.00        : n l f
+@     2  0   2.00
+@     2  1   6.00
+@     3  0   1.00
+@ 2  h                   : ltmx spptype
+ Improved Polynomial Pseudocore -- dnlcc7
+ Pseudocore matching at i 321  r  1.39779318355846671
+ Model parameters:
+ a0  11.4932635527623948
+ a1  0.000000000000000000E+00
+ a2  0.000000000000000000E+00
+ a3  -23.0114331620166261
+ a4  20.0485544609597532
+ a5  -4.06221314607222972
+ a6  -0.333978007867243853
+ Checking values at pseudocore radius:
+ 1.01515867418330119 1.01515867418330852 density
+ -4.09581452893174447 -4.09581452893172582 1st derivative
+ 16.9353768504488791 16.9353768504488613 2nd derivative
+ 4.29235130735900050 total pseudo charge
+ 1.00000074085707613 1st derivative test, should be = 1
+ 0.999995423529449368 2nd derivative test, should be = 1 (test may be inaccurate)

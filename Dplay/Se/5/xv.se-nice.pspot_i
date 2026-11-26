@@ -1,0 +1,2099 @@
+# ACE/gr parameter file
+#
+#
+@page 5
+@page inout 5
+@link page off
+@with g0
+@g0 on
+@g0 label off
+@g0 hidden false
+@g0 type xy
+@g0 autoscale type AUTO
+@g0 fixedpoint off
+@g0 fixedpoint type 0
+@g0 fixedpoint xy 0.000000, 0.000000
+@g0 fixedpoint format general general
+@g0 fixedpoint prec 6, 6
+@    default linestyle 1
+@    default linewidth 1
+@    default color 1
+@    default char size 1.000000
+@    default font 2
+@    default font source 0
+@    default symbol size 1.000000
+@    world xmin 0
+@    world xmax 5.5
+@    world ymin -4
+@    world ymax 2
+@    view xmin 0.150000
+@    view xmax 0.850000
+@    view ymin 0.150000
+@    view ymax 0.850000
+@    title "Ionic Pseudopotentials"
+@    title font 4
+@    title size 1.000000
+@    title color 1
+@    title linewidth 1
+@    subtitle ""
+@    subtitle font 4
+@    subtitle size 0.800000
+@    subtitle color 1
+@    subtitle linewidth 1
+@    s0 type xy
+@    s0 symbol 0
+@    s0 symbol size 1.000000
+@    s0 symbol fill 0
+@    s0 symbol center false
+@    s0 symbol char 0
+@    s0 skip 0
+@    s0 linestyle 1
+@    s0 linewidth 2
+@    s0 color 1
+@    s0 fill 0
+@    s0 fill with pattern
+@    s0 fill color 1
+@    s0 fill pattern 13
+@    s0 errorbar type BOTH
+@    s0 errorbar length 1.000000
+@    s0 errorbar linewidth 1
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser on
+@    s0 errorbar riser linewidth 1
+@    s0 errorbar riser linestyle 1
+@    s0 xyz 0.000000, 0.000000
+@    s1 type xy
+@    s1 symbol 0
+@    s1 symbol size 1.000000
+@    s1 symbol fill 0
+@    s1 symbol center false
+@    s1 symbol char 0
+@    s1 skip 0
+@    s1 linestyle 3
+@    s1 linewidth 2
+@    s1 color 4
+@    s1 fill 0
+@    s1 fill with color
+@    s1 fill color 0
+@    s1 fill pattern 0
+@    s1 errorbar type BOTH
+@    s1 errorbar length 1.000000
+@    s1 errorbar linewidth 1
+@    s1 errorbar linestyle 1
+@    s1 errorbar riser on
+@    s1 errorbar riser linewidth 1
+@    s1 errorbar riser linestyle 1
+@    s1 xyz 0.000000, 0.000000
+@    s2 type xy
+@    s2 symbol 0
+@    s2 symbol size 1.000000
+@    s2 symbol fill 0
+@    s2 symbol center false
+@    s2 symbol char 0
+@    s2 skip 0
+@    s2 linestyle 4
+@    s2 linewidth 2
+@    s2 color 3
+@    s2 fill 0
+@    s2 fill with color
+@    s2 fill color 0
+@    s2 fill pattern 0
+@    s2 errorbar type BOTH
+@    s2 errorbar length 1.000000
+@    s2 errorbar linewidth 1
+@    s2 errorbar linestyle 1
+@    s2 errorbar riser on
+@    s2 errorbar riser linewidth 1
+@    s2 errorbar riser linestyle 1
+@    s2 xyz 0.000000, 0.000000
+@    s3 type xy
+@    s3 symbol 0
+@    s3 symbol size 1.000000
+@    s3 symbol fill 0
+@    s3 symbol center false
+@    s3 symbol char 0
+@    s3 skip 0
+@    s3 linestyle 5
+@    s3 linewidth 2
+@    s3 color 2
+@    s3 fill 0
+@    s3 fill with color
+@    s3 fill color 0
+@    s3 fill pattern 0
+@    s3 errorbar type BOTH
+@    s3 errorbar length 1.000000
+@    s3 errorbar linewidth 1
+@    s3 errorbar linestyle 1
+@    s3 errorbar riser on
+@    s3 errorbar riser linewidth 1
+@    s3 errorbar riser linestyle 1
+@    s3 xyz 0.000000, 0.000000
+@    xaxis  tick on
+@    xaxis  tick major 1
+@    xaxis  tick minor 0.1
+@    xaxis  tick offsetx 0.000000
+@    xaxis  tick offsety 0.000000
+@    xaxis  tick alt off
+@    xaxis  tick min 0
+@    xaxis  tick max 1
+@    xaxis  label "r \4(bohr)\N"
+@    xaxis  label layout para
+@    xaxis  label place auto
+@    xaxis  label char size 1.000000
+@    xaxis  label font 6
+@    xaxis  label color 1
+@    xaxis  label linewidth 1
+@    xaxis  ticklabel on
+@    xaxis  ticklabel type auto
+@    xaxis  ticklabel prec 1
+@    xaxis  ticklabel format decimal
+@    xaxis  ticklabel layout horizontal
+@    xaxis  ticklabel skip 0
+@    xaxis  ticklabel stagger 0
+@    xaxis  ticklabel op bottom
+@    xaxis  ticklabel sign normal
+@    xaxis  ticklabel start type auto
+@    xaxis  ticklabel start 0.000000
+@    xaxis  ticklabel stop type auto
+@    xaxis  ticklabel stop 0.000000
+@    xaxis  ticklabel char size 1.000000
+@    xaxis  ticklabel font 4
+@    xaxis  ticklabel color 1
+@    xaxis  ticklabel linewidth 1
+@    xaxis  tick major on
+@    xaxis  tick minor on
+@    xaxis  tick default 6
+@    xaxis  tick in
+@    xaxis  tick major color 1
+@    xaxis  tick major linewidth 1
+@    xaxis  tick major linestyle 1
+@    xaxis  tick minor color 1
+@    xaxis  tick minor linewidth 1
+@    xaxis  tick minor linestyle 1
+@    xaxis  tick log off
+@    xaxis  tick size 1.000000
+@    xaxis  tick minor size 0.500000
+@    xaxis  bar off
+@    xaxis  bar color 1
+@    xaxis  bar linestyle 1
+@    xaxis  bar linewidth 1
+@    xaxis  tick major grid off
+@    xaxis  tick minor grid off
+@    xaxis  tick op both
+@    xaxis  tick type auto
+@    xaxis  tick spec 0
+@    yaxis  tick on
+@    yaxis  tick major 1
+@    yaxis  tick minor 0.1
+@    yaxis  tick offsetx 0.000000
+@    yaxis  tick offsety 0.000000
+@    yaxis  tick alt off
+@    yaxis  tick min 0
+@    yaxis  tick max 1
+@    yaxis  label "V\Sps\N(r)   \4(hartree)\N"
+@    yaxis  label layout para
+@    yaxis  label place auto
+@    yaxis  label char size 1.000000
+@    yaxis  label font 6
+@    yaxis  label color 1
+@    yaxis  label linewidth 1
+@    yaxis  ticklabel on
+@    yaxis  ticklabel type auto
+@    yaxis  ticklabel prec 1
+@    yaxis  ticklabel format decimal
+@    yaxis  ticklabel layout horizontal
+@    yaxis  ticklabel skip 0
+@    yaxis  ticklabel stagger 0
+@    yaxis  ticklabel op left
+@    yaxis  ticklabel sign normal
+@    yaxis  ticklabel start type auto
+@    yaxis  ticklabel start 0.000000
+@    yaxis  ticklabel stop type auto
+@    yaxis  ticklabel stop 0.000000
+@    yaxis  ticklabel char size 1.000000
+@    yaxis  ticklabel font 4
+@    yaxis  ticklabel color 1
+@    yaxis  ticklabel linewidth 1
+@    yaxis  tick major on
+@    yaxis  tick minor on
+@    yaxis  tick default 6
+@    yaxis  tick out
+@    yaxis  tick major color 1
+@    yaxis  tick major linewidth 1
+@    yaxis  tick major linestyle 1
+@    yaxis  tick minor color 1
+@    yaxis  tick minor linewidth 1
+@    yaxis  tick minor linestyle 1
+@    yaxis  tick log off
+@    yaxis  tick size 1.000000
+@    yaxis  tick minor size 0.500000
+@    yaxis  bar off
+@    yaxis  bar color 1
+@    yaxis  bar linestyle 1
+@    yaxis  bar linewidth 1
+@    yaxis  tick major grid off
+@    yaxis  tick minor grid off
+@    yaxis  tick op both
+@    yaxis  tick type auto
+@    yaxis  tick spec 0
+@    altxaxis  tick on
+@    altxaxis  tick major 0.5
+@    altxaxis  tick minor 0.25
+@    altxaxis  tick offsetx 0.000000
+@    altxaxis  tick offsety 0.000000
+@    altxaxis  tick alt off
+@    altxaxis  tick min 0
+@    altxaxis  tick max 1
+@    altxaxis  label ""
+@    altxaxis  label layout para
+@    altxaxis  label place auto
+@    altxaxis  label char size 1.000000
+@    altxaxis  label font 4
+@    altxaxis  label color 1
+@    altxaxis  label linewidth 1
+@    altxaxis  ticklabel off
+@    altxaxis  ticklabel type auto
+@    altxaxis  ticklabel prec 1
+@    altxaxis  ticklabel format decimal
+@    altxaxis  ticklabel layout horizontal
+@    altxaxis  ticklabel skip 0
+@    altxaxis  ticklabel stagger 0
+@    altxaxis  ticklabel op bottom
+@    altxaxis  ticklabel sign normal
+@    altxaxis  ticklabel start type auto
+@    altxaxis  ticklabel start 0.000000
+@    altxaxis  ticklabel stop type auto
+@    altxaxis  ticklabel stop 0.000000
+@    altxaxis  ticklabel char size 1.000000
+@    altxaxis  ticklabel font 4
+@    altxaxis  ticklabel color 1
+@    altxaxis  ticklabel linewidth 1
+@    altxaxis  tick major off
+@    altxaxis  tick minor on
+@    altxaxis  tick default 6
+@    altxaxis  tick in
+@    altxaxis  tick major color 1
+@    altxaxis  tick major linewidth 1
+@    altxaxis  tick major linestyle 1
+@    altxaxis  tick minor color 1
+@    altxaxis  tick minor linewidth 1
+@    altxaxis  tick minor linestyle 1
+@    altxaxis  tick log off
+@    altxaxis  tick size 1.000000
+@    altxaxis  tick minor size 0.500000
+@    altxaxis  bar off
+@    altxaxis  bar color 1
+@    altxaxis  bar linestyle 1
+@    altxaxis  bar linewidth 1
+@    altxaxis  tick major grid off
+@    altxaxis  tick minor grid off
+@    altxaxis  tick op both
+@    altxaxis  tick type auto
+@    altxaxis  tick spec 0
+@    altyaxis  tick on
+@    altyaxis  tick major 0.5
+@    altyaxis  tick minor 0.25
+@    altyaxis  tick offsetx 0.000000
+@    altyaxis  tick offsety 0.000000
+@    altyaxis  tick alt off
+@    altyaxis  tick min 0
+@    altyaxis  tick max 1
+@    altyaxis  label ""
+@    altyaxis  label layout para
+@    altyaxis  label place auto
+@    altyaxis  label char size 1.000000
+@    altyaxis  label font 4
+@    altyaxis  label color 1
+@    altyaxis  label linewidth 1
+@    altyaxis  ticklabel off
+@    altyaxis  ticklabel type auto
+@    altyaxis  ticklabel prec 1
+@    altyaxis  ticklabel format decimal
+@    altyaxis  ticklabel layout horizontal
+@    altyaxis  ticklabel skip 0
+@    altyaxis  ticklabel stagger 0
+@    altyaxis  ticklabel op left
+@    altyaxis  ticklabel sign normal
+@    altyaxis  ticklabel start type auto
+@    altyaxis  ticklabel start 0.000000
+@    altyaxis  ticklabel stop type auto
+@    altyaxis  ticklabel stop 0.000000
+@    altyaxis  ticklabel char size 1.000000
+@    altyaxis  ticklabel font 4
+@    altyaxis  ticklabel color 1
+@    altyaxis  ticklabel linewidth 1
+@    altyaxis  tick major off
+@    altyaxis  tick minor on
+@    altyaxis  tick default 6
+@    altyaxis  tick in
+@    altyaxis  tick major color 1
+@    altyaxis  tick major linewidth 1
+@    altyaxis  tick major linestyle 1
+@    altyaxis  tick minor color 1
+@    altyaxis  tick minor linewidth 1
+@    altyaxis  tick minor linestyle 1
+@    altyaxis  tick log off
+@    altyaxis  tick size 1.000000
+@    altyaxis  tick minor size 0.500000
+@    altyaxis  bar off
+@    altyaxis  bar color 1
+@    altyaxis  bar linestyle 1
+@    altyaxis  bar linewidth 1
+@    altyaxis  tick major grid off
+@    altyaxis  tick minor grid off
+@    altyaxis  tick op both
+@    altyaxis  tick type auto
+@    altyaxis  tick spec 0
+@    zeroxaxis  tick on
+@    zeroxaxis  tick major 20
+@    zeroxaxis  tick minor 10
+@    zeroxaxis  tick offsetx 0.000000
+@    zeroxaxis  tick offsety 0.000000
+@    zeroxaxis  tick alt off
+@    zeroxaxis  tick min 0
+@    zeroxaxis  tick max 1
+@    zeroxaxis  label ""
+@    zeroxaxis  label layout para
+@    zeroxaxis  label place auto
+@    zeroxaxis  label char size 1.000000
+@    zeroxaxis  label font 4
+@    zeroxaxis  label color 1
+@    zeroxaxis  label linewidth 1
+@    zeroxaxis  ticklabel off
+@    zeroxaxis  ticklabel type auto
+@    zeroxaxis  ticklabel prec 1
+@    zeroxaxis  ticklabel format decimal
+@    zeroxaxis  ticklabel layout horizontal
+@    zeroxaxis  ticklabel skip 0
+@    zeroxaxis  ticklabel stagger 0
+@    zeroxaxis  ticklabel op bottom
+@    zeroxaxis  ticklabel sign normal
+@    zeroxaxis  ticklabel start type auto
+@    zeroxaxis  ticklabel start 0.000000
+@    zeroxaxis  ticklabel stop type auto
+@    zeroxaxis  ticklabel stop 0.000000
+@    zeroxaxis  ticklabel char size 1.000000
+@    zeroxaxis  ticklabel font 4
+@    zeroxaxis  ticklabel color 1
+@    zeroxaxis  ticklabel linewidth 1
+@    zeroxaxis  tick major off
+@    zeroxaxis  tick minor on
+@    zeroxaxis  tick default 6
+@    zeroxaxis  tick in
+@    zeroxaxis  tick major color 1
+@    zeroxaxis  tick major linewidth 1
+@    zeroxaxis  tick major linestyle 1
+@    zeroxaxis  tick minor color 1
+@    zeroxaxis  tick minor linewidth 1
+@    zeroxaxis  tick minor linestyle 1
+@    zeroxaxis  tick log off
+@    zeroxaxis  tick size 1.000000
+@    zeroxaxis  tick minor size 0.500000
+@    zeroxaxis  bar on
+@    zeroxaxis  bar color 1
+@    zeroxaxis  bar linestyle 2
+@    zeroxaxis  bar linewidth 1
+@    zeroxaxis  tick major grid off
+@    zeroxaxis  tick minor grid off
+@    zeroxaxis  tick op both
+@    zeroxaxis  tick type auto
+@    zeroxaxis  tick spec 0
+@    zeroyaxis  tick on
+@    zeroyaxis  tick major 1
+@    zeroyaxis  tick minor 0.5
+@    zeroyaxis  tick offsetx 0.000000
+@    zeroyaxis  tick offsety 0.000000
+@    zeroyaxis  tick alt off
+@    zeroyaxis  tick min 0
+@    zeroyaxis  tick max 1
+@    zeroyaxis  label ""
+@    zeroyaxis  label layout para
+@    zeroyaxis  label place auto
+@    zeroyaxis  label char size 1.000000
+@    zeroyaxis  label font 4
+@    zeroyaxis  label color 1
+@    zeroyaxis  label linewidth 1
+@    zeroyaxis  ticklabel off
+@    zeroyaxis  ticklabel type auto
+@    zeroyaxis  ticklabel prec 1
+@    zeroyaxis  ticklabel format decimal
+@    zeroyaxis  ticklabel layout horizontal
+@    zeroyaxis  ticklabel skip 0
+@    zeroyaxis  ticklabel stagger 0
+@    zeroyaxis  ticklabel op left
+@    zeroyaxis  ticklabel sign normal
+@    zeroyaxis  ticklabel start type auto
+@    zeroyaxis  ticklabel start 0.000000
+@    zeroyaxis  ticklabel stop type auto
+@    zeroyaxis  ticklabel stop 0.000000
+@    zeroyaxis  ticklabel char size 1.000000
+@    zeroyaxis  ticklabel font 4
+@    zeroyaxis  ticklabel color 1
+@    zeroyaxis  ticklabel linewidth 1
+@    zeroyaxis  tick major off
+@    zeroyaxis  tick minor on
+@    zeroyaxis  tick default 6
+@    zeroyaxis  tick in
+@    zeroyaxis  tick major color 1
+@    zeroyaxis  tick major linewidth 1
+@    zeroyaxis  tick major linestyle 1
+@    zeroyaxis  tick minor color 1
+@    zeroyaxis  tick minor linewidth 1
+@    zeroyaxis  tick minor linestyle 1
+@    zeroyaxis  tick log off
+@    zeroyaxis  tick size 1.000000
+@    zeroyaxis  tick minor size 0.500000
+@    zeroyaxis  bar off
+@    zeroyaxis  bar color 1
+@    zeroyaxis  bar linestyle 1
+@    zeroyaxis  bar linewidth 1
+@    zeroyaxis  tick major grid off
+@    zeroyaxis  tick minor grid off
+@    zeroyaxis  tick op both
+@    zeroyaxis  tick type auto
+@    zeroyaxis  tick spec 0
+@    legend on
+@    legend loctype view
+@    legend layout 0
+@    legend vgap 2
+@    legend hgap 1
+@    legend length 4
+@    legend box off
+@    legend box fill off
+@    legend box fill with color
+@    legend box fill color 0
+@    legend box fill pattern 1
+@    legend box color 1
+@    legend box linewidth 1
+@    legend box linestyle 1
+@    legend x1 0.6
+@    legend y1 0.8
+@    legend font 4
+@    legend char size 1.000000
+@    legend linestyle 1
+@    legend linewidth 1
+@    legend color 1
+@    legend string 0 "1S"
+@    legend string 1 "2P"
+@    legend string 2 "3D"
+@    legend string 3 "4F"
+@    frame on
+@    frame type 0
+@    frame linestyle 1
+@    frame linewidth 1
+@    frame color 1
+@    frame fill off
+@    frame background color 0
+@WITH G0
+@G0 ON
+@TYPE xy
+@ title "Ionic Pseudopotentials  \s\Sse-nice fuchs\N\N"
+@ world ymin -7.00
+@ world ymax 1.00
+@ yaxis tick major 2.00
+@ yaxis tick minor 0.50
+@ legend string 0 "0 \6r\sc\N\4=1.955 "
+1.838235e-04 -2.255030e+00 
+1.883640e-04 -2.255030e+00 
+1.930166e-04 -2.255030e+00 
+1.977841e-04 -2.255030e+00 
+2.026693e-04 -2.255031e+00 
+2.076753e-04 -2.255031e+00 
+2.128048e-04 -2.255031e+00 
+2.180611e-04 -2.255031e+00 
+2.234472e-04 -2.255031e+00 
+2.289664e-04 -2.255031e+00 
+2.346219e-04 -2.255031e+00 
+2.404170e-04 -2.255031e+00 
+2.463553e-04 -2.255031e+00 
+2.524403e-04 -2.255031e+00 
+2.586756e-04 -2.255031e+00 
+2.650649e-04 -2.255031e+00 
+2.716120e-04 -2.255031e+00 
+2.783208e-04 -2.255031e+00 
+2.851953e-04 -2.255031e+00 
+2.922396e-04 -2.255032e+00 
+2.994579e-04 -2.255032e+00 
+3.068545e-04 -2.255032e+00 
+3.144339e-04 -2.255032e+00 
+3.222004e-04 -2.255032e+00 
+3.301587e-04 -2.255032e+00 
+3.383136e-04 -2.255032e+00 
+3.466700e-04 -2.255032e+00 
+3.552327e-04 -2.255032e+00 
+3.640070e-04 -2.255032e+00 
+3.729980e-04 -2.255032e+00 
+3.822110e-04 -2.255032e+00 
+3.916516e-04 -2.255032e+00 
+4.013254e-04 -2.255032e+00 
+4.112381e-04 -2.255032e+00 
+4.213957e-04 -2.255032e+00 
+4.318042e-04 -2.255032e+00 
+4.424698e-04 -2.255032e+00 
+4.533988e-04 -2.255032e+00 
+4.645977e-04 -2.255032e+00 
+4.760733e-04 -2.255032e+00 
+4.878323e-04 -2.255032e+00 
+4.998818e-04 -2.255032e+00 
+5.122288e-04 -2.255032e+00 
+5.248809e-04 -2.255032e+00 
+5.378454e-04 -2.255033e+00 
+5.511302e-04 -2.255033e+00 
+5.647431e-04 -2.255033e+00 
+5.786923e-04 -2.255033e+00 
+5.929860e-04 -2.255033e+00 
+6.076328e-04 -2.255033e+00 
+6.226413e-04 -2.255033e+00 
+6.380205e-04 -2.255033e+00 
+6.537796e-04 -2.255033e+00 
+6.699280e-04 -2.255033e+00 
+6.864752e-04 -2.255033e+00 
+7.034311e-04 -2.255033e+00 
+7.208059e-04 -2.255033e+00 
+7.386098e-04 -2.255033e+00 
+7.568535e-04 -2.255033e+00 
+7.755477e-04 -2.255033e+00 
+7.947038e-04 -2.255033e+00 
+8.143330e-04 -2.255033e+00 
+8.344470e-04 -2.255033e+00 
+8.550578e-04 -2.255033e+00 
+8.761777e-04 -2.255033e+00 
+8.978193e-04 -2.255033e+00 
+9.199955e-04 -2.255033e+00 
+9.427194e-04 -2.255033e+00 
+9.660045e-04 -2.255033e+00 
+9.898648e-04 -2.255033e+00 
+1.014315e-03 -2.255033e+00 
+1.039368e-03 -2.255033e+00 
+1.065040e-03 -2.255033e+00 
+1.091347e-03 -2.255033e+00 
+1.118303e-03 -2.255033e+00 
+1.145925e-03 -2.255033e+00 
+1.174230e-03 -2.255033e+00 
+1.203233e-03 -2.255033e+00 
+1.232953e-03 -2.255033e+00 
+1.263407e-03 -2.255033e+00 
+1.294613e-03 -2.255033e+00 
+1.326590e-03 -2.255033e+00 
+1.359357e-03 -2.255033e+00 
+1.392933e-03 -2.255033e+00 
+1.427338e-03 -2.255033e+00 
+1.462594e-03 -2.255032e+00 
+1.498720e-03 -2.255032e+00 
+1.535738e-03 -2.255032e+00 
+1.573671e-03 -2.255032e+00 
+1.612540e-03 -2.255032e+00 
+1.652370e-03 -2.255032e+00 
+1.693184e-03 -2.255032e+00 
+1.735005e-03 -2.255032e+00 
+1.777860e-03 -2.255032e+00 
+1.821773e-03 -2.255032e+00 
+1.866771e-03 -2.255032e+00 
+1.912880e-03 -2.255032e+00 
+1.960128e-03 -2.255032e+00 
+2.008544e-03 -2.255032e+00 
+2.058155e-03 -2.255032e+00 
+2.108991e-03 -2.255032e+00 
+2.161083e-03 -2.255032e+00 
+2.214462e-03 -2.255031e+00 
+2.269159e-03 -2.255031e+00 
+2.325207e-03 -2.255031e+00 
+2.382640e-03 -2.255031e+00 
+2.441491e-03 -2.255031e+00 
+2.501796e-03 -2.255031e+00 
+2.563590e-03 -2.255031e+00 
+2.626911e-03 -2.255031e+00 
+2.691796e-03 -2.255030e+00 
+2.758283e-03 -2.255030e+00 
+2.826413e-03 -2.255030e+00 
+2.896225e-03 -2.255030e+00 
+2.967762e-03 -2.255030e+00 
+3.041065e-03 -2.255030e+00 
+3.116180e-03 -2.255029e+00 
+3.193149e-03 -2.255029e+00 
+3.272020e-03 -2.255029e+00 
+3.352839e-03 -2.255029e+00 
+3.435654e-03 -2.255029e+00 
+3.520515e-03 -2.255028e+00 
+3.607472e-03 -2.255028e+00 
+3.696576e-03 -2.255028e+00 
+3.787882e-03 -2.255028e+00 
+3.881442e-03 -2.255027e+00 
+3.977314e-03 -2.255027e+00 
+4.075554e-03 -2.255027e+00 
+4.176220e-03 -2.255026e+00 
+4.279372e-03 -2.255026e+00 
+4.385073e-03 -2.255025e+00 
+4.493384e-03 -2.255025e+00 
+4.604371e-03 -2.255025e+00 
+4.718099e-03 -2.255024e+00 
+4.834636e-03 -2.255024e+00 
+4.954051e-03 -2.255023e+00 
+5.076416e-03 -2.255023e+00 
+5.201804e-03 -2.255022e+00 
+5.330288e-03 -2.255021e+00 
+5.461946e-03 -2.255021e+00 
+5.596856e-03 -2.255020e+00 
+5.735099e-03 -2.255020e+00 
+5.876756e-03 -2.255019e+00 
+6.021912e-03 -2.255018e+00 
+6.170653e-03 -2.255017e+00 
+6.323068e-03 -2.255017e+00 
+6.479248e-03 -2.255016e+00 
+6.639285e-03 -2.255015e+00 
+6.803276e-03 -2.255014e+00 
+6.971316e-03 -2.255013e+00 
+7.143508e-03 -2.255012e+00 
+7.319953e-03 -2.255011e+00 
+7.500755e-03 -2.255010e+00 
+7.686024e-03 -2.255008e+00 
+7.875869e-03 -2.255007e+00 
+8.070403e-03 -2.255006e+00 
+8.269742e-03 -2.255004e+00 
+8.474004e-03 -2.255003e+00 
+8.683312e-03 -2.255001e+00 
+8.897790e-03 -2.255000e+00 
+9.117566e-03 -2.254998e+00 
+9.342769e-03 -2.254996e+00 
+9.573536e-03 -2.254994e+00 
+9.810002e-03 -2.254992e+00 
+1.005231e-02 -2.254990e+00 
+1.030060e-02 -2.254988e+00 
+1.055503e-02 -2.254986e+00 
+1.081574e-02 -2.254983e+00 
+1.108288e-02 -2.254981e+00 
+1.135663e-02 -2.254978e+00 
+1.163714e-02 -2.254975e+00 
+1.192458e-02 -2.254973e+00 
+1.221911e-02 -2.254970e+00 
+1.252093e-02 -2.254966e+00 
+1.283019e-02 -2.254963e+00 
+1.314710e-02 -2.254959e+00 
+1.347183e-02 -2.254956e+00 
+1.380459e-02 -2.254952e+00 
+1.414556e-02 -2.254948e+00 
+1.449496e-02 -2.254943e+00 
+1.485298e-02 -2.254939e+00 
+1.521985e-02 -2.254934e+00 
+1.559578e-02 -2.254929e+00 
+1.598100e-02 -2.254924e+00 
+1.637573e-02 -2.254918e+00 
+1.678021e-02 -2.254913e+00 
+1.719468e-02 -2.254907e+00 
+1.761939e-02 -2.254900e+00 
+1.805458e-02 -2.254894e+00 
+1.850053e-02 -2.254887e+00 
+1.895750e-02 -2.254879e+00 
+1.942575e-02 -2.254872e+00 
+1.990556e-02 -2.254864e+00 
+2.039723e-02 -2.254855e+00 
+2.090104e-02 -2.254846e+00 
+2.141730e-02 -2.254837e+00 
+2.194630e-02 -2.254827e+00 
+2.248838e-02 -2.254817e+00 
+2.304384e-02 -2.254806e+00 
+2.361302e-02 -2.254795e+00 
+2.419627e-02 -2.254783e+00 
+2.479391e-02 -2.254770e+00 
+2.540632e-02 -2.254757e+00 
+2.603386e-02 -2.254743e+00 
+2.667690e-02 -2.254729e+00 
+2.733581e-02 -2.254714e+00 
+2.801101e-02 -2.254698e+00 
+2.870288e-02 -2.254681e+00 
+2.941184e-02 -2.254663e+00 
+3.013831e-02 -2.254645e+00 
+3.088273e-02 -2.254626e+00 
+3.164553e-02 -2.254605e+00 
+3.242718e-02 -2.254584e+00 
+3.322813e-02 -2.254562e+00 
+3.404887e-02 -2.254539e+00 
+3.488987e-02 -2.254514e+00 
+3.575165e-02 -2.254488e+00 
+3.663472e-02 -2.254461e+00 
+3.753960e-02 -2.254433e+00 
+3.846682e-02 -2.254403e+00 
+3.941695e-02 -2.254372e+00 
+4.039055e-02 -2.254339e+00 
+4.138820e-02 -2.254305e+00 
+4.241049e-02 -2.254269e+00 
+4.345803e-02 -2.254231e+00 
+4.453144e-02 -2.254192e+00 
+4.563137e-02 -2.254150e+00 
+4.675846e-02 -2.254107e+00 
+4.791340e-02 -2.254061e+00 
+4.909686e-02 -2.254014e+00 
+5.030955e-02 -2.253964e+00 
+5.155220e-02 -2.253911e+00 
+5.282553e-02 -2.253856e+00 
+5.413033e-02 -2.253799e+00 
+5.546734e-02 -2.253739e+00 
+5.683739e-02 -2.253675e+00 
+5.824127e-02 -2.253609e+00 
+5.967983e-02 -2.253540e+00 
+6.115392e-02 -2.253467e+00 
+6.266442e-02 -2.253391e+00 
+6.421224e-02 -2.253312e+00 
+6.579828e-02 -2.253229e+00 
+6.742350e-02 -2.253142e+00 
+6.908886e-02 -2.253050e+00 
+7.079535e-02 -2.252955e+00 
+7.254400e-02 -2.252855e+00 
+7.433583e-02 -2.252751e+00 
+7.617193e-02 -2.252642e+00 
+7.805337e-02 -2.252528e+00 
+7.998129e-02 -2.252409e+00 
+8.195683e-02 -2.252285e+00 
+8.398116e-02 -2.252155e+00 
+8.605550e-02 -2.252020e+00 
+8.818107e-02 -2.251878e+00 
+9.035914e-02 -2.251731e+00 
+9.259101e-02 -2.251577e+00 
+9.487801e-02 -2.251416e+00 
+9.722150e-02 -2.251249e+00 
+9.962287e-02 -2.251075e+00 
+1.020836e-01 -2.250894e+00 
+1.046050e-01 -2.250705e+00 
+1.071888e-01 -2.250509e+00 
+1.098363e-01 -2.250305e+00 
+1.125493e-01 -2.250093e+00 
+1.153292e-01 -2.249872e+00 
+1.181779e-01 -2.249644e+00 
+1.210969e-01 -2.249407e+00 
+1.240880e-01 -2.249162e+00 
+1.271529e-01 -2.248908e+00 
+1.302936e-01 -2.248646e+00 
+1.335119e-01 -2.248374e+00 
+1.368096e-01 -2.248095e+00 
+1.401888e-01 -2.247806e+00 
+1.436515e-01 -2.247509e+00 
+1.471997e-01 -2.247204e+00 
+1.508355e-01 -2.246890e+00 
+1.545611e-01 -2.246569e+00 
+1.583788e-01 -2.246240e+00 
+1.622907e-01 -2.245905e+00 
+1.662993e-01 -2.245563e+00 
+1.704069e-01 -2.245216e+00 
+1.746160e-01 -2.244864e+00 
+1.789290e-01 -2.244508e+00 
+1.833485e-01 -2.244150e+00 
+1.878772e-01 -2.243791e+00 
+1.925178e-01 -2.243433e+00 
+1.972730e-01 -2.243077e+00 
+2.021456e-01 -2.242726e+00 
+2.071386e-01 -2.242381e+00 
+2.122550e-01 -2.242047e+00 
+2.174977e-01 -2.241725e+00 
+2.228699e-01 -2.241421e+00 
+2.283747e-01 -2.241136e+00 
+2.340156e-01 -2.240877e+00 
+2.397958e-01 -2.240648e+00 
+2.457187e-01 -2.240455e+00 
+2.517880e-01 -2.240304e+00 
+2.580072e-01 -2.240203e+00 
+2.643799e-01 -2.240159e+00 
+2.709101e-01 -2.240181e+00 
+2.776016e-01 -2.240280e+00 
+2.844584e-01 -2.240465e+00 
+2.914845e-01 -2.240750e+00 
+2.986841e-01 -2.241147e+00 
+3.060616e-01 -2.241672e+00 
+3.136214e-01 -2.242342e+00 
+3.213678e-01 -2.243173e+00 
+3.293056e-01 -2.244188e+00 
+3.374394e-01 -2.245407e+00 
+3.457742e-01 -2.246855e+00 
+3.543148e-01 -2.248559e+00 
+3.630664e-01 -2.250548e+00 
+3.720341e-01 -2.252855e+00 
+3.812234e-01 -2.255516e+00 
+3.906396e-01 -2.258568e+00 
+4.002884e-01 -2.262056e+00 
+4.101755e-01 -2.266024e+00 
+4.203069e-01 -2.270523e+00 
+4.306884e-01 -2.275609e+00 
+4.413264e-01 -2.281341e+00 
+4.522272e-01 -2.287785e+00 
+4.633972e-01 -2.295011e+00 
+4.748431e-01 -2.303094e+00 
+4.865718e-01 -2.312119e+00 
+4.985901e-01 -2.322173e+00 
+5.109053e-01 -2.333352e+00 
+5.235246e-01 -2.345758e+00 
+5.364557e-01 -2.359501e+00 
+5.497061e-01 -2.374699e+00 
+5.632839e-01 -2.391476e+00 
+5.771970e-01 -2.409963e+00 
+5.914537e-01 -2.430300e+00 
+6.060627e-01 -2.452633e+00 
+6.210324e-01 -2.477114e+00 
+6.363719e-01 -2.503903e+00 
+6.520903e-01 -2.533161e+00 
+6.681969e-01 -2.565055e+00 
+6.847014e-01 -2.599754e+00 
+7.016135e-01 -2.637427e+00 
+7.189434e-01 -2.678236e+00 
+7.367013e-01 -2.722342e+00 
+7.548978e-01 -2.769891e+00 
+7.735438e-01 -2.821018e+00 
+7.926503e-01 -2.875834e+00 
+8.122287e-01 -2.934425e+00 
+8.322908e-01 -2.996841e+00 
+8.528484e-01 -3.063089e+00 
+8.739137e-01 -3.133123e+00 
+8.954994e-01 -3.206834e+00 
+9.176182e-01 -3.284036e+00 
+9.402834e-01 -3.364458e+00 
+9.635084e-01 -3.447724e+00 
+9.873071e-01 -3.533347e+00 
+1.011694e+00 -3.620710e+00 
+1.036682e+00 -3.709059e+00 
+1.062288e+00 -3.797486e+00 
+1.088527e+00 -3.884929e+00 
+1.115414e+00 -3.970163e+00 
+1.142964e+00 -4.051803e+00 
+1.171196e+00 -4.128316e+00 
+1.200124e+00 -4.198036e+00 
+1.229767e+00 -4.259196e+00 
+1.260142e+00 -4.309971e+00 
+1.291268e+00 -4.348531e+00 
+1.323162e+00 -4.373113e+00 
+1.355844e+00 -4.382113e+00 
+1.389334e+00 -4.374179e+00 
+1.423650e+00 -4.348329e+00 
+1.458814e+00 -4.304067e+00 
+1.494847e+00 -4.241503e+00 
+1.531770e+00 -4.161462e+00 
+1.569604e+00 -4.065572e+00 
+1.608374e+00 -3.956316e+00 
+1.648101e+00 -3.837025e+00 
+1.688809e+00 -3.711797e+00 
+1.730522e+00 -3.585307e+00 
+1.773266e+00 -3.462473e+00 
+1.817066e+00 -3.347926e+00 
+1.861947e+00 -3.245209e+00 
+1.907937e+00 -3.155591e+00 
+1.955063e+00 -3.076372e+00 
+2.003354e+00 -3.001044e+00 
+2.052836e+00 -2.927734e+00 
+2.103541e+00 -2.856360e+00 
+2.155499e+00 -2.786847e+00 
+2.208740e+00 -2.719128e+00 
+2.263296e+00 -2.653138e+00 
+2.319199e+00 -2.588820e+00 
+2.376483e+00 -2.526119e+00 
+2.435182e+00 -2.464986e+00 
+2.495331e+00 -2.405371e+00 
+2.556966e+00 -2.347231e+00 
+2.620123e+00 -2.290524e+00 
+2.684840e+00 -2.235208e+00 
+2.751156e+00 -2.181246e+00 
+2.819109e+00 -2.128602e+00 
+2.888741e+00 -2.077240e+00 
+2.960093e+00 -2.027127e+00 
+3.033207e+00 -1.978231e+00 
+3.108128e+00 -1.930520e+00 
+3.184898e+00 -1.883965e+00 
+3.263565e+00 -1.838537e+00 
+3.344175e+00 -1.794208e+00 
+3.426777e+00 -1.750949e+00 
+3.511418e+00 -1.708736e+00 
+3.598150e+00 -1.667542e+00 
+3.687024e+00 -1.627342e+00 
+3.778094e+00 -1.588113e+00 
+3.871413e+00 -1.549829e+00 
+3.967037e+00 -1.512469e+00 
+4.065022e+00 -1.476011e+00 
+4.165428e+00 -1.440431e+00 
+4.268315e+00 -1.405709e+00 
+4.373742e+00 -1.371824e+00 
+4.481773e+00 -1.338757e+00 
+4.592473e+00 -1.306486e+00 
+4.705907e+00 -1.274994e+00 
+4.822143e+00 -1.244260e+00 
+4.941250e+00 -1.214268e+00 
+5.063299e+00 -1.184998e+00 
+5.188362e+00 -1.156434e+00 
+5.316515e+00 -1.128559e+00 
+5.447833e+00 -1.101355e+00 
+5.582394e+00 -1.074808e+00 
+5.720280e+00 -1.048900e+00 
+5.861570e+00 -1.023616e+00 
+6.006351e+00 -9.989426e-01 
+6.154708e+00 -9.748635e-01 
+6.306729e+00 -9.513647e-01 
+6.462506e+00 -9.284325e-01 
+6.622129e+00 -9.060530e-01 
+6.785696e+00 -8.842129e-01 
+6.953303e+00 -8.628993e-01 
+7.125049e+00 -8.420994e-01 
+7.301038e+00 -8.218009e-01 
+7.481374e+00 -8.019917e-01 
+7.666164e+00 -7.826600e-01 
+7.855518e+00 -7.637943e-01 
+8.049549e+00 -7.453834e-01 
+8.248373e+00 -7.274162e-01 
+8.452108e+00 -7.098821e-01 
+8.660875e+00 -6.927707e-01 
+8.874799e+00 -6.760717e-01 
+9.094006e+00 -6.597752e-01 
+9.318628e+00 -6.438716e-01 
+9.548798e+00 -6.283513e-01 
+9.784653e+00 -6.132052e-01 
+1.002633e+01 -5.984241e-01 
+1.027398e+01 -5.839993e-01 
+1.052775e+01 -5.699222e-01 
+1.078779e+01 -5.561845e-01 
+1.105425e+01 -5.427779e-01 
+1.132729e+01 -5.296944e-01 
+1.160707e+01 -5.169263e-01 
+1.189376e+01 -5.044660e-01 
+1.218754e+01 -4.923061e-01 
+1.248857e+01 -4.804392e-01 
+1.279704e+01 -4.688584e-01 
+1.311313e+01 -4.575568e-01 
+1.343702e+01 -4.465275e-01 
+1.376892e+01 -4.357641e-01 
+1.410901e+01 -4.252602e-01 
+1.445750e+01 -4.150095e-01 
+1.481460e+01 -4.050058e-01 
+1.518052e+01 -3.952433e-01 
+1.555548e+01 -3.857161e-01 
+1.593970e+01 -3.764186e-01 
+1.633341e+01 -3.673452e-01 
+1.673685e+01 -3.584905e-01 
+1.715025e+01 -3.498492e-01 
+1.757386e+01 -3.414162e-01 
+1.800793e+01 -3.331865e-01 
+1.845273e+01 -3.251552e-01 
+1.890851e+01 -3.173174e-01 
+1.937555e+01 -3.096686e-01 
+1.985413e+01 -3.022042e-01 
+2.034452e+01 -2.949197e-01 
+2.084703e+01 -2.878107e-01 
+2.136196e+01 -2.808732e-01 
+2.188960e+01 -2.741028e-01 
+2.243027e+01 -2.674957e-01 
+2.298430e+01 -2.610478e-01 
+2.355201e+01 -2.547553e-01 
+2.413374e+01 -2.486146e-01 
+2.472985e+01 -2.426218e-01 
+2.534067e+01 -2.367735e-01 
+2.596659e+01 -2.310662e-01 
+2.660796e+01 -2.254964e-01 
+2.726518e+01 -2.200609e-01 
+2.793863e+01 -2.147564e-01 
+2.862871e+01 -2.095798e-01 
+2.933584e+01 -2.045280e-01 
+3.006044e+01 -1.995979e-01 
+3.080293e+01 -1.947867e-01 
+3.156376e+01 -1.900914e-01 
+3.234339e+01 -1.855093e-01 
+3.314227e+01 -1.810377e-01 
+3.396088e+01 -1.766738e-01 
+3.479972e+01 -1.724152e-01 
+3.565927e+01 -1.682592e-01 
+3.654006e+01 -1.642034e-01 
+3.744259e+01 -1.602453e-01 
+3.836743e+01 -1.563827e-01 
+3.931510e+01 -1.526131e-01 
+4.028619e+01 -1.489344e-01 
+4.128125e+01 -1.453444e-01 
+4.230090e+01 -1.418409e-01 
+4.334573e+01 -1.384219e-01 
+4.441637e+01 -1.350853e-01 
+4.551346e+01 -1.318291e-01 
+4.663764e+01 -1.286514e-01 
+4.778959e+01 -1.255504e-01 
+4.896999e+01 -1.225240e-01 
+5.017955e+01 -1.195706e-01 
+5.141899e+01 -1.166884e-01 
+5.268904e+01 -1.138757e-01 
+5.399045e+01 -1.111308e-01 
+5.532402e+01 -1.084520e-01 
+5.669052e+01 -1.058378e-01 
+5.809078e+01 -1.032866e-01 
+5.952562e+01 -1.007969e-01 
+6.099590e+01 -9.836726e-02 
+6.250250e+01 -9.599616e-02 
+6.404631e+01 -9.368221e-02 
+6.562826e+01 -9.142403e-02 
+6.724928e+01 -8.922029e-02 
+6.891033e+01 -8.706967e-02 
+7.061242e+01 -8.497089e-02 
+7.235654e+01 -8.292270e-02 
+7.414375e+01 -8.092388e-02 
+7.597510e+01 -7.897324e-02 
+7.785169e+01 -7.706962e-02 
+7.977462e+01 -7.521189e-02 
+&
+@ legend string 1 "1 \6r\sc\N\4=2.052 "
+1.838235e-04 -3.841743e+00 
+1.883640e-04 -3.841743e+00 
+1.930166e-04 -3.841743e+00 
+1.977841e-04 -3.841743e+00 
+2.026693e-04 -3.841743e+00 
+2.076753e-04 -3.841744e+00 
+2.128048e-04 -3.841744e+00 
+2.180611e-04 -3.841744e+00 
+2.234472e-04 -3.841744e+00 
+2.289664e-04 -3.841744e+00 
+2.346219e-04 -3.841744e+00 
+2.404170e-04 -3.841744e+00 
+2.463553e-04 -3.841744e+00 
+2.524403e-04 -3.841744e+00 
+2.586756e-04 -3.841744e+00 
+2.650649e-04 -3.841744e+00 
+2.716120e-04 -3.841744e+00 
+2.783208e-04 -3.841744e+00 
+2.851953e-04 -3.841744e+00 
+2.922396e-04 -3.841744e+00 
+2.994579e-04 -3.841745e+00 
+3.068545e-04 -3.841745e+00 
+3.144339e-04 -3.841745e+00 
+3.222004e-04 -3.841745e+00 
+3.301587e-04 -3.841745e+00 
+3.383136e-04 -3.841745e+00 
+3.466700e-04 -3.841745e+00 
+3.552327e-04 -3.841745e+00 
+3.640070e-04 -3.841745e+00 
+3.729980e-04 -3.841745e+00 
+3.822110e-04 -3.841745e+00 
+3.916516e-04 -3.841745e+00 
+4.013254e-04 -3.841745e+00 
+4.112381e-04 -3.841745e+00 
+4.213957e-04 -3.841745e+00 
+4.318042e-04 -3.841745e+00 
+4.424698e-04 -3.841745e+00 
+4.533988e-04 -3.841745e+00 
+4.645977e-04 -3.841745e+00 
+4.760733e-04 -3.841745e+00 
+4.878323e-04 -3.841745e+00 
+4.998818e-04 -3.841745e+00 
+5.122288e-04 -3.841745e+00 
+5.248809e-04 -3.841745e+00 
+5.378454e-04 -3.841745e+00 
+5.511302e-04 -3.841745e+00 
+5.647431e-04 -3.841745e+00 
+5.786923e-04 -3.841746e+00 
+5.929860e-04 -3.841746e+00 
+6.076328e-04 -3.841746e+00 
+6.226413e-04 -3.841746e+00 
+6.380205e-04 -3.841746e+00 
+6.537796e-04 -3.841746e+00 
+6.699280e-04 -3.841746e+00 
+6.864752e-04 -3.841746e+00 
+7.034311e-04 -3.841746e+00 
+7.208059e-04 -3.841746e+00 
+7.386098e-04 -3.841746e+00 
+7.568535e-04 -3.841746e+00 
+7.755477e-04 -3.841746e+00 
+7.947038e-04 -3.841746e+00 
+8.143330e-04 -3.841746e+00 
+8.344470e-04 -3.841746e+00 
+8.550578e-04 -3.841746e+00 
+8.761777e-04 -3.841746e+00 
+8.978193e-04 -3.841746e+00 
+9.199955e-04 -3.841746e+00 
+9.427194e-04 -3.841746e+00 
+9.660045e-04 -3.841746e+00 
+9.898648e-04 -3.841746e+00 
+1.014315e-03 -3.841746e+00 
+1.039368e-03 -3.841746e+00 
+1.065040e-03 -3.841746e+00 
+1.091347e-03 -3.841746e+00 
+1.118303e-03 -3.841746e+00 
+1.145925e-03 -3.841746e+00 
+1.174230e-03 -3.841746e+00 
+1.203233e-03 -3.841746e+00 
+1.232953e-03 -3.841746e+00 
+1.263407e-03 -3.841746e+00 
+1.294613e-03 -3.841746e+00 
+1.326590e-03 -3.841746e+00 
+1.359357e-03 -3.841746e+00 
+1.392933e-03 -3.841745e+00 
+1.427338e-03 -3.841745e+00 
+1.462594e-03 -3.841745e+00 
+1.498720e-03 -3.841745e+00 
+1.535738e-03 -3.841745e+00 
+1.573671e-03 -3.841745e+00 
+1.612540e-03 -3.841745e+00 
+1.652370e-03 -3.841745e+00 
+1.693184e-03 -3.841745e+00 
+1.735005e-03 -3.841745e+00 
+1.777860e-03 -3.841745e+00 
+1.821773e-03 -3.841745e+00 
+1.866771e-03 -3.841745e+00 
+1.912880e-03 -3.841745e+00 
+1.960128e-03 -3.841745e+00 
+2.008544e-03 -3.841745e+00 
+2.058155e-03 -3.841745e+00 
+2.108991e-03 -3.841745e+00 
+2.161083e-03 -3.841744e+00 
+2.214462e-03 -3.841744e+00 
+2.269159e-03 -3.841744e+00 
+2.325207e-03 -3.841744e+00 
+2.382640e-03 -3.841744e+00 
+2.441491e-03 -3.841744e+00 
+2.501796e-03 -3.841744e+00 
+2.563590e-03 -3.841744e+00 
+2.626911e-03 -3.841744e+00 
+2.691796e-03 -3.841743e+00 
+2.758283e-03 -3.841743e+00 
+2.826413e-03 -3.841743e+00 
+2.896225e-03 -3.841743e+00 
+2.967762e-03 -3.841743e+00 
+3.041065e-03 -3.841743e+00 
+3.116180e-03 -3.841742e+00 
+3.193149e-03 -3.841742e+00 
+3.272020e-03 -3.841742e+00 
+3.352839e-03 -3.841742e+00 
+3.435654e-03 -3.841742e+00 
+3.520515e-03 -3.841741e+00 
+3.607472e-03 -3.841741e+00 
+3.696576e-03 -3.841741e+00 
+3.787882e-03 -3.841740e+00 
+3.881442e-03 -3.841740e+00 
+3.977314e-03 -3.841740e+00 
+4.075554e-03 -3.841739e+00 
+4.176220e-03 -3.841739e+00 
+4.279372e-03 -3.841739e+00 
+4.385073e-03 -3.841738e+00 
+4.493384e-03 -3.841738e+00 
+4.604371e-03 -3.841738e+00 
+4.718099e-03 -3.841737e+00 
+4.834636e-03 -3.841737e+00 
+4.954051e-03 -3.841736e+00 
+5.076416e-03 -3.841736e+00 
+5.201804e-03 -3.841735e+00 
+5.330288e-03 -3.841734e+00 
+5.461946e-03 -3.841734e+00 
+5.596856e-03 -3.841733e+00 
+5.735099e-03 -3.841733e+00 
+5.876756e-03 -3.841732e+00 
+6.021912e-03 -3.841731e+00 
+6.170653e-03 -3.841730e+00 
+6.323068e-03 -3.841729e+00 
+6.479248e-03 -3.841729e+00 
+6.639285e-03 -3.841728e+00 
+6.803276e-03 -3.841727e+00 
+6.971316e-03 -3.841726e+00 
+7.143508e-03 -3.841725e+00 
+7.319953e-03 -3.841724e+00 
+7.500755e-03 -3.841722e+00 
+7.686024e-03 -3.841721e+00 
+7.875869e-03 -3.841720e+00 
+8.070403e-03 -3.841719e+00 
+8.269742e-03 -3.841717e+00 
+8.474004e-03 -3.841716e+00 
+8.683312e-03 -3.841714e+00 
+8.897790e-03 -3.841713e+00 
+9.117566e-03 -3.841711e+00 
+9.342769e-03 -3.841709e+00 
+9.573536e-03 -3.841707e+00 
+9.810002e-03 -3.841705e+00 
+1.005231e-02 -3.841703e+00 
+1.030060e-02 -3.841701e+00 
+1.055503e-02 -3.841699e+00 
+1.081574e-02 -3.841696e+00 
+1.108288e-02 -3.841694e+00 
+1.135663e-02 -3.841691e+00 
+1.163714e-02 -3.841688e+00 
+1.192458e-02 -3.841685e+00 
+1.221911e-02 -3.841682e+00 
+1.252093e-02 -3.841679e+00 
+1.283019e-02 -3.841676e+00 
+1.314710e-02 -3.841672e+00 
+1.347183e-02 -3.841669e+00 
+1.380459e-02 -3.841665e+00 
+1.414556e-02 -3.841661e+00 
+1.449496e-02 -3.841656e+00 
+1.485298e-02 -3.841652e+00 
+1.521985e-02 -3.841647e+00 
+1.559578e-02 -3.841642e+00 
+1.598100e-02 -3.841637e+00 
+1.637573e-02 -3.841631e+00 
+1.678021e-02 -3.841626e+00 
+1.719468e-02 -3.841619e+00 
+1.761939e-02 -3.841613e+00 
+1.805458e-02 -3.841606e+00 
+1.850053e-02 -3.841599e+00 
+1.895750e-02 -3.841592e+00 
+1.942575e-02 -3.841584e+00 
+1.990556e-02 -3.841576e+00 
+2.039723e-02 -3.841568e+00 
+2.090104e-02 -3.841559e+00 
+2.141730e-02 -3.841549e+00 
+2.194630e-02 -3.841540e+00 
+2.248838e-02 -3.841529e+00 
+2.304384e-02 -3.841518e+00 
+2.361302e-02 -3.841507e+00 
+2.419627e-02 -3.841495e+00 
+2.479391e-02 -3.841482e+00 
+2.540632e-02 -3.841469e+00 
+2.603386e-02 -3.841455e+00 
+2.667690e-02 -3.841441e+00 
+2.733581e-02 -3.841426e+00 
+2.801101e-02 -3.841410e+00 
+2.870288e-02 -3.841393e+00 
+2.941184e-02 -3.841375e+00 
+3.013831e-02 -3.841357e+00 
+3.088273e-02 -3.841337e+00 
+3.164553e-02 -3.841317e+00 
+3.242718e-02 -3.841295e+00 
+3.322813e-02 -3.841273e+00 
+3.404887e-02 -3.841249e+00 
+3.488987e-02 -3.841224e+00 
+3.575165e-02 -3.841198e+00 
+3.663472e-02 -3.841171e+00 
+3.753960e-02 -3.841142e+00 
+3.846682e-02 -3.841112e+00 
+3.941695e-02 -3.841081e+00 
+4.039055e-02 -3.841048e+00 
+4.138820e-02 -3.841013e+00 
+4.241049e-02 -3.840976e+00 
+4.345803e-02 -3.840938e+00 
+4.453144e-02 -3.840898e+00 
+4.563137e-02 -3.840856e+00 
+4.675846e-02 -3.840812e+00 
+4.791340e-02 -3.840765e+00 
+4.909686e-02 -3.840717e+00 
+5.030955e-02 -3.840666e+00 
+5.155220e-02 -3.840612e+00 
+5.282553e-02 -3.840556e+00 
+5.413033e-02 -3.840497e+00 
+5.546734e-02 -3.840435e+00 
+5.683739e-02 -3.840370e+00 
+5.824127e-02 -3.840302e+00 
+5.967983e-02 -3.840231e+00 
+6.115392e-02 -3.840156e+00 
+6.266442e-02 -3.840078e+00 
+6.421224e-02 -3.839996e+00 
+6.579828e-02 -3.839909e+00 
+6.742350e-02 -3.839819e+00 
+6.908886e-02 -3.839724e+00 
+7.079535e-02 -3.839625e+00 
+7.254400e-02 -3.839521e+00 
+7.433583e-02 -3.839412e+00 
+7.617193e-02 -3.839297e+00 
+7.805337e-02 -3.839178e+00 
+7.998129e-02 -3.839052e+00 
+8.195683e-02 -3.838921e+00 
+8.398116e-02 -3.838783e+00 
+8.605550e-02 -3.838639e+00 
+8.818107e-02 -3.838488e+00 
+9.035914e-02 -3.838329e+00 
+9.259101e-02 -3.838164e+00 
+9.487801e-02 -3.837991e+00 
+9.722150e-02 -3.837809e+00 
+9.962287e-02 -3.837619e+00 
+1.020836e-01 -3.837421e+00 
+1.046050e-01 -3.837213e+00 
+1.071888e-01 -3.836996e+00 
+1.098363e-01 -3.836768e+00 
+1.125493e-01 -3.836531e+00 
+1.153292e-01 -3.836283e+00 
+1.181779e-01 -3.836023e+00 
+1.210969e-01 -3.835753e+00 
+1.240880e-01 -3.835470e+00 
+1.271529e-01 -3.835174e+00 
+1.302936e-01 -3.834866e+00 
+1.335119e-01 -3.834544e+00 
+1.368096e-01 -3.834209e+00 
+1.401888e-01 -3.833859e+00 
+1.436515e-01 -3.833495e+00 
+1.471997e-01 -3.833115e+00 
+1.508355e-01 -3.832720e+00 
+1.545611e-01 -3.832308e+00 
+1.583788e-01 -3.831880e+00 
+1.622907e-01 -3.831435e+00 
+1.662993e-01 -3.830972e+00 
+1.704069e-01 -3.830492e+00 
+1.746160e-01 -3.829993e+00 
+1.789290e-01 -3.829476e+00 
+1.833485e-01 -3.828939e+00 
+1.878772e-01 -3.828384e+00 
+1.925178e-01 -3.827809e+00 
+1.972730e-01 -3.827215e+00 
+2.021456e-01 -3.826601e+00 
+2.071386e-01 -3.825968e+00 
+2.122550e-01 -3.825314e+00 
+2.174977e-01 -3.824642e+00 
+2.228699e-01 -3.823950e+00 
+2.283747e-01 -3.823240e+00 
+2.340156e-01 -3.822512e+00 
+2.397958e-01 -3.821766e+00 
+2.457187e-01 -3.821004e+00 
+2.517880e-01 -3.820227e+00 
+2.580072e-01 -3.819436e+00 
+2.643799e-01 -3.818632e+00 
+2.709101e-01 -3.817818e+00 
+2.776016e-01 -3.816995e+00 
+2.844584e-01 -3.816167e+00 
+2.914845e-01 -3.815336e+00 
+2.986841e-01 -3.814505e+00 
+3.060616e-01 -3.813679e+00 
+3.136214e-01 -3.812861e+00 
+3.213678e-01 -3.812057e+00 
+3.293056e-01 -3.811271e+00 
+3.374394e-01 -3.810511e+00 
+3.457742e-01 -3.809781e+00 
+3.543148e-01 -3.809091e+00 
+3.630664e-01 -3.808448e+00 
+3.720341e-01 -3.807862e+00 
+3.812234e-01 -3.807342e+00 
+3.906396e-01 -3.806900e+00 
+4.002884e-01 -3.806548e+00 
+4.101755e-01 -3.806300e+00 
+4.203069e-01 -3.806170e+00 
+4.306884e-01 -3.806173e+00 
+4.413264e-01 -3.806328e+00 
+4.522272e-01 -3.806653e+00 
+4.633972e-01 -3.807168e+00 
+4.748431e-01 -3.807894e+00 
+4.865718e-01 -3.808857e+00 
+4.985901e-01 -3.810079e+00 
+5.109053e-01 -3.811589e+00 
+5.235246e-01 -3.813415e+00 
+5.364557e-01 -3.815587e+00 
+5.497061e-01 -3.818136e+00 
+5.632839e-01 -3.821096e+00 
+5.771970e-01 -3.824501e+00 
+5.914537e-01 -3.828389e+00 
+6.060627e-01 -3.832795e+00 
+6.210324e-01 -3.837758e+00 
+6.363719e-01 -3.843317e+00 
+6.520903e-01 -3.849510e+00 
+6.681969e-01 -3.856375e+00 
+6.847014e-01 -3.863948e+00 
+7.016135e-01 -3.872264e+00 
+7.189434e-01 -3.881356e+00 
+7.367013e-01 -3.891251e+00 
+7.548978e-01 -3.901971e+00 
+7.735438e-01 -3.913532e+00 
+7.926503e-01 -3.925941e+00 
+8.122287e-01 -3.939195e+00 
+8.322908e-01 -3.953278e+00 
+8.528484e-01 -3.968158e+00 
+8.739137e-01 -3.983784e+00 
+8.954994e-01 -4.000088e+00 
+9.176182e-01 -4.016974e+00 
+9.402834e-01 -4.034319e+00 
+9.635084e-01 -4.051969e+00 
+9.873071e-01 -4.069734e+00 
+1.011694e+00 -4.087386e+00 
+1.036682e+00 -4.104652e+00 
+1.062288e+00 -4.121215e+00 
+1.088527e+00 -4.136707e+00 
+1.115414e+00 -4.150711e+00 
+1.142964e+00 -4.162756e+00 
+1.171196e+00 -4.172321e+00 
+1.200124e+00 -4.178835e+00 
+1.229767e+00 -4.181686e+00 
+1.260142e+00 -4.180224e+00 
+1.291268e+00 -4.173778e+00 
+1.323162e+00 -4.161667e+00 
+1.355844e+00 -4.143226e+00 
+1.389334e+00 -4.117830e+00 
+1.423650e+00 -4.084922e+00 
+1.458814e+00 -4.044054e+00 
+1.494847e+00 -3.994925e+00 
+1.531770e+00 -3.937424e+00 
+1.569604e+00 -3.871679e+00 
+1.608374e+00 -3.798097e+00 
+1.648101e+00 -3.717401e+00 
+1.688809e+00 -3.630663e+00 
+1.730522e+00 -3.539305e+00 
+1.773266e+00 -3.445084e+00 
+1.817066e+00 -3.350023e+00 
+1.861947e+00 -3.256298e+00 
+1.907937e+00 -3.166016e+00 
+1.955063e+00 -3.080893e+00 
+2.003354e+00 -3.001743e+00 
+2.052836e+00 -2.927734e+00 
+2.103541e+00 -2.856360e+00 
+2.155499e+00 -2.786847e+00 
+2.208740e+00 -2.719128e+00 
+2.263296e+00 -2.653138e+00 
+2.319199e+00 -2.588820e+00 
+2.376483e+00 -2.526119e+00 
+2.435182e+00 -2.464986e+00 
+2.495331e+00 -2.405371e+00 
+2.556966e+00 -2.347231e+00 
+2.620123e+00 -2.290524e+00 
+2.684840e+00 -2.235208e+00 
+2.751156e+00 -2.181246e+00 
+2.819109e+00 -2.128602e+00 
+2.888741e+00 -2.077240e+00 
+2.960093e+00 -2.027127e+00 
+3.033207e+00 -1.978231e+00 
+3.108128e+00 -1.930520e+00 
+3.184898e+00 -1.883965e+00 
+3.263565e+00 -1.838537e+00 
+3.344175e+00 -1.794208e+00 
+3.426777e+00 -1.750949e+00 
+3.511418e+00 -1.708736e+00 
+3.598150e+00 -1.667542e+00 
+3.687024e+00 -1.627342e+00 
+3.778094e+00 -1.588113e+00 
+3.871413e+00 -1.549829e+00 
+3.967037e+00 -1.512469e+00 
+4.065022e+00 -1.476011e+00 
+4.165428e+00 -1.440431e+00 
+4.268315e+00 -1.405709e+00 
+4.373742e+00 -1.371824e+00 
+4.481773e+00 -1.338757e+00 
+4.592473e+00 -1.306486e+00 
+4.705907e+00 -1.274994e+00 
+4.822143e+00 -1.244260e+00 
+4.941250e+00 -1.214268e+00 
+5.063299e+00 -1.184998e+00 
+5.188362e+00 -1.156434e+00 
+5.316515e+00 -1.128559e+00 
+5.447833e+00 -1.101355e+00 
+5.582394e+00 -1.074808e+00 
+5.720280e+00 -1.048900e+00 
+5.861570e+00 -1.023616e+00 
+6.006351e+00 -9.989426e-01 
+6.154708e+00 -9.748635e-01 
+6.306729e+00 -9.513647e-01 
+6.462506e+00 -9.284325e-01 
+6.622129e+00 -9.060530e-01 
+6.785696e+00 -8.842129e-01 
+6.953303e+00 -8.628993e-01 
+7.125049e+00 -8.420994e-01 
+7.301038e+00 -8.218009e-01 
+7.481374e+00 -8.019917e-01 
+7.666164e+00 -7.826600e-01 
+7.855518e+00 -7.637943e-01 
+8.049549e+00 -7.453834e-01 
+8.248373e+00 -7.274162e-01 
+8.452108e+00 -7.098821e-01 
+8.660875e+00 -6.927707e-01 
+8.874799e+00 -6.760717e-01 
+9.094006e+00 -6.597752e-01 
+9.318628e+00 -6.438716e-01 
+9.548798e+00 -6.283513e-01 
+9.784653e+00 -6.132052e-01 
+1.002633e+01 -5.984241e-01 
+1.027398e+01 -5.839993e-01 
+1.052775e+01 -5.699222e-01 
+1.078779e+01 -5.561845e-01 
+1.105425e+01 -5.427779e-01 
+1.132729e+01 -5.296944e-01 
+1.160707e+01 -5.169263e-01 
+1.189376e+01 -5.044660e-01 
+1.218754e+01 -4.923061e-01 
+1.248857e+01 -4.804392e-01 
+1.279704e+01 -4.688584e-01 
+1.311313e+01 -4.575568e-01 
+1.343702e+01 -4.465275e-01 
+1.376892e+01 -4.357641e-01 
+1.410901e+01 -4.252602e-01 
+1.445750e+01 -4.150095e-01 
+1.481460e+01 -4.050058e-01 
+1.518052e+01 -3.952433e-01 
+1.555548e+01 -3.857161e-01 
+1.593970e+01 -3.764186e-01 
+1.633341e+01 -3.673452e-01 
+1.673685e+01 -3.584905e-01 
+1.715025e+01 -3.498492e-01 
+1.757386e+01 -3.414162e-01 
+1.800793e+01 -3.331865e-01 
+1.845273e+01 -3.251552e-01 
+1.890851e+01 -3.173174e-01 
+1.937555e+01 -3.096686e-01 
+1.985413e+01 -3.022042e-01 
+2.034452e+01 -2.949197e-01 
+2.084703e+01 -2.878107e-01 
+2.136196e+01 -2.808732e-01 
+2.188960e+01 -2.741028e-01 
+2.243027e+01 -2.674957e-01 
+2.298430e+01 -2.610478e-01 
+2.355201e+01 -2.547553e-01 
+2.413374e+01 -2.486146e-01 
+2.472985e+01 -2.426218e-01 
+2.534067e+01 -2.367735e-01 
+2.596659e+01 -2.310662e-01 
+2.660796e+01 -2.254964e-01 
+2.726518e+01 -2.200609e-01 
+2.793863e+01 -2.147564e-01 
+2.862871e+01 -2.095798e-01 
+2.933584e+01 -2.045280e-01 
+3.006044e+01 -1.995979e-01 
+3.080293e+01 -1.947867e-01 
+3.156376e+01 -1.900914e-01 
+3.234339e+01 -1.855093e-01 
+3.314227e+01 -1.810377e-01 
+3.396088e+01 -1.766738e-01 
+3.479972e+01 -1.724152e-01 
+3.565927e+01 -1.682592e-01 
+3.654006e+01 -1.642034e-01 
+3.744259e+01 -1.602453e-01 
+3.836743e+01 -1.563827e-01 
+3.931510e+01 -1.526131e-01 
+4.028619e+01 -1.489344e-01 
+4.128125e+01 -1.453444e-01 
+4.230090e+01 -1.418409e-01 
+4.334573e+01 -1.384219e-01 
+4.441637e+01 -1.350853e-01 
+4.551346e+01 -1.318291e-01 
+4.663764e+01 -1.286514e-01 
+4.778959e+01 -1.255504e-01 
+4.896999e+01 -1.225240e-01 
+5.017955e+01 -1.195706e-01 
+5.141899e+01 -1.166884e-01 
+5.268904e+01 -1.138757e-01 
+5.399045e+01 -1.111308e-01 
+5.532402e+01 -1.084520e-01 
+5.669052e+01 -1.058378e-01 
+5.809078e+01 -1.032866e-01 
+5.952562e+01 -1.007969e-01 
+6.099590e+01 -9.836726e-02 
+6.250250e+01 -9.599616e-02 
+6.404631e+01 -9.368221e-02 
+6.562826e+01 -9.142403e-02 
+6.724928e+01 -8.922029e-02 
+6.891033e+01 -8.706967e-02 
+7.061242e+01 -8.497089e-02 
+7.235654e+01 -8.292270e-02 
+7.414375e+01 -8.092388e-02 
+7.597510e+01 -7.897324e-02 
+7.785169e+01 -7.706962e-02 
+7.977462e+01 -7.521189e-02 
+&
+@ legend string 2 "2 \6r\sc\N\4=2.263 "
+1.838235e-04 -6.627413e+00 
+1.883640e-04 -6.627413e+00 
+1.930166e-04 -6.627413e+00 
+1.977841e-04 -6.627413e+00 
+2.026693e-04 -6.627413e+00 
+2.076753e-04 -6.627413e+00 
+2.128048e-04 -6.627413e+00 
+2.180611e-04 -6.627413e+00 
+2.234472e-04 -6.627413e+00 
+2.289664e-04 -6.627413e+00 
+2.346219e-04 -6.627414e+00 
+2.404170e-04 -6.627414e+00 
+2.463553e-04 -6.627414e+00 
+2.524403e-04 -6.627414e+00 
+2.586756e-04 -6.627414e+00 
+2.650649e-04 -6.627414e+00 
+2.716120e-04 -6.627414e+00 
+2.783208e-04 -6.627414e+00 
+2.851953e-04 -6.627414e+00 
+2.922396e-04 -6.627414e+00 
+2.994579e-04 -6.627414e+00 
+3.068545e-04 -6.627414e+00 
+3.144339e-04 -6.627414e+00 
+3.222004e-04 -6.627414e+00 
+3.301587e-04 -6.627414e+00 
+3.383136e-04 -6.627414e+00 
+3.466700e-04 -6.627414e+00 
+3.552327e-04 -6.627414e+00 
+3.640070e-04 -6.627415e+00 
+3.729980e-04 -6.627415e+00 
+3.822110e-04 -6.627415e+00 
+3.916516e-04 -6.627415e+00 
+4.013254e-04 -6.627415e+00 
+4.112381e-04 -6.627415e+00 
+4.213957e-04 -6.627415e+00 
+4.318042e-04 -6.627415e+00 
+4.424698e-04 -6.627415e+00 
+4.533988e-04 -6.627415e+00 
+4.645977e-04 -6.627415e+00 
+4.760733e-04 -6.627415e+00 
+4.878323e-04 -6.627415e+00 
+4.998818e-04 -6.627415e+00 
+5.122288e-04 -6.627415e+00 
+5.248809e-04 -6.627415e+00 
+5.378454e-04 -6.627415e+00 
+5.511302e-04 -6.627415e+00 
+5.647431e-04 -6.627415e+00 
+5.786923e-04 -6.627415e+00 
+5.929860e-04 -6.627415e+00 
+6.076328e-04 -6.627415e+00 
+6.226413e-04 -6.627415e+00 
+6.380205e-04 -6.627415e+00 
+6.537796e-04 -6.627415e+00 
+6.699280e-04 -6.627415e+00 
+6.864752e-04 -6.627415e+00 
+7.034311e-04 -6.627415e+00 
+7.208059e-04 -6.627415e+00 
+7.386098e-04 -6.627415e+00 
+7.568535e-04 -6.627415e+00 
+7.755477e-04 -6.627415e+00 
+7.947038e-04 -6.627415e+00 
+8.143330e-04 -6.627415e+00 
+8.344470e-04 -6.627415e+00 
+8.550578e-04 -6.627415e+00 
+8.761777e-04 -6.627415e+00 
+8.978193e-04 -6.627415e+00 
+9.199955e-04 -6.627415e+00 
+9.427194e-04 -6.627415e+00 
+9.660045e-04 -6.627415e+00 
+9.898648e-04 -6.627415e+00 
+1.014315e-03 -6.627415e+00 
+1.039368e-03 -6.627415e+00 
+1.065040e-03 -6.627415e+00 
+1.091347e-03 -6.627415e+00 
+1.118303e-03 -6.627415e+00 
+1.145925e-03 -6.627415e+00 
+1.174230e-03 -6.627415e+00 
+1.203233e-03 -6.627415e+00 
+1.232953e-03 -6.627415e+00 
+1.263407e-03 -6.627415e+00 
+1.294613e-03 -6.627415e+00 
+1.326590e-03 -6.627415e+00 
+1.359357e-03 -6.627415e+00 
+1.392933e-03 -6.627415e+00 
+1.427338e-03 -6.627415e+00 
+1.462594e-03 -6.627415e+00 
+1.498720e-03 -6.627415e+00 
+1.535738e-03 -6.627415e+00 
+1.573671e-03 -6.627415e+00 
+1.612540e-03 -6.627415e+00 
+1.652370e-03 -6.627415e+00 
+1.693184e-03 -6.627415e+00 
+1.735005e-03 -6.627415e+00 
+1.777860e-03 -6.627415e+00 
+1.821773e-03 -6.627415e+00 
+1.866771e-03 -6.627415e+00 
+1.912880e-03 -6.627414e+00 
+1.960128e-03 -6.627414e+00 
+2.008544e-03 -6.627414e+00 
+2.058155e-03 -6.627414e+00 
+2.108991e-03 -6.627414e+00 
+2.161083e-03 -6.627414e+00 
+2.214462e-03 -6.627414e+00 
+2.269159e-03 -6.627414e+00 
+2.325207e-03 -6.627414e+00 
+2.382640e-03 -6.627414e+00 
+2.441491e-03 -6.627414e+00 
+2.501796e-03 -6.627413e+00 
+2.563590e-03 -6.627413e+00 
+2.626911e-03 -6.627413e+00 
+2.691796e-03 -6.627413e+00 
+2.758283e-03 -6.627413e+00 
+2.826413e-03 -6.627413e+00 
+2.896225e-03 -6.627413e+00 
+2.967762e-03 -6.627412e+00 
+3.041065e-03 -6.627412e+00 
+3.116180e-03 -6.627412e+00 
+3.193149e-03 -6.627412e+00 
+3.272020e-03 -6.627412e+00 
+3.352839e-03 -6.627411e+00 
+3.435654e-03 -6.627411e+00 
+3.520515e-03 -6.627411e+00 
+3.607472e-03 -6.627411e+00 
+3.696576e-03 -6.627410e+00 
+3.787882e-03 -6.627410e+00 
+3.881442e-03 -6.627410e+00 
+3.977314e-03 -6.627409e+00 
+4.075554e-03 -6.627409e+00 
+4.176220e-03 -6.627409e+00 
+4.279372e-03 -6.627408e+00 
+4.385073e-03 -6.627408e+00 
+4.493384e-03 -6.627408e+00 
+4.604371e-03 -6.627407e+00 
+4.718099e-03 -6.627407e+00 
+4.834636e-03 -6.627406e+00 
+4.954051e-03 -6.627406e+00 
+5.076416e-03 -6.627405e+00 
+5.201804e-03 -6.627405e+00 
+5.330288e-03 -6.627404e+00 
+5.461946e-03 -6.627403e+00 
+5.596856e-03 -6.627403e+00 
+5.735099e-03 -6.627402e+00 
+5.876756e-03 -6.627401e+00 
+6.021912e-03 -6.627401e+00 
+6.170653e-03 -6.627400e+00 
+6.323068e-03 -6.627399e+00 
+6.479248e-03 -6.627398e+00 
+6.639285e-03 -6.627397e+00 
+6.803276e-03 -6.627396e+00 
+6.971316e-03 -6.627395e+00 
+7.143508e-03 -6.627394e+00 
+7.319953e-03 -6.627393e+00 
+7.500755e-03 -6.627392e+00 
+7.686024e-03 -6.627391e+00 
+7.875869e-03 -6.627390e+00 
+8.070403e-03 -6.627388e+00 
+8.269742e-03 -6.627387e+00 
+8.474004e-03 -6.627385e+00 
+8.683312e-03 -6.627384e+00 
+8.897790e-03 -6.627382e+00 
+9.117566e-03 -6.627380e+00 
+9.342769e-03 -6.627379e+00 
+9.573536e-03 -6.627377e+00 
+9.810002e-03 -6.627375e+00 
+1.005231e-02 -6.627373e+00 
+1.030060e-02 -6.627371e+00 
+1.055503e-02 -6.627368e+00 
+1.081574e-02 -6.627366e+00 
+1.108288e-02 -6.627363e+00 
+1.135663e-02 -6.627361e+00 
+1.163714e-02 -6.627358e+00 
+1.192458e-02 -6.627355e+00 
+1.221911e-02 -6.627352e+00 
+1.252093e-02 -6.627349e+00 
+1.283019e-02 -6.627345e+00 
+1.314710e-02 -6.627342e+00 
+1.347183e-02 -6.627338e+00 
+1.380459e-02 -6.627334e+00 
+1.414556e-02 -6.627330e+00 
+1.449496e-02 -6.627326e+00 
+1.485298e-02 -6.627321e+00 
+1.521985e-02 -6.627316e+00 
+1.559578e-02 -6.627311e+00 
+1.598100e-02 -6.627306e+00 
+1.637573e-02 -6.627301e+00 
+1.678021e-02 -6.627295e+00 
+1.719468e-02 -6.627289e+00 
+1.761939e-02 -6.627282e+00 
+1.805458e-02 -6.627276e+00 
+1.850053e-02 -6.627269e+00 
+1.895750e-02 -6.627261e+00 
+1.942575e-02 -6.627254e+00 
+1.990556e-02 -6.627245e+00 
+2.039723e-02 -6.627237e+00 
+2.090104e-02 -6.627228e+00 
+2.141730e-02 -6.627218e+00 
+2.194630e-02 -6.627208e+00 
+2.248838e-02 -6.627198e+00 
+2.304384e-02 -6.627187e+00 
+2.361302e-02 -6.627176e+00 
+2.419627e-02 -6.627164e+00 
+2.479391e-02 -6.627151e+00 
+2.540632e-02 -6.627138e+00 
+2.603386e-02 -6.627124e+00 
+2.667690e-02 -6.627109e+00 
+2.733581e-02 -6.627094e+00 
+2.801101e-02 -6.627077e+00 
+2.870288e-02 -6.627060e+00 
+2.941184e-02 -6.627043e+00 
+3.013831e-02 -6.627024e+00 
+3.088273e-02 -6.627004e+00 
+3.164553e-02 -6.626983e+00 
+3.242718e-02 -6.626962e+00 
+3.322813e-02 -6.626939e+00 
+3.404887e-02 -6.626915e+00 
+3.488987e-02 -6.626890e+00 
+3.575165e-02 -6.626863e+00 
+3.663472e-02 -6.626835e+00 
+3.753960e-02 -6.626806e+00 
+3.846682e-02 -6.626776e+00 
+3.941695e-02 -6.626743e+00 
+4.039055e-02 -6.626710e+00 
+4.138820e-02 -6.626674e+00 
+4.241049e-02 -6.626637e+00 
+4.345803e-02 -6.626598e+00 
+4.453144e-02 -6.626556e+00 
+4.563137e-02 -6.626513e+00 
+4.675846e-02 -6.626468e+00 
+4.791340e-02 -6.626420e+00 
+4.909686e-02 -6.626370e+00 
+5.030955e-02 -6.626317e+00 
+5.155220e-02 -6.626261e+00 
+5.282553e-02 -6.626203e+00 
+5.413033e-02 -6.626142e+00 
+5.546734e-02 -6.626078e+00 
+5.683739e-02 -6.626010e+00 
+5.824127e-02 -6.625939e+00 
+5.967983e-02 -6.625864e+00 
+6.115392e-02 -6.625786e+00 
+6.266442e-02 -6.625703e+00 
+6.421224e-02 -6.625616e+00 
+6.579828e-02 -6.625525e+00 
+6.742350e-02 -6.625429e+00 
+6.908886e-02 -6.625328e+00 
+7.079535e-02 -6.625222e+00 
+7.254400e-02 -6.625111e+00 
+7.433583e-02 -6.624994e+00 
+7.617193e-02 -6.624870e+00 
+7.805337e-02 -6.624741e+00 
+7.998129e-02 -6.624604e+00 
+8.195683e-02 -6.624461e+00 
+8.398116e-02 -6.624310e+00 
+8.605550e-02 -6.624151e+00 
+8.818107e-02 -6.623984e+00 
+9.035914e-02 -6.623808e+00 
+9.259101e-02 -6.623623e+00 
+9.487801e-02 -6.623428e+00 
+9.722150e-02 -6.623222e+00 
+9.962287e-02 -6.623006e+00 
+1.020836e-01 -6.622779e+00 
+1.046050e-01 -6.622539e+00 
+1.071888e-01 -6.622287e+00 
+1.098363e-01 -6.622021e+00 
+1.125493e-01 -6.621741e+00 
+1.153292e-01 -6.621446e+00 
+1.181779e-01 -6.621135e+00 
+1.210969e-01 -6.620807e+00 
+1.240880e-01 -6.620461e+00 
+1.271529e-01 -6.620097e+00 
+1.302936e-01 -6.619713e+00 
+1.335119e-01 -6.619307e+00 
+1.368096e-01 -6.618879e+00 
+1.401888e-01 -6.618427e+00 
+1.436515e-01 -6.617951e+00 
+1.471997e-01 -6.617448e+00 
+1.508355e-01 -6.616916e+00 
+1.545611e-01 -6.616354e+00 
+1.583788e-01 -6.615761e+00 
+1.622907e-01 -6.615134e+00 
+1.662993e-01 -6.614471e+00 
+1.704069e-01 -6.613770e+00 
+1.746160e-01 -6.613029e+00 
+1.789290e-01 -6.612244e+00 
+1.833485e-01 -6.611413e+00 
+1.878772e-01 -6.610534e+00 
+1.925178e-01 -6.609602e+00 
+1.972730e-01 -6.608615e+00 
+2.021456e-01 -6.607569e+00 
+2.071386e-01 -6.606460e+00 
+2.122550e-01 -6.605283e+00 
+2.174977e-01 -6.604035e+00 
+2.228699e-01 -6.602709e+00 
+2.283747e-01 -6.601302e+00 
+2.340156e-01 -6.599807e+00 
+2.397958e-01 -6.598218e+00 
+2.457187e-01 -6.596528e+00 
+2.517880e-01 -6.594731e+00 
+2.580072e-01 -6.592818e+00 
+2.643799e-01 -6.590781e+00 
+2.709101e-01 -6.588612e+00 
+2.776016e-01 -6.586301e+00 
+2.844584e-01 -6.583837e+00 
+2.914845e-01 -6.581208e+00 
+2.986841e-01 -6.578404e+00 
+3.060616e-01 -6.575410e+00 
+3.136214e-01 -6.572212e+00 
+3.213678e-01 -6.568795e+00 
+3.293056e-01 -6.565143e+00 
+3.374394e-01 -6.561236e+00 
+3.457742e-01 -6.557057e+00 
+3.543148e-01 -6.552583e+00 
+3.630664e-01 -6.547792e+00 
+3.720341e-01 -6.542660e+00 
+3.812234e-01 -6.537160e+00 
+3.906396e-01 -6.531263e+00 
+4.002884e-01 -6.524939e+00 
+4.101755e-01 -6.518154e+00 
+4.203069e-01 -6.510872e+00 
+4.306884e-01 -6.503055e+00 
+4.413264e-01 -6.494661e+00 
+4.522272e-01 -6.485646e+00 
+4.633972e-01 -6.475960e+00 
+4.748431e-01 -6.465552e+00 
+4.865718e-01 -6.454367e+00 
+4.985901e-01 -6.442346e+00 
+5.109053e-01 -6.429424e+00 
+5.235246e-01 -6.415534e+00 
+5.364557e-01 -6.400604e+00 
+5.497061e-01 -6.384555e+00 
+5.632839e-01 -6.367307e+00 
+5.771970e-01 -6.348772e+00 
+5.914537e-01 -6.328858e+00 
+6.060627e-01 -6.307469e+00 
+6.210324e-01 -6.284502e+00 
+6.363719e-01 -6.259850e+00 
+6.520903e-01 -6.233401e+00 
+6.681969e-01 -6.205040e+00 
+6.847014e-01 -6.174644e+00 
+7.016135e-01 -6.142090e+00 
+7.189434e-01 -6.107251e+00 
+7.367013e-01 -6.069996e+00 
+7.548978e-01 -6.030193e+00 
+7.735438e-01 -5.987711e+00 
+7.926503e-01 -5.942418e+00 
+8.122287e-01 -5.894187e+00 
+8.322908e-01 -5.842892e+00 
+8.528484e-01 -5.788416e+00 
+8.739137e-01 -5.730649e+00 
+8.954994e-01 -5.669492e+00 
+9.176182e-01 -5.604861e+00 
+9.402834e-01 -5.536689e+00 
+9.635084e-01 -5.464929e+00 
+9.873071e-01 -5.389559e+00 
+1.011694e+00 -5.310582e+00 
+1.036682e+00 -5.228037e+00 
+1.062288e+00 -5.141998e+00 
+1.088527e+00 -5.052577e+00 
+1.115414e+00 -4.959931e+00 
+1.142964e+00 -4.864268e+00 
+1.171196e+00 -4.765844e+00 
+1.200124e+00 -4.664971e+00 
+1.229767e+00 -4.562018e+00 
+1.260142e+00 -4.457414e+00 
+1.291268e+00 -4.351646e+00 
+1.323162e+00 -4.245259e+00 
+1.355844e+00 -4.138857e+00 
+1.389334e+00 -4.033091e+00 
+1.423650e+00 -3.928661e+00 
+1.458814e+00 -3.826299e+00 
+1.494847e+00 -3.726760e+00 
+1.531770e+00 -3.630800e+00 
+1.569604e+00 -3.539157e+00 
+1.608374e+00 -3.452515e+00 
+1.648101e+00 -3.371472e+00 
+1.688809e+00 -3.296492e+00 
+1.730522e+00 -3.227850e+00 
+1.773266e+00 -3.165573e+00 
+1.817066e+00 -3.109370e+00 
+1.861947e+00 -3.058571e+00 
+1.907937e+00 -3.012073e+00 
+1.955063e+00 -2.968314e+00 
+2.003354e+00 -2.925307e+00 
+2.052836e+00 -2.880762e+00 
+2.103541e+00 -2.832356e+00 
+2.155499e+00 -2.778233e+00 
+2.208740e+00 -2.717824e+00 
+2.263296e+00 -2.653138e+00 
+2.319199e+00 -2.588820e+00 
+2.376483e+00 -2.526119e+00 
+2.435182e+00 -2.464986e+00 
+2.495331e+00 -2.405371e+00 
+2.556966e+00 -2.347231e+00 
+2.620123e+00 -2.290524e+00 
+2.684840e+00 -2.235208e+00 
+2.751156e+00 -2.181246e+00 
+2.819109e+00 -2.128602e+00 
+2.888741e+00 -2.077240e+00 
+2.960093e+00 -2.027127e+00 
+3.033207e+00 -1.978231e+00 
+3.108128e+00 -1.930520e+00 
+3.184898e+00 -1.883965e+00 
+3.263565e+00 -1.838537e+00 
+3.344175e+00 -1.794208e+00 
+3.426777e+00 -1.750949e+00 
+3.511418e+00 -1.708736e+00 
+3.598150e+00 -1.667542e+00 
+3.687024e+00 -1.627342e+00 
+3.778094e+00 -1.588113e+00 
+3.871413e+00 -1.549829e+00 
+3.967037e+00 -1.512469e+00 
+4.065022e+00 -1.476011e+00 
+4.165428e+00 -1.440431e+00 
+4.268315e+00 -1.405709e+00 
+4.373742e+00 -1.371824e+00 
+4.481773e+00 -1.338757e+00 
+4.592473e+00 -1.306486e+00 
+4.705907e+00 -1.274994e+00 
+4.822143e+00 -1.244260e+00 
+4.941250e+00 -1.214268e+00 
+5.063299e+00 -1.184998e+00 
+5.188362e+00 -1.156434e+00 
+5.316515e+00 -1.128559e+00 
+5.447833e+00 -1.101355e+00 
+5.582394e+00 -1.074808e+00 
+5.720280e+00 -1.048900e+00 
+5.861570e+00 -1.023616e+00 
+6.006351e+00 -9.989426e-01 
+6.154708e+00 -9.748635e-01 
+6.306729e+00 -9.513647e-01 
+6.462506e+00 -9.284325e-01 
+6.622129e+00 -9.060530e-01 
+6.785696e+00 -8.842129e-01 
+6.953303e+00 -8.628993e-01 
+7.125049e+00 -8.420994e-01 
+7.301038e+00 -8.218009e-01 
+7.481374e+00 -8.019917e-01 
+7.666164e+00 -7.826600e-01 
+7.855518e+00 -7.637943e-01 
+8.049549e+00 -7.453834e-01 
+8.248373e+00 -7.274162e-01 
+8.452108e+00 -7.098821e-01 
+8.660875e+00 -6.927707e-01 
+8.874799e+00 -6.760717e-01 
+9.094006e+00 -6.597752e-01 
+9.318628e+00 -6.438716e-01 
+9.548798e+00 -6.283513e-01 
+9.784653e+00 -6.132052e-01 
+1.002633e+01 -5.984241e-01 
+1.027398e+01 -5.839993e-01 
+1.052775e+01 -5.699222e-01 
+1.078779e+01 -5.561845e-01 
+1.105425e+01 -5.427779e-01 
+1.132729e+01 -5.296944e-01 
+1.160707e+01 -5.169263e-01 
+1.189376e+01 -5.044660e-01 
+1.218754e+01 -4.923061e-01 
+1.248857e+01 -4.804392e-01 
+1.279704e+01 -4.688584e-01 
+1.311313e+01 -4.575568e-01 
+1.343702e+01 -4.465275e-01 
+1.376892e+01 -4.357641e-01 
+1.410901e+01 -4.252602e-01 
+1.445750e+01 -4.150095e-01 
+1.481460e+01 -4.050058e-01 
+1.518052e+01 -3.952433e-01 
+1.555548e+01 -3.857161e-01 
+1.593970e+01 -3.764186e-01 
+1.633341e+01 -3.673452e-01 
+1.673685e+01 -3.584905e-01 
+1.715025e+01 -3.498492e-01 
+1.757386e+01 -3.414162e-01 
+1.800793e+01 -3.331865e-01 
+1.845273e+01 -3.251552e-01 
+1.890851e+01 -3.173174e-01 
+1.937555e+01 -3.096686e-01 
+1.985413e+01 -3.022042e-01 
+2.034452e+01 -2.949197e-01 
+2.084703e+01 -2.878107e-01 
+2.136196e+01 -2.808732e-01 
+2.188960e+01 -2.741028e-01 
+2.243027e+01 -2.674957e-01 
+2.298430e+01 -2.610478e-01 
+2.355201e+01 -2.547553e-01 
+2.413374e+01 -2.486146e-01 
+2.472985e+01 -2.426218e-01 
+2.534067e+01 -2.367735e-01 
+2.596659e+01 -2.310662e-01 
+2.660796e+01 -2.254964e-01 
+2.726518e+01 -2.200609e-01 
+2.793863e+01 -2.147564e-01 
+2.862871e+01 -2.095798e-01 
+2.933584e+01 -2.045280e-01 
+3.006044e+01 -1.995979e-01 
+3.080293e+01 -1.947867e-01 
+3.156376e+01 -1.900914e-01 
+3.234339e+01 -1.855093e-01 
+3.314227e+01 -1.810377e-01 
+3.396088e+01 -1.766738e-01 
+3.479972e+01 -1.724152e-01 
+3.565927e+01 -1.682592e-01 
+3.654006e+01 -1.642034e-01 
+3.744259e+01 -1.602453e-01 
+3.836743e+01 -1.563827e-01 
+3.931510e+01 -1.526131e-01 
+4.028619e+01 -1.489344e-01 
+4.128125e+01 -1.453444e-01 
+4.230090e+01 -1.418409e-01 
+4.334573e+01 -1.384219e-01 
+4.441637e+01 -1.350853e-01 
+4.551346e+01 -1.318291e-01 
+4.663764e+01 -1.286514e-01 
+4.778959e+01 -1.255504e-01 
+4.896999e+01 -1.225240e-01 
+5.017955e+01 -1.195706e-01 
+5.141899e+01 -1.166884e-01 
+5.268904e+01 -1.138757e-01 
+5.399045e+01 -1.111308e-01 
+5.532402e+01 -1.084520e-01 
+5.669052e+01 -1.058378e-01 
+5.809078e+01 -1.032866e-01 
+5.952562e+01 -1.007969e-01 
+6.099590e+01 -9.836726e-02 
+6.250250e+01 -9.599616e-02 
+6.404631e+01 -9.368221e-02 
+6.562826e+01 -9.142403e-02 
+6.724928e+01 -8.922029e-02 
+6.891033e+01 -8.706967e-02 
+7.061242e+01 -8.497089e-02 
+7.235654e+01 -8.292270e-02 
+7.414375e+01 -8.092388e-02 
+7.597510e+01 -7.897324e-02 
+7.785169e+01 -7.706962e-02 
+7.977462e+01 -7.521189e-02 
+&

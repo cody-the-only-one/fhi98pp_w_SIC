@@ -1,0 +1,73 @@
+
+fhi pseudopotential tool gncpp - version rev 051697
+
+               chemical symbol  Al
+                nuclear charge  13.00
+                  total charge    .00
+         number of core states   3
+      number of valence states   2
+    exchange-correlation model   8  LDA CA Perdew/Wang 1991       
+      scalar-relativistic mode
+        parameters radial mesh   493    1.024700   .480769E-03
+
+       === all-electron atom ===
+
+<        n     l      occupation  eigenvalue(eV)
+
+<  1     1     0        2.0000        -1504.3103
+<  2     2     0        2.0000         -107.5091
+<  3     2     1        6.0000          -69.7240
+<  4     3     0        2.0000           -7.8302
+<  5     3     1        1.0000           -2.7840
+
+                                  (Hartree a.u.)
+                  total energy        -241.76605
+                kinetic energy         241.94185
+                orbital energy        -134.51716
+                coulomb energy        -579.08935
+                hartree energy         112.85767
+   exchange-correlation energy         -17.47621
+           xc potential energy         -23.08499
+          number of iterations                29   convergence  0.0E+00
+            integrated density          13.00000
+  ... 1st derivative test 1 =            1.00000
+  ... 2nd derivative test 1 =            1.00000
+ 
+ gncpp - all-electron atom done
+
+    === HAMANN mode ===   h     
+
+  l  n     radius:     node      peak       default core
+x 0  3                 .800      2.023      1.214
+x 1  3                 .800      2.582      1.549
+x 2  3                 .000       .000      1.549
+
+          === pseudo atom ===
+
+  l  type  rcore       rmatch          eigenvalue(eV)      norm test   slope test
+                                 all-electron     pseudo
+  0  h     1.2119620   3.2163140  -7.8302025  -7.8302010    .9999999   1.0000033
+  1  h     1.5468790   4.4168841  -2.7839599  -2.7839599   1.0000000   1.0000024
+  2  h     1.5468790   3.7233928  -2.7839599  -2.7839601   1.0000000   1.0000000
+ 
+
+                                  (Hartree a.u.)
+                  total energy          -1.94574
+                kinetic energy            .62539
+              potential energy          -3.42940
+                hartree energy           1.44487
+                     xc energy           -.58661
+    integrated valence density           3.00000
+   ... 1st derivative test 1 =           1.00000
+   ... 2nd derivative test 1 =           1.00000
+                  y range xvgr        -3   2   1
+ 
+ gncpp - done for input @
+ 
+@ 13.00  3  2  8 .00E+00 : z nc nv iexc rnlc
+@     1  0   2.00        : n l f
+@     2  0   2.00
+@     2  1   6.00
+@     3  0   2.00
+@     3  1   1.00
+@ 2  h                   : ltmx spptype

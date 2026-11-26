@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FHI98PP Pseudopotential Workshop — LibXC + SIC</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/charts.js"></script>
+</head>
+<body>
+<header>
+  <h1>FHI98PP Pseudopotential Workshop</h1>
+  <div class="sub">Norm-conserving pseudopotential generator &amp; transferability checker —
+    modernized port with <b>LibXC 7.0.0</b> functional support and
+    <b>Perdew&ndash;Zunger SIC</b> (PRB 73, 195205). Web wrapper around
+    <code>src/fhipp.x</code> and <code>src/pslp.x</code>; no Fortran is modified.</div>
+  <nav>
+    <button data-tab="builder" class="active">Builder &amp; Run</button>
+    <button data-tab="help">Help &amp; Glossary</button>
+    <button data-tab="runs">Past runs</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============================ BUILDER ============================ -->
+<section class="tab active" id="tab-builder">
+<div class="builder">
+
+<!-- ---------------- form ---------------- -->
+<div>
+<div class="panel">
+  <h3>1 &middot; Element &amp; atomic configuration</h3>
+  <label>Preset from the FHI98PP element database</label>
+  <select id="f_preset"><option value="">— manual entry —</option></select>
+  <div class="why"><details><summary>&#9432; What is this?</summary>
+    <p>Line 1 of the <code>.ini</code> file (<code>fort.22</code>) is
+    <code>z nc nv iexc rnlc</code>: nuclear charge, number of <b>core</b> states,
+    number of <b>valence</b> states, xc functional, and nonlinear-core cutoff radius.
+    Then <code>nc+nv</code> lines list each state as <code>n l f</code>
+    (principal quantum number, angular momentum, occupation).
+    The database entries in <code>bin/Elements</code> reproduce the published
+    1998 setups — a safe starting point.</p></details></div>
+  <div class="grid4">
+    <div><label>Name prefix (outputs)</label><input type="text" id="f_name" value="ps"></div>
+    <div><label>Symbol</label><input type="text" id="f_symbol" value="C"></div>
+    <div><label>Z (nuclear charge)</label><input type="number" id="f_z" step="0.01" value="6"></div>
+    <div><label>Total charge q</label><input type="text" id="f_q" value="—" disabled
+         title="fhipp computes occupations from the state list; a negative ion warning is issued if sum(f) > Z"></div>
+  </div>
+  <div class="grid2">
+    <div><label>Core states nc</label><input type="number" id="f_nc" min="0" value="1"></div>
+    <div><label>Valence states nv</label><input type="number" id="f_nv" min="1" value="2"></div>
+  </div>
+  <label>Atomic states <span class="muted">(first nc = core, rest = valence)</span></label>
+  <table class="mini states" id="states"></table>
+  <div style="margin-top:6px"><button type="button" class="ghost" id="btn_addstate">+ add state</button></div>
+</div>
+
+<div class="panel">
+  <h3>2 &middot; Exchange-correlation functional</h3>
+  <label>Built-in FHI98PP model (ids 1–11)</label>
+  <select id="f_builtin"><option value="">— none, use custom token —</option></select>
+  <label>xc token written to the .ini file</label>
+  <input type="text" id="f_iexc" value="8">
+  <div class="chips" id="xc_presets"></div>
+  <div class="why"><details><summary>&#9432; Supported xc options &amp; LibXC syntax</summary>
+    <div id="xc_notes">loading…</div></details></div>
+</div>
+
+<div class="panel">
+  <h3>3 &middot; Pseudopotential generation</h3>
+  <div class="grid3">
+    <div><label>Default scheme</label>
+      <select id="f_sppdef"><option value="h">Hamann</option><option value="t">Troullier–Martins</option></select></div>
+    <div><label>lmax (channels 0..lmax)</label>
+      <select id="f_lmax"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <div><label>NLCC radius rnlc (Bohr)<br>0 = linearized core–valence</label>
+      <input type="number" id="f_rnlc" step="0.05" min="0" value="0"></div>
+  </div>
+  <label>Per-channel cutoff radii (leave empty for the code defaults of
+    <code>defrtm.f</code> / Hamann defaults)</label>
+  <table class="mini" id="channels"></table>
+  <div style="margin-top:6px"><button type="button" class="ghost" id="btn_addchan">+ add channel override</button></div>
+  <div class="rowline" style="margin-top:10px">
+    <label style="margin:0"><input type="checkbox" id="f_gen" checked> generate pseudopotentials</label>
+    <label style="margin:0"><input type="checkbox" id="f_tnrl"> non-relativistic AE atom</label>
+  </div>
+  <div class="why"><details><summary>&#9432; Hamann vs Troullier–Martins, NLCC, relativity</summary>
+    <div id="gen_notes">loading…</div></details></div>
+</div>
+
+<div class="panel">
+  <h3>4 &middot; Self-interaction correction (SIC)</h3>
+  <label class="rowline" style="margin-top:0"><input type="checkbox" id="f_sic"> enable
+    orbital-dependent SIC (fort.20: third logical = .t.)</label>
+  <div class="grid2">
+    <div><label>V_shift</label>
+      <select id="f_vshiftmode"><option value="auto">auto</option><option value="num">number (eV)</option></select></div>
+    <div><label>shift value (eV)</label><input type="number" id="f_vshift" step="0.01" value="3.2" disabled></div>
+  </div>
+  <label>Optional fixed cutoff radii r<sub>l</sub> (Bohr) for s / p / d / f
+    <span class="muted">— empty = automatic bisection</span></label>
+  <div class="grid4">
+    <div><input type="number" id="f_rcut0" step="0.01" min="0" placeholder="s"></div>
+    <div><input type="number" id="f_rcut1" step="0.01" min="0" placeholder="p"></div>
+    <div><input type="number" id="f_rcut2" step="0.01" min="0" placeholder="d"></div>
+    <div><input type="number" id="f_rcut3" step="0.01" min="0" placeholder="f"></div>
+  </div>
+  <div class="why"><details><summary>&#9432; How the SIC works here</summary>
+    <div id="sic_notes">loading…</div></details></div>
+</div>
+
+<div class="panel">
+  <h3>5 &middot; pslp.x transferability check</h3>
+  <label class="rowline" style="margin-top:0"><input type="checkbox" id="f_chk" checked>
+    run the check after generation</label>
+  <div class="grid4">
+    <div><label>local channel l<sub>loc</sub></label><select id="f_lloc"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+    <div><label>lder l range — from</label><input type="number" id="f_lbeg" min="0" max="4" value="0"></div>
+    <div><label>lder l range — to</label><input type="number" id="f_lend" min="0" max="4" value="2"></div>
+    <div><label>diagnostic radius r<sub>ld</sub> (0 = auto)</label><input type="number" id="f_rld" step="0.1" min="0" value="0"></div>
+  </div>
+  <div class="rowline" style="margin-top:8px; flex-wrap:wrap">
+    <label><input type="checkbox" id="f_tlgd" checked> log derivatives</label>
+    <label><input type="checkbox" id="f_tkb" checked> KB / ghost test</label>
+    <label><input type="checkbox" id="f_tiwf" checked> use input wfct for KB</label>
+    <label><input type="checkbox" id="f_tsic"> SIC pseudoatom (TSIC=.t.)</label>
+  </div>
+  <div class="why"><details><summary>&#9432; What pslp.x checks</summary>
+    <p>pslp.x solves the self-consistent <b>pseudoatom</b>, converts the semilocal
+    potentials to <b>Kleinman–Bylander</b> separable form, searches every channel for
+    unphysical <b>ghost states</b> (Gonze–Stumpf–Scheffler criteria), compares
+    <b>logarithmic derivatives</b> all-electron vs semilocal vs KB around the
+    reference energy, and computes the <b>plane-wave cutoff energy</b> needed for
+    converged kinetic energy of each pseudo-wavefunction.
+    TSIC=.t. additionally evaluates the self-consistent SIC pseudoatom energies
+    on a standard (unmodified) .cpi.</p></details></div>
+</div>
+
+<div class="rowline">
+  <button class="primary" id="btn_run">Generate &amp; check pseudopotential</button>
+  <button class="ghost" id="btn_preview">Preview input files</button>
+</div>
+<div id="status"></div>
+<div class="chartwrap"><pre class="code" id="preview" style="display:none"></pre></div>
+</div>
+
+<!-- ---------------- results ---------------- -->
+<div id="results">
+  <div class="panel"><h3>Results</h3>
+    <p class="muted">Configure the settings on the left and press
+    <b>Generate &amp; check pseudopotential</b>. A full run (fhipp.x + pslp.x)
+    typically takes a few seconds; SIC runs take longer because of the coupled
+    bisection for the cutoff radii.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ============================ HELP ============================ -->
+<section class="tab" id="tab-help">
+<div class="panel helpsec">
+<h3>How this package works</h3>
+<p><b>fhi98PP</b> generates fully transferable, <b>norm-conserving</b>
+pseudopotentials (PPs) within density-functional theory. The wrapper on the
+"Builder" tab drives the two Fortran programs of this modernized port:</p>
+<ul>
+<li><b><code>fhipp.x</code></b> — solves the spherical spin-unpolarized
+  all-electron (AE) Kohn–Sham atom on a logarithmic radial grid
+  (<code>r<sub>i</sub> = r<sub>1</sub>·1.0247<sup>i</sup></code>), then replaces
+  each valence channel by a smooth pseudo-wavefunction that agrees with the AE
+  solution outside a cutoff radius r<sub>c</sub>. The ionic (and screened)
+  pseudopotentials are written to <code>fort.40–44 / fort.45–49</code> and
+  assembled into a <code>.cpi</code> file, exactly like the original
+  <code>psgen</code> script.</li>
+<li><b><code>pslp.x</code></b> — reads the generated <code>.cpi</code> (+
+  <code>.aep</code> AE reference potential) and runs the transferability tests:
+  self-consistent pseudoatom, Kleinman–Bylander ghost-state analysis,
+  logarithmic derivatives and momentum-space kinetic-energy convergence.</li>
+</ul>
+
+<h4>Norm conservation</h4>
+<p>For each channel l, the pseudo-wavefunction u<sub>ps</sub> must satisfy
+∫<sub>0</sub><sup>r<sub>c</sub></sup> [u<sub>ps</sub>² &minus; u<sub>AE</sub>²] dr = 0,
+i.e. the scattering charge inside the core radius is removed without changing the
+charge outside. This is what makes a PP "norm-conserving" and is the source of the
+"norm test = 1.000000" line in the output.</p>
+
+<h4>Hamann vs Troullier–Martins</h4>
+<p><b>Hamann</b> (type <code>h</code>): analytic construction in three radial
+regions — flat inside r<sub>c</sub>/2, polynomial in between, AE outside.
+Requires r<sub>match</sub> ≈ 1.25·r<sub>c</sub> or larger.
+<b>Troullier–Martins</b> (type <code>t</code>): single smooth polynomial inside
+r<sub>c</sub> with matching derivatives at r<sub>c</sub>; yields softer, very smooth
+PPs suitable for small plane-wave cutoffs. Per-channel overrides let you mix
+schemes.</p>
+
+<h4>Nonlinear core–valence exchange (NLCC)</h4>
+<p>With <code>rnlc &gt; 0</code> a model core charge is generated
+(<code>fort.27</code>) so that exchange between core and valence electrons is
+treated nonlinearly — important for atoms where semicore states enter the bonding.
+The model core appears in the density plots and in the <code>.cpi</code> file.</p>
+
+<h4>Exchange-correlation via LibXC 7.0.0</h4>
+<div id="help_xc">loading…</div>
+
+<h4>Self-interaction correction (SIC)</h4>
+<div id="help_sic">loading…</div>
+
+<h4>Kleinman–Bylander form &amp; ghost states</h4>
+<p>Plane-wave codes need the semilocal PP in fully separable KB form,
+V<sub>KB</sub> = V<sub>loc</sub> + Σ<sub>l</sub> |χ<sub>l</sub>⟩ E<sub>KB,l</sub><sup>&minus;1</sup> ⟨χ<sub>l</sub>|.
+Projecting can create spurious bound states in the local-channel scattering problem
+(<b>ghost states</b>), which destroy total-energy conservation in a solid. The
+Gonze–Stumpf–Scheffler analysis performed by <code>pslp.x</code> checks the sign of
+the KB eigenvalue and the position of the reference energy relative to the local
+potential's bound states; the Builder's "Check" tab shows the verdict per channel.</p>
+
+<h4>Logarithmic derivatives</h4>
+<p>D(E) = (1/u)(du/dr)|<sub>r=rd</sub> of the radial solution at a sphere radius
+r<sub>d</sub> is the fingerprint of scattering properties. AE, semilocal and KB
+curves should lie on top of each other within a few eV around the reference
+(binding) energy — this is the standard transferability criterion.</p>
+
+<h4>Plane-wave cutoff energies</h4>
+<p>From Fourier–Bessel transforms of the occupied pseudo-wavefunctions,
+<code>kinkon.f</code> reports the cutoff E<sub>cut</sub> (Ry) needed so that the
+kinetic energy is converged to within brackets of 1 eV / 0.1 eV / 0.01 eV / 0.001 eV.
+Use the 10<sup>&minus;3</sup>-bracket column (with some margin) as your plane-wave
+settings in a total-energy code.</p>
+
+<h4>Units &amp; file conventions</h4>
+<div id="help_units">loading…</div>
+<p>Fortran unit files used by the wrapper (created automatically per run):</p>
+<table>
+<tr><th>unit</th><th>program</th><th>content</th></tr>
+<tr><td>fort.20</td><td>fhipp.x</td><td>tdopsp tnrl [tsic] + SIC parameters</td></tr>
+<tr><td>fort.21</td><td>pslp.x</td><td>LLOC LBEG LEND LMAX RLD / TLGD TKB TIWF TNRL [TSIC]</td></tr>
+<tr><td>fort.22</td><td>both</td><td>the .ini file</td></tr>
+<tr><td>fort.23</td><td>fhipp.x</td><td>summary log (.dat)</td></tr>
+<tr><td>fort.25 / 19 / 27</td><td>fhipp.x</td><td>pseudo-valence / true-core / model-core densities</td></tr>
+<tr><td>fort.31</td><td>pslp.x</td><td>.cpi without its 11 header lines</td></tr>
+<tr><td>fort.37</td><td>both</td><td>all-electron effective potential (.aep)</td></tr>
+<tr><td>fort.38 / 39</td><td>fhipp.x</td><td>AE wavefunctions / pseudo-vs-AE wavefunctions</td></tr>
+<tr><td>fort.40–44</td><td>fhipp.x</td><td>ionic potentials + pseudo-wavefunctions (l = 0…4)</td></tr>
+<tr><td>fort.45–49</td><td>fhipp.x</td><td>screened potentials</td></tr>
+<tr><td>fort.50–54 / 60–64 / 70–74</td><td>pslp.x</td><td>logarithmic derivatives AE / semilocal / KB</td></tr>
+</table>
+
+<h4>References</h4>
+<ul>
+<li>M. Fuchs, M. Scheffler, <i>Comput. Phys. Commun.</i> <b>119</b>, 67 (1999) — fhi98PP.</li>
+<li>D. R. Hamann, <i>Phys. Rev. B</i> <b>40</b>, 2980 (1989).</li>
+<li>N. Troullier, J. L. Martins, <i>Phys. Rev. B</i> <b>43</b>, 1993 (1991).</li>
+<li>X. Gonze, R. Stumpf, M. Scheffler, <i>Phys. Rev. B</i> <b>44</b>, 8503 (1991) — ghost states.</li>
+<li>L. Kleinman, D. M. Bylander, <i>Phys. Rev. B</i> <b>48</b>, 1425 (1992).</li>
+<li>S. Baumeier, P. Krüger, J. Pollmann, <i>Phys. Rev. B</i> <b>73</b>, 195205 (2006) — SIC pseudopotentials.</li>
+<li>S. Lehtola et&nbsp;al., <i>Int. J. Quantum Chem.</i> <b>118</b>, e5492 (2018) — LibXC.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============================ PAST RUNS ============================ -->
+<section class="tab" id="tab-runs">
+<div class="panel">
+  <h3>Past runs</h3>
+  <p class="muted">Stored under <code>webapp/runs/&lt;id&gt;/</code> with all generated input
+  files, the assembled .cpi, logs and radial data files.</p>
+  <table class="mini" id="runs_table"></table>
+</div>
+</section>
+
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

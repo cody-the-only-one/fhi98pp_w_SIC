@@ -1,0 +1,420 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!8},
+    frame=single,
+    rulecolor=\color{gray!35},
+    breaklines=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\title{\textbf{Technical Documentation: Porting, LibXC 7.0.0 Integration, and Self-Interaction Correction (SIC) Extensions for \texttt{fhi98PP}}}
+\author{Workspace: \texttt{/home/cody/workspace\_oc1/pp\_code/Dfhipp}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document provides a comprehensive technical reference for the modernization and extension of the \texttt{fhi98PP} (\texttt{Dfhipp}) norm-conserving pseudopotential package. It covers: (1) porting the legacy Fortran~77 codebase and \texttt{libFREE} LAPACK subset from \texttt{g77} to \texttt{gfortran}~13.3.0 and fixing a runtime format bug in \texttt{src/outwfct.f}; (2) verifying the build against pre-generated \texttt{fhi98PP} reference datasets and external \texttt{dft\_code\_book} pseudopotentials (\texttt{h\_pp.dat}, \texttt{c\_pp.dat}); (3) integrating \textbf{LibXC~7.0.0} via a configurable C bridge and Fortran~2003 \texttt{iso\_c\_binding} layer to enable arbitrary LDA and GGA exchange--correlation (XC) functionals; and (4) implementing the orbital-dependent \textbf{Self-Interaction Corrected (SIC)} DFT pseudoatom Hamiltonian and transferable SIC pseudopotential generator following Baumeier, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006). Full usage instructions and reproducible verification tests are included.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Overview of \texttt{fhi98PP} Architecture}
+%======================================================================
+
+The \texttt{Dfhipp} package implements the Fritz-Haber-Institut pseudopotential suite (\texttt{fhi98PP}, Martin Fuchs and Matthias Scheffler, 1998 release) in Hartree atomic units ($\hbar = m_e = e = 1$, energies in Hartree with $1\text{ Ha} = 27.2116\text{ eV}$ internally in \texttt{default.h}). It consists of two standalone Fortran programs and two \texttt{csh} driver scripts:
+\begin{itemize}
+    \item \textbf{\texttt{src/fhipp.x}} (driver script \texttt{work/psgen}): Solves the spherical, spin-unpolarized all-electron Kohn--Sham atom on a logarithmic radial grid $r_i = r_1 \exp\big((i-1)\alpha\big)$ (with $\alpha = \ln(1.0247)$, $r_1 = 0.00625/Z$, $r_{\max} \approx 80\text{ Bohr}$, defined in \texttt{src/default.h} and \texttt{src/logmesh.f}), constructs generalized norm-conserving pseudopotentials per angular momentum channel $l$ via either the Hamann (\texttt{hamann.f}) or Troullier--Martins (\texttt{tromarLAPACK.f}) scheme, optionally constructs a nonlinear core--valence exchange--correlation (NLCC) partial model core (\texttt{dnlcc7LAPACK.f}), unscreens the valence Hartree and XC potentials, and writes ionic pseudopotentials to \texttt{fort.40}--\texttt{fort.44} (assembled into \texttt{.cpi} format).
+    \item \textbf{\texttt{src/pslp.x}} (driver script \texttt{work/pswatch}): Reads a semilocal ionic pseudopotential (\texttt{fort.31}) and optional all-electron reference potential (\texttt{fort.37}), solves the self-consistent pseudoatom (\texttt{psatom.f}), converts the semilocal potentials into Kleinman--Bylander (KB) separable form (\texttt{ppcheck.f}), solves the bound-state spectrum in an associated Laguerre polynomial basis (\texttt{klbyiiLAPACK.f}), checks for unphysical ghost states via the Gonze--Stumpf--Scheffler criteria, computes scattering logarithmic derivatives across $[-2, +2]\text{ Ha}$ (\texttt{derlkb.f}), and analyzes momentum-space kinetic-energy convergence vs.\ plane-wave cutoff energy via Fourier--Bessel transforms (\texttt{kinkon.f}).
+\end{itemize}
+
+\subsection{Fortran I/O Unit Convention}
+Because \texttt{csh}/\texttt{tcsh} is not installed on the target Ubuntu system, \texttt{fhipp.x} and \texttt{pslp.x} can be run directly once the standard Fortran unit files are placed in the working directory:
+
+\begin{table}[htbp]
+\centering
+\caption{Primary Fortran logical units used by \texttt{fhipp.x} and \texttt{pslp.x}.}
+\label{tab:units}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Unit & Program & Purpose \\
+\midrule
+\texttt{fort.18} & \texttt{fhipp.x} & Optional frozen-core density input \\
+\texttt{fort.19} & \texttt{fhipp.x} & Output full core density (\texttt{.fc}) \\
+\texttt{fort.20} & \texttt{fhipp.x} & Control flags (\texttt{tdopsp tnrl [tsic]}) and optional SIC parameters \\
+\texttt{fort.21} & \texttt{pslp.x}  & Control flags (\texttt{lloc lbeg lend lmax rld} / \texttt{tlgd tkb tiwf tnrl [tsic]}) \\
+\texttt{fort.22} & Both             & Atomic/pseudopotential configuration (\texttt{.ini} file) \\
+\texttt{fort.23} & \texttt{fhipp.x} & Main summary log (\texttt{.dat}) \\
+\texttt{fort.25} & \texttt{fhipp.x} & Pseudovalence density \\
+\texttt{fort.27} & Both             & NLCC model core density (appended to \texttt{.cpi}) \\
+\texttt{fort.31} & \texttt{pslp.x}  & Semilocal ionic pseudopotentials (lines 12+ of \texttt{.cpi}) \\
+\texttt{fort.37} & \texttt{fhipp.x}/\texttt{pslp.x} & All-electron effective potential (\texttt{.aep}, written by \texttt{fhipp.x}, read by \texttt{pslp.x}) \\
+\texttt{fort.40--44} & Both         & Ionic pseudopotentials and pseudo-wavefunctions ($l=0..4$) \\
+\texttt{fort.45--49} & Both         & Screened pseudopotentials ($l=0..4$) \\
+\texttt{fort.50--74} & \texttt{pslp.x} & Logarithmic derivatives (AE: 5*, SL: 6*, KB: 7*) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Modern Compiler Port and Runtime Bug Fix}
+%======================================================================
+
+\subsection{Compiler Migration (\texttt{g77} \texorpdfstring{$\to$}{->} \texttt{gfortran} 13.3.0)}
+The original Makefiles targeted \texttt{g77}, which is obsolete on modern Linux distributions. Both \texttt{lib/make.libFREE} and \texttt{src/Makefile} were updated to use \texttt{gfortran} (tested with GNU Fortran 13.3.0 on Ubuntu 24.04) while preserving the original \texttt{g77} settings as comments:
+\begin{itemize}
+    \item \texttt{lib/make.libFREE}: \texttt{FC = gfortran}, \texttt{FFLAGS = -c -O2 -std=legacy}.
+    \item \texttt{src/Makefile}: \texttt{FC = gfortran}, \texttt{FFLAGS = -O2 -std=legacy -fd-lines-as-comments}.
+\end{itemize}
+The flag \texttt{-fd-lines-as-comments} is essential because legacy sources (e.g., \texttt{src/fhipp.f:554--555}, \texttt{src/ncpp.f:184--187}, \texttt{src/dftseq.f:97--99}) contain debug statements marked with \texttt{d} in column~1, which \texttt{g77} ignored by default but \texttt{gfortran} treats as invalid labels unless explicitly instructed.
+
+\subsection{Runtime Format Bug Fix in \texttt{src/outwfct.f}}
+When testing \texttt{sample/al:h.ini} with \texttt{fhipp.x}, \texttt{gfortran} immediately aborted at runtime on unit~25 (\texttt{fort.25}):
+\begin{lstlisting}
+At line 12 of file outwfct.f (unit = 25, file = 'fort.25')
+Fortran runtime error: Expected INTEGER for item 1 in formatted transfer, got REAL
+(i4,1x,e20.14,2(1x,e20.14))
+\end{lstlisting}
+Inspection of \texttt{src/outwfct.f:7--18} revealed that subroutine \texttt{outcore(iu,mx,mstep,r,dc,dcp,dcpp)} writes four \texttt{real*8} quantities ($r_i, \rho_i, \rho'_i, \rho''_i$), yet its label \texttt{700} had been copy-pasted from \texttt{outpot} (line~43), which writes an integer grid index $i$ first. In \texttt{ncpp.f:313} and \texttt{fhipp.f:373}, the identical 4-column radial density tables use \texttt{(e20.14,3(1x,e20.14))}. Line~15 of \texttt{src/outwfct.f} was corrected accordingly:
+\begin{lstlisting}[language=Fortran]
+  700 format(e20.14,3(1x,e20.14))
+\end{lstlisting}
+This resolves the crash in both \texttt{ncpp.f:285} (\texttt{fort.25}) and \texttt{pslp.f:396} (\texttt{fort.27}) and produces data directly readable by \texttt{pslp.f:234} and \texttt{work/psgen}.
+
+%======================================================================
+\section{Verification Against Existing Pseudopotentials}
+%======================================================================
+
+\subsection{Internal \texttt{fhi98PP} Reference Datasets (\texttt{sample/} and \texttt{Dplay/})}
+Before adding new physics features, the compiled \texttt{fhipp.x} and \texttt{pslp.x} binaries were verified against the pre-existing 1997/1998 reference runs distributed in the repository:
+\begin{itemize}
+    \item \textbf{\texttt{sample/al:h}} (Al, Hamann, LDA PW91, rev.\ 1998): \texttt{fhipp.x} output \texttt{fort.23} matched \texttt{sample/al:h.dat} character-for-character; the assembled \texttt{.cpi} matched \texttt{sample/al:h.cpi} across all 1,493 lines to a maximum numerical difference of $1.6 \times 10^{-12}$. \texttt{pslp.x} on \texttt{sample/al:h.cpi} reproduced the pseudoatom total energy ($-1.94596\text{ Ha}$), eigenvalues ($-7.8302, -2.7840\text{ eV}$), KB ghost diagnostics, and momentum-space cutoffs identically (with the Laguerre-basis excited state $e_1$ differing by $0.001\text{ eV}$ due to 1998 x87 vs.\ SSE2 IEEE arithmetic).
+    \item \textbf{\texttt{Dplay/}} benchmark suite (\texttt{pslp.x} and \texttt{fhipp.x}): Verified \texttt{Al/1+2} ($-1.94574\text{ Ha}$), \texttt{As/1} (\texttt{as-bad}, reproducing the $s$-wave nonlocal bound state at $-2.3989\text{ eV}$), \texttt{As/2} (\texttt{as-nice}, $-6.19701\text{ Ha}$), \texttt{N/1} (\texttt{n-rp1.25}, $-9.63153\text{ Ha}$, $135\text{ Ry}$ $p$-cutoff), \texttt{Se/4} (TM, $-9.35460\text{ Ha}$), \texttt{Se/5} ($l_{\text{loc}}=1$, $-9.36613\text{ Ha}$), and \texttt{Na/1} (\texttt{na-nlcv} with NLCC, $-2.56600\text{ Ha}$, model core charge $4.29235$).
+\end{itemize}
+
+\subsection{Comparison Against External \texttt{dft\_code\_book} Files (\texttt{h\_pp.dat}, \texttt{c\_pp.dat})}
+External pseudopotentials in \texttt{/shared/varga\_prog/book/input\_files\_repo/data/} (\texttt{h\_pp.dat} and \texttt{c\_pp.dat}) were analyzed by inspecting the reader in \texttt{/shared/varga\_prog/book/dft\_code\_book/code/pseudopotential.f90} and \texttt{parameters.f90}. That code stores \texttt{fhi98PP} pseudopotentials interpolated onto a uniform $0.01\text{ \AA}$ grid ($0.00$ to $10.00\text{ \AA}$, 1,001 points) and converted to $(\text{\AA}, \text{eV})$ using $a_B = 0.52917720859\text{ \AA}$ and $1\text{ Ha} = E_2 / a_B = 27.21138386\text{ eV}$ (with local reference channel \texttt{L\_ref = 1} in \texttt{pseudopotential.f90:92}).
+
+Running \texttt{fhipp.x} with \texttt{bin/Elements/TM/01-H:tm.ini} and \texttt{06-C:tm.ini} under \textbf{scalar-relativistic} all-electron mode (\texttt{tnrl = .false.}, \texttt{irl = 1}), \textbf{Troullier--Martins} construction (\texttt{s\_pp\_def = t}, \texttt{lmax = 2}), \textbf{LDA PW91} (\texttt{iexc = 8}), and default cutoff radii from \texttt{src/defrtm.f} ($r_c = 1.30\text{ Bohr} = 0.687930\text{ \AA}$ for H; $r_c = 1.50\text{ Bohr} = 0.793766\text{ \AA}$ for C) reproduces both external files:
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of \texttt{fhipp.x} (\texttt{TM/01-H:tm.ini}, \texttt{TM/06-C:tm.ini}, scalar-relativistic) against \texttt{h\_pp.dat} and \texttt{c\_pp.dat}.}
+\label{tab:varga}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Atom & Channel & $V(0.01\text{ \AA})$ Varga / \texttt{fhipp} & Tail $\max|\Delta V|$ ($r \ge 1.5\text{ \AA}$) & Overall $\max|\Delta V|$ & $\max|\Delta u|$ (occ.) \\
+\midrule
+H & $l=0$ ($1s$)     & $-83.4787$ / $-83.4787\text{ eV}$   & $2.28\times 10^{-7}\text{ eV}$ & $1.57\times 10^{-3}\text{ eV}$ & $1.79\times 10^{-7}\text{ \AA}^{-1/2}$ \\
+H & $l=1$ (unocc.)   & $-57.8709$ / $-57.8709\text{ eV}$   & $2.28\times 10^{-7}\text{ eV}$ & $4.42\times 10^{-4}\text{ eV}$ & --- \\
+H & $l=2$ (unocc.)   & $-50.9036$ / $-50.9036\text{ eV}$   & $2.28\times 10^{-7}\text{ eV}$ & $2.11\times 10^{-4}\text{ eV}$ & --- \\
+C & $l=0$ ($2s$)     & $-67.4024$ / $-67.4024\text{ eV}$   & $1.13\times 10^{-6}\text{ eV}$ & $2.42\times 10^{-3}\text{ eV}$ & $7.13\times 10^{-7}\text{ \AA}^{-1/2}$ \\
+C & $l=1$ ($2p$)     & $-256.6730$ / $-256.6730\text{ eV}$ & $1.13\times 10^{-6}\text{ eV}$ & $2.38\times 10^{-3}\text{ eV}$ & $3.45\times 10^{-7}\text{ \AA}^{-1/2}$ \\
+C & $l=2$ (unocc.)   & $-194.2190$ / $-194.2190\text{ eV}$ & $1.13\times 10^{-6}\text{ eV}$ & $7.16\times 10^{-4}\text{ eV}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By contrast, running C in non-relativistic mode (\texttt{tnrl = .true.}) shifts $V_{s}(r \to 0)$ to $-67.2720\text{ eV}$ ($0.15\text{ eV}$ off), confirming that the external \texttt{dft\_code\_book} potentials were generated in \textbf{scalar-relativistic} Troullier--Martins LDA mode. The $1\text{--}2\text{ meV}$ maximum potential difference occurs only at the matching radius ($r_{\text{match}} = 0.692\text{ \AA}$ for H, $0.812\text{ \AA}$ for C) due to grid interpolation between the logarithmic mesh and the $0.01\text{ \AA}$ uniform grid; unoccupied pseudo-wavefunctions match inside $r_{\text{match}}$ and are truncated to zero outside $r_{\text{match}}$ by \texttt{fhipp.x}.
+
+%======================================================================
+\section{Arbitrary XC Functionals via LibXC 7.0.0}
+%======================================================================
+
+\subsection{Architecture and Design Choices}
+Originally, \texttt{fhi98PP} supported only 11 hard-coded XC options (\texttt{iexc = 1..11}) inside \texttt{src/vexcor.f}, with gradient flags indexed via a fixed 20-element array \texttt{igrmap} in \texttt{fhipp.f} and \texttt{pslp.f}. To allow any arbitrary LDA or GGA functional from LibXC~7.0.0 without altering legacy input files or risking Fortran module ABI mismatches across compiler versions:
+
+\begin{enumerate}
+    \item \textbf{Makefile-Configurable Path (\texttt{src/Makefile})}:
+    Two top-level variables control LibXC linking:
+\begin{lstlisting}[language=make]
+LIBXC_DIR  = /home/cody/install/libxc/libxc-7.0.0/build
+ONEAPI_LIB = /home/cody/intel/oneapi/compiler/latest/lib
+\end{lstlisting}
+    When \texttt{LIBXC\_DIR} is non-empty, \texttt{src/Makefile} compiles \texttt{src/libxc\_wrap.c} with \texttt{-I\$(LIBXC\_DIR)/include} and links \texttt{\$(LIBXC\_DIR)/lib/libxc.a}. Because the prebuilt \texttt{libxc.a} in \texttt{LIBXC\_DIR} was compiled with Intel compilers (\texttt{icx}/\texttt{icc}) without \texttt{-fPIE}, \texttt{src/Makefile} adds \texttt{-no-pie} to \texttt{LDFLAGS} and statically links \texttt{libsvml.a}, \texttt{libimf.a}, and \texttt{libirc.a} from \texttt{ONEAPI\_LIB} so the resulting binaries have zero runtime \texttt{LD\_LIBRARY\_PATH} dependencies. If \texttt{LIBXC\_DIR} points to a GCC-compiled LibXC, \texttt{ONEAPI\_LIB} can simply be set empty. If \texttt{LIBXC\_DIR=} is empty, \texttt{src/Makefile} compiles \texttt{src/libxc\_stub.c} instead, allowing clean compilation without LibXC.
+
+    \item \textbf{C Bridge + \texttt{iso\_c\_binding} (\texttt{src/libxc\_wrap.c}, \texttt{src/xclibxc.f})}:
+    \texttt{src/xclibxc.f} uses Fortran~2003 \texttt{use, intrinsic :: iso\_c\_binding} (confirmed compatible with \texttt{gfortran -std=legacy}) to bind cleanly to four C entry points: \texttt{c\_xc\_parse}, \texttt{c\_xc\_igr}, \texttt{c\_xc\_label}, and \texttt{c\_xc\_eval} (plus \texttt{c\_xc\_eval\_pol} for SIC).
+
+    \item \textbf{Token Parsing and Canonical Integer Encoding}:
+    \texttt{read\_xc\_header} in \texttt{src/xclibxc.f} replaces the raw list-directed \texttt{read(22,*) ..., iexc, ...} in \texttt{fhipp.f:171} and \texttt{pslp.f:168}. It reads line~1 of \texttt{fort.22} as text, extracts the first five whitespace/comma-delimited tokens, and passes token~4 to \texttt{c\_xc\_parse}:
+    \begin{itemize}
+        \item Integers $1\dots 11$ (or $0 \to 8$) map to the original built-in \texttt{fhi98PP} routines unchanged.
+        \item Negative integers encode LibXC IDs injectively: a single functional ID $d_1 \in [1, 9999]$ maps to $\texttt{iexc} = -d_1$; an exchange--correlation pair $(d_1, d_2)$ maps to $\texttt{iexc} = -(10000\,d_1 + d_2)$ (valid since all LibXC~7.0.0 IDs satisfy $1 \le d \le 766 < 10000$).
+        \item String names (case-insensitive, with optional \texttt{XC\_}, \texttt{libxc:}, or \texttt{xc:} prefixes) or \texttt{+}/\texttt{,}/\texttt{/}-separated pairs (e.g.\ \texttt{GGA\_X\_RPBE+GGA\_C\_PBE} or \texttt{101+130}) are resolved via \texttt{xc\_functional\_get\_number} and encoded into the same negative integer \texttt{iexc}.
+    \end{itemize}
+    Storing this canonical integer in \texttt{fort.37} (\texttt{.aep}, widened from \texttt{i4} to \texttt{i10} when $\texttt{iexc} < 0$) ensures \texttt{pslp.x} can verify \texttt{iexc == iexcae} seamlessly even when the \texttt{.ini} file uses string names.
+
+    \item \textbf{Family Validation}:
+    \texttt{ensure\_init} inspects \texttt{info->family}, \texttt{info->kind}, and \texttt{info->flags}:
+    \begin{itemize}
+        \item Allows all \texttt{XC\_FAMILY\_LDA} (73 functionals) and \texttt{XC\_FAMILY\_GGA} (258 functionals) with \texttt{XC\_EXCHANGE}, \texttt{XC\_CORRELATION}, or \texttt{XC\_EXCHANGE\_CORRELATION}. If either component is a GGA, \texttt{xc\_get\_igr(iexc)} returns \texttt{igr = 1} so \texttt{sratom} and \texttt{psatom} compute radial density derivatives.
+        \item Rejects \texttt{XC\_FAMILY\_MGGA}, \texttt{XC\_FAMILY\_HYB\_*}, and \texttt{XC\_KINETIC} with an explicit diagnostic explaining that \texttt{fhi98PP}'s radial solver (\texttt{dftseq.f}) uses a local multiplicative potential without kinetic energy density $\tau$ or exact Hartree--Fock exchange.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Spherical GGA Potential Formulation}
+Throughout \texttt{fhi98PP}, densities are stored on the radial mesh scaled by $4\pi$:
+\begin{equation}
+\rho_{\text{fhi}}(r) = 4\pi n(r), \qquad \rho'_{\text{fhi}}(r) = 4\pi n'(r), \qquad \rho''_{\text{fhi}}(r) = 4\pi n''(r).
+\end{equation}
+In \texttt{c\_xc\_eval}, only active grid points with $n(r_i) = \rho_{\text{fhi}}(r_i)/(4\pi) > 10^{-15}$ are batched and passed to LibXC (points below $10^{-15}$ are zeroed, matching \texttt{ggarad.f} and preventing asymptotic $0/0$ instabilities). For a spherically symmetric spin-unpolarized density $n(r)$, $\sigma = |\nabla n|^2 = \big(n'(r)\big)^2$ and $\nabla^2 n = n''(r) + \frac{2}{r}n'(r)$. LibXC returns $\varepsilon_{\text{xc}}$ (\texttt{zk}), $v_\rho = \partial(n\varepsilon_{\text{xc}})/\partial n$, $v_\sigma = \partial(n\varepsilon_{\text{xc}})/\partial \sigma$, and second derivatives $v_{2,\rho\sigma}, v_{2,\sigma\sigma}$ via \texttt{xc\_gga\_exc\_vxc} and \texttt{xc\_gga\_fxc}. Applying the Euler--Lagrange derivative gives
+\begin{align}
+v_{\text{xc}}(r) &= \frac{\partial (n \varepsilon_{\text{xc}})}{\partial n} - \nabla \cdot \left( 2 \frac{\partial (n \varepsilon_{\text{xc}})}{\partial \sigma} \nabla n \right) \nonumber\\
+&= v_\rho - 2\, v_\sigma \left(n''(r) + \frac{2}{r} n'(r)\right) - 2\,\sigma\, v_{2,\rho\sigma} - 4\,\sigma\, n''(r)\, v_{2,\sigma\sigma}.
+\label{eq:gga_vxc}
+\end{align}
+(A centered logarithmic-mesh finite-difference divergence fallback is also included in \texttt{c\_xc\_eval} if a functional lacks \texttt{XC\_FLAGS\_HAVE\_FXC}, though all 258 GGA functionals in LibXC~7.0.0 provide analytical \texttt{fxc}.)
+
+%======================================================================
+\section{Energy Verification Hamiltonians and the PRB 73, 195205 SIC Extension}
+%======================================================================
+
+\subsection{Standard Hamiltonians Used in \texttt{fhi98PP}}
+\texttt{fhi98PP} evaluates and verifies energies using four radial Kohn--Sham Hamiltonians (in Hartree a.u.):
+\begin{enumerate}
+    \item \textbf{All-Electron Reference (\texttt{sratom\_n.f}, \texttt{dftseq.f}, \texttt{fhipp.f})}: Solves the Koelling--Harmon / Pauli scalar-relativistic radial equation (\texttt{mode = 1}, default \texttt{tnrl = .false.}, including mass-velocity and Darwin corrections using $\alpha_{\text{fs}}^{-1} = 137.0359896$) or the non-relativistic Schrödinger equation (\texttt{mode = 2}, \texttt{tnrl = .true.}) with $V_{\text{eff}}(r) = -Z/r + V_{\text{H}}[n](r) + V_{\text{xc}}[n](r)$. Total energy is $E_{\text{tot}} = T_s + E_{\text{H}}[n] + E_{e\text{-ion}} + E_{\text{xc}}[n]$.
+    \item \textbf{Semilocal Pseudoatom (\texttt{ncpp.f}, \texttt{psatom.f}, \texttt{pslp.f})}: Always solves the non-relativistic radial Schrödinger equation (\texttt{dftseq} mode \texttt{2}/\texttt{8}) with $l$-dependent ionic potentials $V_{\text{ion},l}^{\text{ps}}(r)$ (channels $l > l_{\max}$ take $V_{\text{ion},l_{\text{loc}}}^{\text{ps}}$), valence Hartree screening $V_{\text{H}}[n_v]$, and $V_{\text{xc}}[n_v + \tilde{n}_c]$.
+    \item \textbf{Kleinman--Bylander Separable Hamiltonian (\texttt{ppcheck.f}, \texttt{klbyiiLAPACK.f}, \texttt{derlkb.f})}: Converts the semilocal potentials into separable form around local channel $l_{\text{loc}}$:
+    \begin{equation}
+    \hat{H}_{\text{KB}}^{(l)} = -\frac{1}{2}\frac{d^2}{dr^2} + \frac{l(l+1)}{2r^2} + V_{\text{loc}}^{\text{scr}}(r) + \frac{|\chi_l\rangle\langle\chi_l|}{E_{\text{KB},l}}, \qquad \chi_l(r) = \big(V_{\text{ion},l}^{\text{ps}}(r) - V_{\text{ion},l_{\text{loc}}}^{\text{ps}}(r)\big) u_l(r),
+    \end{equation}
+    and checks bound-state eigenvalues in a 30-function Laguerre basis (\texttt{dspevx}), ghost-state criteria, and scattering logarithmic derivatives.
+    \item \textbf{Momentum-Space Kinetic Energy (\texttt{kinkon.f})}: Evaluates Fourier--Bessel transforms of occupied pseudo-wavefunctions to track kinetic energy convergence vs.\ plane-wave energy cutoff $E_{\text{cut}} = k_{\max}^2$ (Ry).
+\end{enumerate}
+
+\subsection{Perdew--Zunger SIC Hamiltonian (PRB 73, 195205)}
+Previously, \texttt{Dfhipp} contained only incomplete \texttt{tsic} placeholders (\texttt{parameter(tsic=.false.)} in \texttt{fhipp.f:100} and \texttt{if(tsic) stop 'ncpp - sic not implemented'} in \texttt{ncpp.f:99}). Following Baumeier, Kr\"uger, and Pollmann (\textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006), Eqs.\ 5--13), the SIC extension works in two stages:
+
+\subsubsection{Self-Consistent SIC Pseudoatom (\texttt{src/sic.f}: \texttt{psatom\_sic})}
+Starting from standard ionic pseudopotentials $V_l^{\text{ps}}(r)$, the Perdew--Zunger SIC energy functional is
+\begin{equation}
+E^{\text{SIC}} = E^{\text{DFT}}[n_v] - \sum_{\alpha}^{\text{occ}} f_\alpha \left( E_{\text{H}}[n_\alpha] + E_{\text{xc}}^{\text{pol}}[n_\alpha, 0] \right),
+\label{eq:sic_etot}
+\end{equation}
+where each occupied single-electron orbital density $n_\alpha(r) = \big(u_\alpha(r)/r\big)^2/(4\pi)$ is normalized to $\int n_\alpha(\mathbf{r})\,d^3r = 1$. Minimization yields orbital-dependent radial Kohn--Sham equations:
+\begin{equation}
+\left[-\frac{1}{2}\frac{d^2}{dr^2} + \frac{l_\alpha(l_\alpha+1)}{2r^2} + V_{\alpha,\text{eff}}^{\text{SIC}}([n_v],[n_\alpha],r)\right] u_\alpha^{\text{SIC}}(r) = \varepsilon_\alpha^{\text{ps,SIC}} u_\alpha^{\text{SIC}}(r),
+\end{equation}
+with effective potential
+\begin{align}
+V_{\alpha,\text{eff}}^{\text{SIC}}([n_v],[n_\alpha],r) &= V_{l_\alpha}^{\text{ps}}(r) + V_{\text{H}}[n_v](r) + V_{\text{xc}}[n_v + \tilde{n}_c](r) + V_\alpha^{\text{SIC}}([n_\alpha], r), \\
+V_\alpha^{\text{SIC}}([n_\alpha], r) &= -V_{\text{H}}[n_\alpha](r) - V_{\text{xc}}^\uparrow[n_\alpha, 0](r).
+\label{eq:sic_veff}
+\end{align}
+Here $V_{\text{xc}}^\uparrow[n_\alpha, 0]$ is evaluated in the fully spin-polarized limit ($\zeta = 1$, $n_\uparrow = n_\alpha, n_\downarrow = 0$) by \texttt{vexcor\_pol} (\texttt{src/vexcor.f}) and \texttt{c\_xc\_eval\_pol} (\texttt{src/libxc\_wrap.c}). The kinetic energy entering Eq.~\eqref{eq:sic_etot} removes the orbital SIC expectation value from the eigenvalue sum:
+\begin{equation}
+T_s^{\text{SIC}} = \sum_\alpha f_\alpha \varepsilon_\alpha^{\text{ps,SIC}} - \sum_\alpha f_\alpha \langle u_\alpha | V_{l_\alpha}^{\text{ps}} + V_{\text{scr}} + V_\alpha^{\text{SIC}} | u_\alpha \rangle.
+\end{equation}
+\texttt{psatom\_sic} converges both global Anderson mixing on $V_{\text{scr}}$ and orbital linear mixing on $V_\alpha^{\text{SIC}}$ to $\max|\Delta V_\alpha^{\text{SIC}}| \le 10^{-7}\text{ Ha}$ and relative eigenvalue convergence $\le 10^{-11}$.
+
+\subsubsection{Transferable SIC Pseudopotentials (\texttt{src/sic.f}: \texttt{ncpp\_sic})}
+Because $V_\alpha^{\text{SIC}}(r) \to -1/r\text{ Ha}$ ($-2/r\text{ Ry}$) asymptotically, directly transferring atomic $V_\alpha^{\text{SIC}}$ to a solid would create long-range site overlap and artificially shift delocalized conduction states. Following Eqs.~(9)--(12) of PRB~73, 195205, \texttt{ncpp\_sic} shifts all correction potentials by a constant $V_{\text{shift}}$ and cuts off the $-1/r$ tail smoothly:
+\begin{equation}
+\Delta V_l^{\text{SIC}}(r) = \big(V_l^{\text{SIC}}(r) + V_{\text{shift}}\big)\,\exp\!\left[-\left(\frac{r}{r_l}\right)^7\right], \qquad V_l^{\text{ps,SIC}}(r) = V_l^{\text{ps}}(r) + \Delta V_l^{\text{SIC}}(r).
+\label{eq:sic_pp}
+\end{equation}
+\begin{itemize}
+    \item \textbf{Shift $V_{\text{shift}}$}: Specified explicitly in eV (e.g., $3.2\text{ eV}$ for both C and Si in SiC, referred to the highest Si~$3p$ state), set to $0.0$ for isolated-atom SIC, or set to \texttt{auto} ($V_{\text{shift}} = \varepsilon_{\text{highest}}^{\text{ps,LDA}} - \varepsilon_{\text{highest}}^{\text{ps,SIC}}$ for the current atom).
+    \item \textbf{Cutoff radius $r_l$}: Either specified explicitly per channel (in Bohr) or determined automatically via a two-pass coupled bisection in $[1.0, 20.0]\text{ Bohr}$ so that the standard (non-SIC) pseudoatom with $V_l^{\text{ps,SIC}}(r)$ reproduces $\varepsilon_l^{\text{ps,SIC}} + V_{\text{shift}}$ within $10^{-2}\text{ Ry}$ ($0.005\text{ Ha}$). When $V_{\text{shift}}$ cancels an orbital's shift (such that $|\varepsilon_l^{\text{ps,SIC}} + V_{\text{shift}} - \varepsilon_l^{\text{ps,LDA}}| \le 2\times 0.005\text{ Ha}$, as occurs for Si~$3p$ under \texttt{auto} shift), bisection falls back to the unshifted potential criterion to prevent trivial collapse to $r_l \to 0$.
+    \item \textbf{NLCC safety}: In \texttt{src/ncpp.f:309--345}, the pure NLCC model core density (\texttt{dc\_mod}, zero when \texttt{rnlc = 0}) is separated before \texttt{ncpp.f} combines \texttt{dc} and \texttt{rho}, ensuring \texttt{ncpp\_sic} never double-counts the valence density.
+\end{itemize}
+The resulting $V_l^{\text{ps,SIC}}(r)$ and its updated valence pseudo-wavefunctions replace \texttt{vps} and \texttt{ups} prior to \texttt{outpot} (\texttt{fort.40}--\texttt{44}), so downstream DFT codes (including \texttt{pslp.x} with \texttt{tsic = .f.}) can use them with zero extra runtime cost.
+
+%======================================================================
+\section{User Guide: Building, Configuring, and Running}
+%======================================================================
+
+\subsection{Building the Package}
+\begin{lstlisting}[language=bash]
+# 1. Build libFREE.a (only needed once, or automatically triggered by src/Makefile)
+cd /home/cody/workspace_oc1/pp_code/Dfhipp/lib
+make -f make.libFREE
+
+# 2. Build fhipp.x and pslp.x with LibXC 7.0.0 enabled (default in src/Makefile)
+cd /home/cody/workspace_oc1/pp_code/Dfhipp/src
+make clean && make all
+
+# Optional: Build without LibXC (uses src/libxc_stub.c)
+make clean && make all LIBXC_DIR=
+\end{lstlisting}
+To point to a different LibXC installation, edit \texttt{LIBXC\_DIR} (and \texttt{ONEAPI\_LIB}, set empty for GCC-built LibXC) at the top of \texttt{src/Makefile}.
+
+\subsection{Specifying Arbitrary XC Functionals in \texttt{.ini} Files}
+In line~1 of any \texttt{.ini} file (\texttt{z nc nv iexc rnlc}), the fourth field accepts:
+\begin{itemize}
+    \item \textbf{Built-in FHI98PP IDs}: \texttt{1}--\texttt{11} (e.g., \texttt{3} = CA Perdew--Zunger, \texttt{6} = PBE, \texttt{8} = CA Perdew--Wang 1991).
+    \item \textbf{Single LibXC functional (name or ID)}: e.g., \texttt{LDA\_XC\_TETER93}, \texttt{GGA\_XC\_HCTH\_93}, \texttt{XC\_GGA\_XC\_B97\_D}, \texttt{20}, \texttt{libxc:161}, or \texttt{-161}.
+    \item \textbf{Custom Exchange + Correlation pair}: Joined with \texttt{+}, \texttt{,}, or \texttt{/}, e.g.:
+\begin{lstlisting}
+  6.00  1  2  GGA_X_RPBE+GGA_C_PBE       0.00 : z nc nv iexc rnlc
+  6.00  1  2  GGA_X_PBE_SOL+GGA_C_PBE_SOL 0.00 : z nc nv iexc rnlc
+  6.00  1  2  101+130                     0.00 : z nc nv iexc rnlc
+\end{lstlisting}
+\end{itemize}
+
+\subsection{Running \texttt{fhipp.x} (Standard, LibXC, and SIC Generation)}
+Create a clean working directory, prepare \texttt{fort.20} and \texttt{fort.22}, execute \texttt{fhipp.x}, and assemble the \texttt{.cpi} file:
+\begin{lstlisting}[language=bash]
+mkdir -p run_c_sic && cd run_c_sic
+
+# fort.20 line 1: tdopsp tnrl [tsic]
+# fort.20 line 2 (optional, when tsic=.t.): vshift_eV_or_auto [rcut_s rcut_p rcut_d rcut_f]
+printf ".t. .f. .t. : TDOPSP TNRL TSIC\n3.2\n" > fort.20
+
+# fort.22: .ini file (built-in iexc=3 or any LibXC functional)
+cat << 'EOF' > fort.22
+  6.00  1  2  3  0.00 : z nc nv iexc rnlc
+     1  0  2.00
+     2  0  2.00
+     2  1  2.00
+  2  h
+  0  0.00  0.00  h
+EOF
+
+/home/cody/workspace_oc1/pp_code/Dfhipp/src/fhipp.x
+
+# Assemble standard .cpi file from fort.40..44 (plus fort.27 if NLCC was used)
+{
+  echo "$(head -n 1 fort.40 | awk '{print $NF}')   $(ls fort.4[0-4] | wc -l)"
+  for _ in $(seq 1 10); do echo "  0.0000    .00e+00   .00e+00"; done
+  for f in fort.4[0-4]; do
+    head -n 1 "$f" | awk '{print $2, " ", $3}'
+    tail -n +2 "$f"
+  done
+  if [ -f fort.27 ]; then cat fort.27; fi
+} > c_sic.cpi
+cp fort.23 c_sic.dat
+cp fort.37 c_sic.aep
+\end{lstlisting}
+To use standard DFT (without SIC), omit the third logical on \texttt{fort.20} line~1 (or set it to \texttt{.f.}).
+
+\subsection{Running \texttt{pslp.x} (Standard and SIC Verification)}
+\texttt{pslp.x} supports two verification modes via the optional 5th logical on line~2 of \texttt{fort.21}:
+\begin{enumerate}
+    \item \textbf{Verify an already-SIC-modified \texttt{.cpi} (e.g.\ \texttt{c\_sic.cpi}) in standard DFT} (\texttt{TSIC = .f.}, default):
+\begin{lstlisting}[language=bash]
+rm -f fort.*
+echo "2 0 2 2 0.0 : LLOC LBEG LEND LMAX RLD" > fort.21
+echo ".t. .t. .t. .f. : TLGD TKB TIWF TNRL" >> fort.21
+# fort.22 = .ini file; fort.31 = lines 12+ of .cpi; fort.37 = .aep
+tail -n +12 c_sic.cpi > fort.31
+cp c_sic.aep fort.37
+/home/cody/workspace_oc1/pp_code/Dfhipp/src/pslp.x > c_sic.test
+\end{lstlisting}
+    \item \textbf{Evaluate the self-consistent PRB 73, 195205 SIC pseudoatom Hamiltonian directly on a standard \texttt{.cpi}} (\texttt{TSIC = .t.}):
+\begin{lstlisting}[language=bash]
+echo "2 0 2 2 0.0 : LLOC LBEG LEND LMAX RLD" > fort.21
+echo ".t. .t. .t. .f. .t. : TLGD TKB TIWF TNRL TSIC" >> fort.21
+\end{lstlisting}
+    This runs \texttt{psatom\_sic} and prints the SIC orbital eigenvalues, kinetic energy, and total SIC energy $E^{\text{SIC}}$ along with standard KB and momentum-space tests.
+\end{enumerate}
+
+%======================================================================
+\section{Verification Suite and Observed Benchmark Results}
+%======================================================================
+
+All verification checks below were executed against the compiled \texttt{fhipp.x} and \texttt{pslp.x} binaries after the final code changes.
+
+\subsection{Built-In Regression Check}
+Running \texttt{sample/al:h.ini} (\texttt{iexc = 8}, \texttt{TSIC = .f.}) produces \texttt{fort.23} matching \texttt{sample/al:h.dat} character-for-character (all-electron $E_{\text{tot}} = -241.76605\text{ Ha}$, pseudoatom $E_{\text{tot}} = -1.94596\text{ Ha}$).
+
+\subsection{LibXC vs.\ Built-In Equivalence and Novel Functionals}
+Table~\ref{tab:libxc_verify} summarizes the LibXC verification results on C (\texttt{06-C:tm.ini}), H (\texttt{01-H:tm.ini}), and Na (\texttt{Dplay/Na/1/na-nlcv.ini}).
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of LibXC functionals in \texttt{fhipp.x} and \texttt{pslp.x} (\texttt{TSIC = .f.}).}
+\label{tab:libxc_verify}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+System & XC Specification & Encoded \texttt{iexc} & AE $E_{\text{tot}}$ (Ha) & PS $E_{\text{tot}}$ (Ha) & Comparison \\
+\midrule
+C (\texttt{TM}) & \texttt{6} (built-in PBE) & \texttt{6} & $-37.46825$ & $-5.35785$ & Reference \\
+C (\texttt{TM}) & \texttt{GGA\_X\_PBE+GGA\_C\_PBE} & \texttt{-1010130} & $-37.46825$ & $-5.35785$ & Bit-for-bit match \\
+C (\texttt{TM}) & \texttt{9} (built-in BLYP) & \texttt{9} & $-37.76898$ & $-5.36765$ & Reference \\
+C (\texttt{TM}) & \texttt{GGA\_X\_B88+GGA\_C\_LYP} & \texttt{-1060131} & $-37.76898$ & $-5.36765$ & Bit-for-bit match \\
+C (\texttt{TM}) & \texttt{8} (built-in LDA PW91) & \texttt{8} & $-37.44060$ & $-5.34761$ & Reference \\
+C (\texttt{TM}) & \texttt{LDA\_X+LDA\_C\_PW} & \texttt{-10012} & $-37.44060$ & $-5.34761$ & $\Delta \varepsilon \approx 3\times 10^{-6}\text{ eV}$ \\
+C (\texttt{TM}) & \texttt{GGA\_X\_RPBE+GGA\_C\_PBE} & \texttt{-1170130} & $-37.82805$ & $-5.36881$ & \texttt{pslp.x}: $-5.36882$, no ghost \\
+C (\texttt{TM}) & \texttt{GGA\_X\_PBE\_SOL+GGA\_C\_PBE\_SOL} & \texttt{-1160133} & $-37.59335$ & $-5.34118$ & \texttt{pslp.x}: $-5.34119$, no ghost \\
+C (\texttt{TM}) & \texttt{GGA\_XC\_HCTH\_93} & \texttt{-161} & $-37.80403$ & $-5.37816$ & \texttt{pslp.x}: $-5.37817$, no ghost \\
+H (\texttt{TM}) & \texttt{LDA\_XC\_TETER93} & \texttt{-20} & $-0.44554$ & $-0.44515$ & \texttt{pslp.x}: $-0.44516$, no ghost \\
+H (\texttt{TM}) & \texttt{101+130} & \texttt{-1010130} & $-0.45893$ & $-0.45837$ & \texttt{pslp.x}: $-0.45837$, no ghost \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Error-handling checks confirmed clean termination with explicit messages for \texttt{MGGA\_X\_SCAN+MGGA\_C\_SCAN} (unsupported \texttt{MGGA} family), \texttt{HYB\_GGA\_XC\_B3LYP} (unsupported \texttt{HYB\_GGA} family), and \texttt{GGA\_X\_NONEXISTENT} (unknown functional). Building with \texttt{LIBXC\_DIR=} also succeeded cleanly via \texttt{src/libxc\_stub.c}.
+
+\subsection{SIC Pseudoatom and Pseudopotential Verification}
+Table~\ref{tab:sic_verify} summarizes the verified SIC runs across LDA (\texttt{iexc = 3}), LibXC GGA (\texttt{GGA\_X\_PBE+GGA\_C\_PBE}), and NLCC.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of SIC pseudoatom energies, shifts, and cutoff radii.}
+\label{tab:sic_verify}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Run & Mode & $\varepsilon^{\text{LDA}}$ (eV) & $\varepsilon^{\text{SIC}}$ (eV) & $V_{\text{shift}}$ (eV) & $r_{\text{cut,SIC}}$ (Bohr) & \texttt{pslp.x} check \\
+\midrule
+C (\texttt{Ham}, \texttt{iexc=3}) & \texttt{fhipp.x} SIC & $-13.645, -5.421$ & $-19.239, -10.582$ & $3.200$ & $4.12, 4.72$ & $-15.888, -7.246\text{ eV}$, no ghost \\
+Si (\texttt{Ham}, \texttt{iexc=3}) & \texttt{fhipp.x} SIC & $-10.885, -4.169$ & $-14.959, -7.339$ & $3.169$ (\texttt{auto}) & $3.83, 7.84$ & $-11.653, -4.139\text{ eV}$, no ghost \\
+C (\texttt{TM}, PBE LibXC) & \texttt{pslp.x} \texttt{TSIC} & $-13.597, -5.424$ & $-19.256, -10.207$ & --- & --- & $E_{\text{tot}}^{\text{SIC}}=-5.36067\text{ Ha}$, no ghost \\
+Na (\texttt{NLCC}, PBE LibXC) & \texttt{fhipp.x} SIC & $-2.744$ & $-4.738$ & $0.000$ & $9.25$ & $E_{\text{tot}}^{\text{SIC}}=-5.29036\text{ Ha}$, core $6.694$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\appendix
+\section{Summary of Modified and Created Files}
+%======================================================================
+
+\begin{longtable}{@{}p{0.28\textwidth}p{0.14\textwidth}p{0.52\textwidth}@{}}
+\toprule
+File & Status & Summary of Changes \\
+\midrule
+\endhead
+\texttt{lib/make.libFREE} & Modified & Switched \texttt{FC} from \texttt{g77} to \texttt{gfortran} with \texttt{-O2 -std=legacy}. \\
+\texttt{src/Makefile} & Modified & Switched to \texttt{gfortran}; added \texttt{LIBXC\_DIR} and \texttt{ONEAPI\_LIB} configuration, \texttt{.c} compilation rule, \texttt{-no-pie} linking, \texttt{sic.o}, \texttt{xclibxc.o}, \texttt{libxc\_wrap.o}/\texttt{stub.o}, and moved \texttt{psatom.o} into \texttt{OBJ\_SHARED}. \\
+\texttt{src/outwfct.f} & Modified & Fixed \texttt{outcore} format \texttt{700} from \texttt{i4,...} to \texttt{e20.14,3(1x,e20.14)}. \\
+\texttt{src/libxc\_wrap.c} & Created & C bridge to LibXC~7.0.0: token parser, family validation, \texttt{c\_xc\_eval} (unpolarized LDA/GGA with analytical \texttt{fxc} Euler--Lagrange potential + FD fallback), and \texttt{c\_xc\_eval\_pol} (spin-polarized for SIC). \\
+\texttt{src/libxc\_stub.c} & Created & Stub implementation used when \texttt{LIBXC\_DIR=} is empty. \\
+\texttt{src/xclibxc.f} & Created & Fortran \texttt{iso\_c\_binding} interface and \texttt{read\_xc\_header} parser for \texttt{fort.22}. \\
+\texttt{src/vexcor.f} & Modified & Added \texttt{iexc < 0} LibXC dispatch in \texttt{vexcor} and added spin-polarized \texttt{vexcor\_pol} for SIC. \\
+\texttt{src/labelmap.f} & Modified & Added \texttt{xc\_get\_label} lookup for LibXC \texttt{ixc < 0}. \\
+\texttt{src/fhipp.f} & Modified & Integrated \texttt{read\_xc\_header}, \texttt{xc\_get\_igr}, widened \texttt{fort.37}/\texttt{@} output formats for \texttt{iexc < 0}, and wired \texttt{tsic}/\texttt{sicopt} reading on \texttt{fort.20}. \\
+\texttt{src/ncpp.f} & Modified & Preserved clean NLCC model core density \texttt{dc\_mod} and called \texttt{ncpp\_sic} when \texttt{tsic} is enabled. \\
+\texttt{src/pslp.f} & Modified & Integrated \texttt{read\_xc\_header}, \texttt{xc\_get\_igr}, optional \texttt{tsic} flag on \texttt{fort.21}, and \texttt{psatom\_sic} energy/eigenvalue reporting. \\
+\texttt{src/sic.f} & Created & Implemented \texttt{psatom\_sic} and \texttt{ncpp\_sic} following Baumeier, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006). \\
+\bottomrule
+\end{longtable}
+
+\end{document}

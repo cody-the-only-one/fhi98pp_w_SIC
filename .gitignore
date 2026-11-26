@@ -1,0 +1,7 @@
+# web wrapper: transient run outputs and python cache
+webapp/runs/
+__pycache__/
+*.pyc
+
+# local shell/session history (not part of the package)
+.hist
