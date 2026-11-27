@@ -152,6 +152,24 @@
     on a standard (unmodified) .cpi.</p></details></div>
 </div>
 
+<div class="panel">
+  <h3>6 &middot; MCSCF all-electron verification</h3>
+  <label class="rowline" style="margin-top:0"><input type="checkbox" id="f_mcscf">
+    run <code>mcscf.x</code> on the same atomic configuration (adds a few seconds)</label>
+  <div class="why"><details><summary>&#9432; What this checks</summary>
+    <p><b>mcscf.x</b> solves the same neutral atom with an independent, fully
+    all-electron <b>correlated wavefunction</b> method: Hartree–Fock followed by
+    orbital-optimized multi-configuration CI (quintic B-spline radial basis,
+    Hund's-rule LS term, full active-space determinants). It reports the
+    ROHF and MCSCF total energies, the correlation energy, Extended-Koopmans
+    (EKT) eigenvalues, and <b>&Delta;MCSCF</b> orbital removal energies for the
+    valence subshells — an independent benchmark to compare against the
+    single-particle DFT eigenvalues (Kohn–Sham eigenvalues are Lagrange
+    multipliers, not removal energies; the exact removal energy is the
+    &Delta;SCF / &Delta;MCSCF value). Note: non-relativistic, while fhipp.x is
+    scalar-relativistic by default, so core levels differ slightly.</p></details></div>
+</div>
+
 <div class="rowline">
   <button class="primary" id="btn_run">Generate &amp; check pseudopotential</button>
   <button class="ghost" id="btn_preview">Preview input files</button>

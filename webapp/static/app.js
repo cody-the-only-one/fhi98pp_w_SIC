@@ -248,6 +248,7 @@ function collect() {
       tlgd: $("#f_tlgd").checked, tkb: $("#f_tkb").checked, tiwf: $("#f_tiwf").checked,
       tnrl: $("#f_tnrl").checked, tsic: $("#f_tsic").checked,
     },
+    mcscf: { enabled: $("#f_mcscf").checked },
   };
 }
 
@@ -414,9 +415,67 @@ function drawSummary(el, res) {
       </div>
       <div class="chartwrap" id="ch_levels"></div>`;
   }
+  if (res.mcscf && res.mcscf.status === "ok" && res.mcscf.states.length) {
+    const mc = res.mcscf;
+    const e4 = v => v == null ? "—" : v.toFixed(6);
+    html += `<h4 style="margin:12px 0 4px">MCSCF all-electron verification (non-relativistic)</h4>
+      <p class="muted" style="margin:0 0 6px">Independent correlated-wavefunction benchmark
+      (Hartree–Fock + orbital-optimized CI, <code>mcscf.x</code>). Kohn–Sham eigenvalues are
+      Lagrange multipliers, not removal energies — compare them with the Extended-Koopmans (EKT)
+      and &Delta;MCSCF columns below. fhipp.x is scalar-relativistic, mcscf.x is not, so
+      levels differ slightly even for HF-vs-DFT.</p>`;
+    html += `<table class="mini"><tr><th>target LS term</th><th>determinants</th>
+      <th>macro iterations</th><th>E<sub>ROHF</sub> (Ha)</th><th>E<sub>MCSCF</sub> (Ha)</th>
+      <th>E<sub>corr</sub> (Ha)</th></tr>
+      <tr><td>${esc(mc.term || "—")}</td><td>${mc.ndet ?? "—"}</td><td>${mc.iterations ?? "—"}</td>
+      <td>${e4(mc.e_hf_Ha)}</td><td>${e4(mc.e_mcscf_Ha)}</td><td>${e4(mc.e_corr_Ha)}</td></tr></table>`;
+    html += `<table class="mini" style="margin-top:6px"><tr><th>state</th><th>occ</th>
+      <th>nat. occ</th><th>ε<sub>HF</sub> (eV)</th><th>ε<sub>EKT</sub> (eV)</th>
+      <th>Δ<sub>MCSCF</sub> (eV)</th></tr>`;
+    for (const s of mc.states)
+      html += `<tr><td>${esc(s.state)}</td><td>${fmt(s.occ, 3)}</td><td>${fmt(s.nat_occ, 5)}</td>
+        <td>${fmt(s.e_hf_eV, 6)}</td><td>${fmt(s.e_ekt_eV, 6)}</td>
+        <td>${s.e_delta_eV == null ? "—" : fmt(s.e_delta_eV, 6)}</td></tr>`;
+    html += `</table>`;
+    html += `<h4 style="margin:10px 0 4px">Valence levels — DFT vs MCSCF comparison</h4>
+      <div class="chartwrap" id="ch_mcscf"></div>`;
+  } else if (res.mcscf && res.mcscf.status === "error") {
+    html += `<h4 style="margin:12px 0 4px">MCSCF verification</h4>
+      <div class="errbox">mcscf.x: ${esc(res.mcscf.error || "failed")}</div>`;
+  }
   if (res.cpi_error) html += `<div class="errbox">.cpi assembly: ${esc(res.cpi_error)}</div>`;
   el.insertAdjacentHTML("beforeend", html);
   if (fl) wireLevels(el, res, fl);
+  drawMcscfLevels(el, res);
+}
+
+function drawMcscfLevels(el, res) {
+  const mc = res.mcscf;
+  const box = el.querySelector("#ch_mcscf");
+  if (!mc || mc.status !== "ok" || !box) return;
+  const fl = res.fhipp && res.fhipp.log;
+  const nv = +((res.config || {}).nv || 0);
+  const lbl = s => `${s.n}${"spdf"[s.l]}`;
+  const aeVal = (fl && fl.states && nv) ? fl.states.slice(Math.max(0, fl.states.length - nv)) : [];
+  const val = mc.states.filter(s => s.e_delta_eV != null);
+  const cols = [];
+  if (aeVal.length)
+    cols.push({ name: "DFT (AE)", color: "#546e7a", levels: aeVal.map(s => ({ label: lbl(s), eV: s.eV })) });
+  cols.push({ name: "HF ε", color: "#7b5ea7", levels: val.map(s => ({ label: s.state, eV: s.e_hf_eV })) });
+  cols.push({ name: "EKT ε", color: "#0b6e99", levels: val.map(s => ({ label: s.state, eV: s.e_ekt_eV })) });
+  cols.push({ name: "ΔMCSCF", color: "#d1611d", levels: val.map(s => ({ label: s.state, eV: s.e_delta_eV })) });
+  let pairs = null;
+  if (aeVal.length) {
+    pairs = [];
+    aeVal.forEach((s, i) => {
+      const j = val.findIndex(v => v.state === lbl(s));
+      if (j >= 0) pairs.push([i, j]);
+    });
+    if (!pairs.length) pairs = null;
+  }
+  new FLevels(box, {
+    title: "Valence ionization levels: DFT eigenvalues vs HF, EKT, and ΔMCSCF removal energies — eV",
+    log: false, columns: cols, pairs });
 }
 
 function wireLevels(el, res, fl) {

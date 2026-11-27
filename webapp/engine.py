@@ -29,6 +29,7 @@ ROOT = WEBAPP_DIR.parent                      # the Dfhipp package directory
 SRC_DIR = ROOT / "src"
 FHIPP = SRC_DIR / "fhipp.x"
 PSLP = SRC_DIR / "pslp.x"
+MCSCF = SRC_DIR / "mcscf.x"
 ELEMENTS_DIR = ROOT / "bin" / "Elements"
 RUNS_DIR = WEBAPP_DIR / "runs"
 
@@ -416,6 +417,35 @@ def parse_sic_block(text: str) -> dict | None:
     return d
 
 
+MCSCF_STATE_RE = re.compile(
+    r"^\s{3}(\d{1,2})([spdfg])\s+([\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(---|-?[\d.]+)\s*$",
+    re.M)
+
+
+def parse_mcscf(text: str) -> dict:
+    """mcscf.x verification block (stdout): term/HF/MCSCF/corr energies +
+    per-shell HF, EKT and Delta_MCSCF levels."""
+    d = {"term": None, "ml": None, "ndet": None, "e_hf_Ha": None,
+         "e_mcscf_Ha": None, "e_corr_Ha": None, "iterations": None, "states": []}
+    m = re.search(r"target LS term\s+(\S+)\s+ML =\s*(-?\d+)\s+ndet =\s*(\d+)", text)
+    if m:
+        d["term"], d["ml"], d["ndet"] = m.group(1), int(m.group(2)), int(m.group(3))
+    d["e_hf_Ha"] = grab(text, "HF total energy (Ha)")
+    d["e_mcscf_Ha"] = grab(text, "MCSCF total energy (Ha)")
+    d["e_corr_Ha"] = grab(text, "correlation energy (Ha)")
+    m = re.search(r"MCSCF macro iterations\s+(\d+)", text)
+    if m:
+        d["iterations"] = int(m.group(1))
+    for m in MCSCF_STATE_RE.finditer(text):
+        d["states"].append({
+            "state": m.group(1) + m.group(2), "n": int(m.group(1)),
+            "l": "spdfg".index(m.group(2)),
+            "occ": _f(m.group(3)), "nat_occ": _f(m.group(4)),
+            "e_hf_eV": _f(m.group(5)), "e_ekt_eV": _f(m.group(6)),
+            "e_delta_eV": None if m.group(7) == "---" else _f(m.group(7))})
+    return d
+
+
 # ----------------------------------------------------------------------------
 # Radial data-file readers (for plots)
 # ----------------------------------------------------------------------------
@@ -555,7 +585,7 @@ def execute(cfg: dict, run_id: str) -> dict:
 
     results = {"run_id": run_id, "name": name, "created": time.strftime("%Y-%m-%d %H:%M:%S"),
                "config": cfg, "status": "running", "files": [], "plots": {},
-               "fhipp": None, "pslp": None}
+               "fhipp": None, "pslp": None, "mcscf": None}
 
     def register(fname, desc):
         results["files"].append({"name": fname, "desc": desc})
@@ -671,6 +701,30 @@ def execute(cfg: dict, run_id: str) -> dict:
     uns = read_unscreening(arc / f"{name}.fort.28")
     if uns:
         plots["unscreening"] = uns
+
+    # ---- run mcscf.x (independent all-electron correlated verification) ----
+    if (cfg.get("mcscf") or {}).get("enabled"):
+        try:
+            mrc, mout, merr = _run(MCSCF, work)
+        except subprocess.TimeoutExpired:
+            results["mcscf"] = {"status": "error", "error": "mcscf.x timed out"}
+        except FileNotFoundError as e:
+            results["mcscf"] = {"status": "error", "error": str(e)}
+        else:
+            mtxt = mout or ""
+            (run_dir / "mcscf_stdout.txt").write_text(
+                mtxt + ("\n" + merr if merr else ""))
+            register("mcscf_stdout.txt", "mcscf.x all-electron MCSCF verification log")
+            mcomb = mtxt + "\n" + (merr or "")
+            mstop = re.search(r"(?m)^(?:STOP .*|.*Fortran runtime error.*)$", mcomb)
+            if mrc != 0 or mstop or "MCSCF verification failed" in mtxt:
+                results["mcscf"] = {
+                    "status": "error",
+                    "error": (mstop.group(0).strip() if mstop else
+                              "mcscf.x reported a verification failure"),
+                    "raw": mtxt[:40000]}
+            else:
+                results["mcscf"] = dict(parse_mcscf(mtxt), status="ok", raw=mtxt[:40000])
 
     # ---- run pslp.x --------------------------------------------------------
     chk = cfg.get("pslp") or {}

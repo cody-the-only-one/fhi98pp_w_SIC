@@ -16,11 +16,15 @@ package. It provides a browser UI to:
    radii, NLCC, scalar-relativistic vs non-relativistic),
 4. optionally enable the **self-interaction correction** (Baumeier, Krüger &
    Pollmann, PRB **73**, 195205) with `auto`/explicit `V_shift` and cutoff radii,
-5. run `src/fhipp.x` (generation) and `src/pslp.x` (transferability check),
+5. run `src/fhipp.x` (generation) and `src/pslp.x` (transferability check), and
+   optionally the independent all-electron **MCSCF verification** `src/mcscf.x`
+   (Hartree–Fock + orbital-optimized CI with EKT and ΔMCSCF removal energies),
 6. explore the results: ionic/screened pseudopotentials, pseudo vs all-electron
    wavefunctions, densities, logarithmic derivatives, Kleinman–Bylander ghost
-   analysis, plane-wave cutoff energies, SIC energies — all as interactive
-   graphs with explanations, plus downloadable `.cpi` / `.ini` / logs.
+   analysis, plane-wave cutoff energies, SIC energies, atomic energy-level
+   diagrams, and the MCSCF comparison of DFT vs HF / EKT / ΔMCSCF valence
+   levels — all as interactive graphs with explanations, plus downloadable
+   `.cpi` / `.ini` / logs.
 
 **No Fortran source is modified.** The wrapper only writes the Fortran logical
 unit files (`fort.20`, `fort.21`, `fort.22`, `fort.31`, …) into an isolated
@@ -29,8 +33,9 @@ original `work/psgen` script, and parses the output files.
 
 ## Requirements
 
-* The compiled binaries `src/fhipp.x` and `src/pslp.x` (see the package
-  README / `fhi98pp_libxc_sic.pdf` for the LibXC-enabled build).
+* The compiled binaries `src/fhipp.x`, `src/pslp.x` and (for the MCSCF
+  verification) `src/mcscf.x` (see the package README / `fhi98pp_libxc_sic.pdf`
+  for the LibXC-enabled build; all three are produced by `make all`).
 * Python 3 with Flask (`python3 -m pip install flask`) — matplotlib not needed;
   all charts are rendered client-side with a dependency-free SVG library.
 

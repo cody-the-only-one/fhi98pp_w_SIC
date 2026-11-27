@@ -1,4 +1,4 @@
-# FHI98PP with LibXC & Self-Interaction Correction (plus a web workshop)
+# FHI98PP with LibXC, Self-Interaction Correction & MCSCF verification (plus a web workshop)
 
 Generalized norm-conserving pseudopotential generator and transferability
 checker — the Fritz-Haber-Institut **fhi98PP** package (M. Fuchs &
@@ -9,11 +9,12 @@ M. Scheffler, 1998) modernized and extended:
 | gfortran port | `lib/make.libFREE`, `src/Makefile` | g77 → GNU Fortran 13 (`-std=legacy -fd-lines-as-comments`); fixed a runtime format bug in `src/outwfct.f` |
 | **LibXC 7.0.0** exchange-correlation | `src/xclibxc.f`, `src/libxc_wrap.c` | any LibXC LDA/GGA functional or X+C pair in the `.ini` xc field |
 | **Self-interaction correction (SIC)** | `src/sic.f` | Perdew–Zunger SIC pseudoatom + transferable SIC pseudopotentials, following Baumeier, Krüger & Pollmann, *Phys. Rev. B* **73**, 195205 (2006) |
+| **MCSCF verification** | `src/mcscf.c`, `src/mcscf_bridge.f`, `src/mcscf_main.f` | independent all-electron correlated-wavefunction benchmark: ROHF + orbital-optimized CI (quintic B-spline basis), EKT eigenvalues and ΔMCSCF removal energies; standalone `mcscf.x` or `TMCSCF=.t.` in `fhipp.x` |
 | **Web workshop UI** | `webapp/` | browser interface: configure → generate → check → interactive plots with explanations (pure Python wrapper; no Fortran modified) |
 
 **Full technical documentation:** [`fhi98pp_libxc_sic.pdf`](fhi98pp_libxc_sic.pdf)
 (source: `fhi98pp_libxc_sic.tex`) — port details, LibXC bridge design, SIC
-implementation, verification benchmarks.
+implementation, MCSCF formulation, verification benchmarks.
 The unmodified 1998 package README is kept as [`README_OLD`](README_OLD).
 
 ---
@@ -29,7 +30,7 @@ pseudoatom, unphysical ghost states [4] of the fully separable
 Kleinman–Bylander representation [5], logarithmic derivatives, and
 plane-wave kinetic-energy cutoffs.
 
-Two standalone Fortran programs do the work; the web app wraps them:
+Three standalone programs do the work; the web app wraps them:
 
 - **`src/fhipp.x`** — solves the spherical all-electron Kohn–Sham atom on a
   logarithmic radial grid (scalar-relativistic by default), builds the
@@ -41,6 +42,13 @@ Two standalone Fortran programs do the work; the web app wraps them:
   ghost-state analysis, logarithmic derivatives, and momentum-space cutoff
   analysis. `TSIC=.t.` additionally evaluates the self-consistent SIC
   pseudoatom energies.
+- **`src/mcscf.x`** — independent all-electron MCSCF verification of the same
+  neutral atom (non-relativistic): Hartree–Fock followed by orbital-optimized
+  multi-configuration CI in a quintic B-spline radial basis; reports ROHF and
+  MCSCF total energies, correlation energy, Extended-Koopmans eigenvalues, and
+  ΔMCSCF valence removal energies. Reads the same `.ini` file (argument or
+  `fort.22`); `TMCSCF=.t.` (4th logical on `fort.20` line 1) runs the same
+  check inside `fhipp.x` after the all-electron atom.
 
 ## Building
 
@@ -48,7 +56,7 @@ Two standalone Fortran programs do the work; the web app wraps them:
 # 1. LAPACK subset (only needed once; also triggered automatically)
 cd lib && make -f make.libFREE
 
-# 2. the two executables, with LibXC 7.0.0 support
+# 2. the executables (fhipp.x, pslp.x, mcscf.x), with LibXC 7.0.0 support
 cd ../src && make clean && make all
 
 # optional: build without LibXC (compiles src/libxc_stub.c instead)
@@ -110,11 +118,13 @@ cd webapp && python3 app.py        # → http://127.0.0.1:8765
 A Flask + vanilla-JS single-page app (see `webapp/README.md`): pick an
 element from the `bin/Elements` database or configure manually, choose the
 xc functional (built-in or LibXC), set NLCC/relativity/cutoff options,
-enable SIC with `auto`/explicit shift and cutoff radii, and run the full
+enable SIC with `auto`/explicit shift and cutoff radii, optionally enable the
+MCSCF all-electron verification, and run the full
 fhipp + pslp pipeline. Results appear as interactive graphs — ionic and
 screened pseudopotentials, pseudo-vs-all-electron wavefunctions, radial
 densities, logarithmic derivatives (AE/semilocal/KB), Kleinman–Bylander
-ghost verdicts, plane-wave cutoff energies, and SIC energies — each with
+ghost verdicts, plane-wave cutoff energies, SIC energies, AE-vs-pseudoatom
+and DFT-vs-MCSCF energy-level diagrams — each with
 explanations. Generated inputs, `.cpi`/`.aep` files and logs are
 downloadable per run.
 
@@ -128,6 +138,10 @@ downloadable per run.
   reproduced (scalar-relativistic Troullier–Martins, LDA PW91).
 - SIC pseudoatom and transferable SIC pseudopotentials verified for C, Si
   (LDA and LibXC PBE, `auto` and explicit shifts), NLCC + SIC for Na.
+- `mcscf.x` verified for H, He, Be, C, N, O, Al, Si: sub-milliHartree
+  agreement with exact non-relativistic ROHF total energies (C: E_ROHF =
+  −37.688618 Ha, E_MCSCF = −37.772815 Ha) and accurate ΔMCSCF ionization
+  levels.
 
 ## Guide to the directories
 
