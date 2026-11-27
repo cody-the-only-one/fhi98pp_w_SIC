@@ -49,6 +49,94 @@ function logTicks(lo, hi) {
   return ticks;
 }
 
+/**
+ * FLevels — atomic energy-level diagram.
+ * spec = {
+ *   title, height, log:true (log |ε| binding-energy scale),
+ *   columns: [{name, color, levels:[{label, eV}]}],
+ *   pairs: [[i0, i1], ...] connect level index i of column 0 to that of column 1
+ * }
+ */
+class FLevels {
+  constructor(el, spec) {
+    this.el = el;
+    this.spec = spec;
+    this.log = spec.log !== false;
+    this.render();
+  }
+
+  render() {
+    const sp = this.spec;
+    const cols = (sp.columns || []).filter(c => c.levels && c.levels.length);
+    if (!cols.length) { this.el.innerHTML = `<p class="muted">no level data</p>`; return; }
+    const W = 820;
+    const nlev = Math.max(...cols.map(c => c.levels.length));
+    const H = sp.height || Math.min(600, 210 + 34 * nlev);
+    const M = { l: 64, r: 16, t: sp.title ? 44 : 20, b: 16 };
+    const iw = W - M.l - M.r, ih = H - M.t - M.b;
+    const es = cols.flatMap(c => c.levels.map(l => l.eV))
+      .filter(v => typeof v === "number" && !isNaN(v));
+    const t = v => Math.log10(Math.max(Math.abs(v), 1e-4));
+    const tmax = Math.max(0, ...es.map(t));
+    const tmin = Math.min(...es.map(t));
+
+    let yOf, ticks, zeroY;
+    if (this.log) {
+      const top = tmax + 0.7, bot = Math.max(tmin - 0.5, -0.6);
+      yOf = v => M.t + ih * (top - t(v)) / (top - bot);
+      zeroY = M.t + ih * top / (top - bot);
+      ticks = [];
+      for (let e = 0; e <= Math.ceil(tmax); e++) {
+        const val = Math.pow(10, e);
+        const y = M.t + ih * (top - e) / (top - bot);
+        if (y < M.t - 2 || y > M.t + ih + 2) continue;
+        ticks.push({ y, lab: fmtNum(val) });
+      }
+      ticks.push({ y: zeroY, lab: "0" });
+    } else {
+      const eMin = Math.min(0, ...es) * 1.06;
+      yOf = v => M.t + ih * (0 - v) / (0 - eMin);
+      zeroY = M.t;
+      ticks = niceLinearTicks(eMin, 0, 8).map(tk => ({ y: yOf(tk), lab: fmtNum(tk) }));
+    }
+
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="chart" preserveAspectRatio="xMidYMid meet">`;
+    if (sp.title) s += `<text x="${W / 2}" y="18" class="ctitle">${sp.title}</text>`;
+    for (const tk of ticks) {
+      s += `<line x1="${M.l}" y1="${tk.y}" x2="${M.l + iw}" y2="${tk.y}" class="grid"/>`;
+      s += `<text x="${M.l - 6}" y="${tk.y + 4}" class="tick" text-anchor="end">${tk.lab}</text>`;
+    }
+    s += `<line x1="${M.l}" y1="${zeroY}" x2="${M.l + iw}" y2="${zeroY}" class="axis0"/>`;
+    s += `<text x="${W - M.r}" y="${zeroY - 5}" class="reflab" text-anchor="end">E = 0 (vacuum)</text>`;
+    s += `<text x="14" y="${M.t + ih / 2}" class="alab" text-anchor="middle" transform="rotate(-90 14 ${M.t + ih / 2})">binding energy ε (eV)${this.log ? ", log |ε|" : ""}</text>`;
+
+    const cw = iw / cols.length, seg = Math.min(74, cw * 0.34);
+    cols.forEach((c, ci) => {
+      const cx = M.l + (ci + 0.5) * cw;
+      s += `<text x="${cx}" y="${M.t - 8}" class="ctitle" text-anchor="middle" fill="${c.color}">${c.name}</text>`;
+      c.levels.forEach((lv, li) => {
+        if (typeof lv.eV !== "number" || isNaN(lv.eV)) return;
+        const y = yOf(lv.eV);
+        s += `<line x1="${cx - seg}" y1="${y}" x2="${cx + seg}" y2="${y}" stroke="${c.color}" stroke-width="2.2"/>`;
+        s += `<text x="${cx + seg + 5}" y="${y + 4}" class="tick" style="font-size:11px">${lv.label}&nbsp;${fmtNum(lv.eV, 4)}</text>`;
+      });
+    });
+    if (sp.pairs && cols.length >= 2) {
+      const [c0, c1] = cols;
+      const x0 = M.l + 0.5 * cw + Math.min(74, cw * 0.34);
+      const x1 = M.l + 1.5 * cw - Math.min(74, cw * 0.34);
+      for (const [i0, i1] of sp.pairs) {
+        if (!c0.levels[i0] || !c1.levels[i1]) continue;
+        const v0 = c0.levels[i0].eV, v1 = c1.levels[i1].eV;
+        if (v0 == null || v1 == null || isNaN(v0) || isNaN(v1)) continue;
+        s += `<line x1="${x0}" y1="${yOf(v0)}" x2="${x1}" y2="${yOf(v1)}" stroke="#9aa8b4" stroke-dasharray="3 3"/>`;
+      }
+    }
+    s += `</svg>`;
+    this.el.innerHTML = s;
+  }
+}
+
 class FChart {
   /**
    * spec = {

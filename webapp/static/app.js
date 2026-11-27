@@ -403,9 +403,53 @@ function drawSummary(el, res) {
         html += `</div>`;
       }
     }
+    html += `<h4 style="margin:12px 0 4px">Energy levels — all-electron atom vs pseudoatom</h4>
+      <p class="muted" style="margin:0 0 6px">Norm conservation requires the (pseudo)atom valence
+      eigenvalues (dotted connectors) to reproduce the all-electron valence eigenvalues. The
+      pseudoatom has no core states — they are folded into the pseudopotential.
+      On the log |ε| scale the binding energies of core and valence states fit in one plot.</p>
+      <div class="rowline" style="margin-bottom:6px">
+        <label style="margin:0"><input type="checkbox" id="lv_val"> valence states only</label>
+        <label style="margin:0"><input type="checkbox" id="lv_log" checked> log |ε| scale</label>
+      </div>
+      <div class="chartwrap" id="ch_levels"></div>`;
   }
   if (res.cpi_error) html += `<div class="errbox">.cpi assembly: ${esc(res.cpi_error)}</div>`;
   el.insertAdjacentHTML("beforeend", html);
+  if (fl) wireLevels(el, res, fl);
+}
+
+function wireLevels(el, res, fl) {
+  const lv = el.querySelector("#lv_val"), lg = el.querySelector("#lv_log");
+  if (!lv || !lg) return;
+  const nv = +((res.config || {}).nv || 0);
+  const lbl = s => `${s.n}${"spdf"[s.l]}`;
+  const aeAll = (fl.states || []).map(s => ({ label: lbl(s), eV: s.eV }));
+  let pa = [];
+  if (res.pslp && res.pslp.log && res.pslp.log.states && res.pslp.log.states.length)
+    pa = res.pslp.log.states.map(s => ({ label: lbl(s), eV: s.eV }));
+  else if (fl.channels && fl.channels.length)
+    pa = fl.channels.map(c => ({ label: `l=${c.l}`, eV: c.e_ps_eV }));
+  const draw = () => {
+    const nV = pa.length || nv;
+    const aeShow = lv.checked && nV ? aeAll.slice(Math.max(0, aeAll.length - nV)) : aeAll;
+    let pairs = null;
+    if (pa.length && aeShow.length >= pa.length) {
+      const off = aeShow.length - pa.length;
+      pairs = pa.map((_, i) => [off + i, i]);
+    }
+    new FLevels(el.querySelector("#ch_levels"), {
+      log: lg.checked,
+      columns: [
+        { name: "all-electron atom", color: "#546e7a", levels: aeShow },
+        ...(pa.length ? [{ name: "pseudoatom", color: "#0b6e99", levels: pa }] : []),
+      ],
+      pairs,
+    });
+  };
+  lv.addEventListener("change", draw);
+  lg.addEventListener("change", draw);
+  draw();
 }
 
 function chartBox(el, id, spec) {
@@ -430,8 +474,11 @@ function drawPotentials(el, res) {
       if (m && m.rmatch > 0) vlines.push({ x: m.rmatch, label: `r_match(${ch.l})` });
     });
     chartBox(el, "ch_ionic", {
-      title: "Ionic pseudopotentials V_ion,l(r) — Hartree",
-      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: true, series, vlines });
+      title: "Ionic pseudopotentials V_ion,l(r) — Hartree (dashed: r_c and r_match)",
+      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: false, series, vlines });
+    el.insertAdjacentHTML("beforeend", `<p class="muted">Note the flat (finite) core region inside
+      r<sub>c</sub> — a defining property of norm-conserving pseudopotentials. The curves approach
+      the Coulomb tail &minus;Z<sub>val</sub>/r at large r.</p>`);
   }
   if (pl.screened_pp) {
     const ss = pl.screened_pp.map((ch, i) => ({
@@ -439,7 +486,7 @@ function drawPotentials(el, res) {
       pts: ch.x.map((x, j) => [x, ch.y[j]]) }));
     chartBox(el, "ch_screened", {
       title: "Screened pseudopotentials V_scr,l(r) — Hartree",
-      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: true, series: ss });
+      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: false, series: ss });
   }
   if (pl.unscreening) {
     const u = pl.unscreening;
@@ -624,7 +671,23 @@ function drawSic(el, res) {
       name: `l=${ch.l} (SIC)`, color: SERIES_COLORS[i % 5], pts: ch.r.map((r, j) => [r, ch.v[j]]) }));
     html += `<div class="chartwrap" id="ch_sicpp"></div>`;
   }
+  if (sic.states && sic.states.length)
+    html += `<h4 style="margin:10px 0">Level diagram: standard DFT vs SIC eigenvalues</h4>
+      <div class="chartwrap" id="ch_siclv"></div>`;
   el.insertAdjacentHTML("beforeend", html);
+  if (sic.states && sic.states.length) {
+    new FLevels(document.getElementById("ch_siclv"), {
+      title: "Valence orbital eigenvalues: standard (no SIC) vs SIC — eV",
+      log: true,
+      columns: [
+        { name: "standard", color: "#546e7a",
+          levels: sic.states.map(s => ({ label: s.state, eV: s.e_lda_eV })) },
+        { name: "with SIC", color: "#d1611d",
+          levels: sic.states.map(s => ({ label: s.state, eV: s.e_sic_eV })) },
+      ],
+      pairs: sic.states.map((_, i) => [i, i]),
+    });
+  }
   if (inFhipp && res.plots && res.plots.ionic_pp) {
     new FChart(document.getElementById("ch_sicpp"), {
       title: "SIC-modified ionic pseudopotentials V_l^ps,SIC(r) — Hartree",
