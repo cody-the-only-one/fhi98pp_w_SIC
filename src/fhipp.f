@@ -77,7 +77,7 @@ c-----------------------------------------------------------------------
       include 'parameter.h'
       include 'default.h'
 
-      logical tcore,tdopsp,tnrl,tsic
+      logical tcore,tdopsp,tnrl,tsic,tmcscf
       logical tinopt(ms)
       character*2 symz,symxc*40,srev*10,spptype*25
       character*1 sppopt(ms),spp
@@ -163,6 +163,7 @@ c defaults
       tdopsp=.true.
       tnrl  =.false.
       tsic  =.false.
+      tmcscf=.false.
       tcore =.true.
       ivshift_auto=1
       vshift_in=0.d0
@@ -175,6 +176,9 @@ c defaults
 
 c input 
       read(20,'(a)',end=10,err=10) line20
+      read(line20,*,end=7,err=7) tdopsp,tnrl,tsic,tmcscf
+      goto 9
+    7 tmcscf=.false.
       read(line20,*,end=8,err=8) tdopsp,tnrl,tsic
       goto 9
     8 tsic=.false.
@@ -383,6 +387,7 @@ c all-electron wave functions
 
       write(iu,*) 
       write(iu,*) 'fhipp - all-electron atom done' 
+      if(tmcscf) call run_mcscf_verify(iu,z,nc,nv,n,l,f)
       if(.not. tdopsp) stop 
 
 c ==== all-electron atom done ===

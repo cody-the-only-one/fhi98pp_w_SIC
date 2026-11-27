@@ -62,9 +62,11 @@ else
         LIBXC_LIBS  =
 endif
 
-OBJ_FHIPP         = fhipp.o ncpp.o hamann.o tromar$(MODE).o dnlcc7$(MODE).o defrtm.o 
+OBJ_FHIPP         = fhipp.o ncpp.o hamann.o tromar$(MODE).o dnlcc7$(MODE).o defrtm.o mcscf.o mcscf_bridge.o
 
 OBJ_PSLP          = pslp.o rcovalent.o ppcheck.o derlkb.o
+
+OBJ_MCSCF         = mcscf_main.o mcscf_bridge.o mcscf.o labelmap.o $(OBJ_LIBXC)
 
 OBJ_SPECTRAL_TEST = klbyii$(MODE).o laguerre.o gaussq.o 
 
@@ -77,7 +79,7 @@ OBJ_SHARED        = outwfct.o labelmap.o ggarad.o gga91_sr.o \
 
 OBJ_ESSL          = dgef.o dges.o dspev.o errsav.o errset.o einfo.o
 
-all : fhipp.x pslp.x
+all : fhipp.x pslp.x mcscf.x
 
 OBJ_FHIPP_X = $(OBJ_FHIPP) $(OBJ_SHARED)
 
@@ -94,6 +96,9 @@ fhipp.x : $(OBJ_FHIPP_X) $(LIBS)
 
 pslp.x : $(OBJ_PSLP_X) $(LIBS)
 	$(LD) $(LDFLAGS) -o $@ $(OBJ_PSLP_X) $(LIBS) $(LIBXC_LIBS)
+
+mcscf.x : $(OBJ_MCSCF) $(LIBS)
+	$(LD) $(LDFLAGS) -o $@ $(OBJ_MCSCF) $(LIBS) $(LIBXC_LIBS)
 
 $(OBJ_SPECTRAL_TEST) : basis.h gauss.h
 

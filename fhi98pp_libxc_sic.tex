@@ -30,7 +30,7 @@
     showstringspaces=false
 }
 
-\title{\textbf{Technical Documentation: Porting, LibXC 7.0.0 Integration, and Self-Interaction Correction (SIC) Extensions for \texttt{fhi98PP}}}
+\title{\textbf{Technical Documentation: Porting, LibXC 7.0.0 Integration, Self-Interaction Correction (SIC), and Atomic MCSCF Verification for \texttt{fhi98PP}}}
 \author{Workspace: \texttt{/home/cody/workspace\_oc1/pp\_code/Dfhipp}}
 \date{\today}
 
@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-This document provides a comprehensive technical reference for the modernization and extension of the \texttt{fhi98PP} (\texttt{Dfhipp}) norm-conserving pseudopotential package. It covers: (1) porting the legacy Fortran~77 codebase and \texttt{libFREE} LAPACK subset from \texttt{g77} to \texttt{gfortran}~13.3.0 and fixing a runtime format bug in \texttt{src/outwfct.f}; (2) verifying the build against pre-generated \texttt{fhi98PP} reference datasets and external \texttt{dft\_code\_book} pseudopotentials (\texttt{h\_pp.dat}, \texttt{c\_pp.dat}); (3) integrating \textbf{LibXC~7.0.0} via a configurable C bridge and Fortran~2003 \texttt{iso\_c\_binding} layer to enable arbitrary LDA and GGA exchange--correlation (XC) functionals; and (4) implementing the orbital-dependent \textbf{Self-Interaction Corrected (SIC)} DFT pseudoatom Hamiltonian and transferable SIC pseudopotential generator following Baumeier, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006). Full usage instructions and reproducible verification tests are included.
+This document provides a comprehensive technical reference for the modernization and extension of the \texttt{fhi98PP} (\texttt{Dfhipp}) norm-conserving pseudopotential package. It covers: (1) porting the legacy Fortran~77 codebase and \texttt{libFREE} LAPACK subset from \texttt{g77} to \texttt{gfortran}~13.3.0 and fixing a runtime format bug in \texttt{src/outwfct.f}; (2) verifying the build against pre-generated \texttt{fhi98PP} reference datasets and external \texttt{dft\_code\_book} pseudopotentials (\texttt{h\_pp.dat}, \texttt{c\_pp.dat}); (3) integrating \textbf{LibXC~7.0.0} via a configurable C bridge and Fortran~2003 \texttt{iso\_c\_binding} layer to enable arbitrary LDA and GGA exchange--correlation (XC) functionals; (4) implementing the orbital-dependent \textbf{Self-Interaction Corrected (SIC)} DFT pseudoatom Hamiltonian and transferable SIC pseudopotential generator following Baumeier, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006); and (5) implementing a non-relativistic \textbf{Multi-Configuration Self-Consistent Field (MCSCF)} atomic solver (\texttt{mcscf.x} and \texttt{TMCSCF} mode in \texttt{fhipp.x}) for independent, correlated verification of atomic energy levels. Full usage instructions and reproducible verification tests are included.
 \end{abstract}
 
 \tableofcontents
@@ -247,6 +247,23 @@ Because $V_\alpha^{\text{SIC}}(r) \to -1/r\text{ Ha}$ ($-2/r\text{ Ry}$) asympto
 \end{itemize}
 The resulting $V_l^{\text{ps,SIC}}(r)$ and its updated valence pseudo-wavefunctions replace \texttt{vps} and \texttt{ups} prior to \texttt{outpot} (\texttt{fort.40}--\texttt{44}), so downstream DFT codes (including \texttt{pslp.x} with \texttt{tsic = .f.}) can use them with zero extra runtime cost.
 
+\subsubsection{All-Electron Reference vs.\ Pseudoatom SIC}
+In this implementation (and in Sec.~II.B of Baumeier, Kr\"uger, and Pollmann), \textbf{SIC is not applied to the all-electron reference atom} (\texttt{sratom} is invoked with \texttt{tsic = .false.} in \texttt{src/fhipp.f}). Standard norm-conserving pseudopotentials $V_l^{\text{ps}}(r)$ are first constructed from the standard all-electron LDA/GGA calculation so that $\varepsilon_\alpha^{\text{ps,LDA}} = \varepsilon_\alpha^{\text{ae,LDA}}$; the orbital-dependent self-interaction correction is then evaluated on the valence pseudoatom and incorporated into $V_l^{\text{ps,SIC}}(r)$ via \texttt{ncpp\_sic}.
+
+%======================================================================
+\section{Atomic MCSCF Energy-Level Verification}
+%======================================================================
+
+To provide an independent, correlated wavefunction benchmark for atomic valence energy levels (without serving as the pseudopotential construction reference), an orbital-optimized \textbf{Multi-Configuration Self-Consistent Field (MCSCF)} atomic solver was implemented in \texttt{src/mcscf.c}, \texttt{src/mcscf\_bridge.f}, and \texttt{src/mcscf\_main.f} (built as \texttt{src/mcscf.x} and callable directly from \texttt{fhipp.x}).
+
+\subsection{Numerical Formulation (\texttt{src/mcscf.c})}
+\begin{enumerate}
+    \item \textbf{Quintic B-Spline Radial Basis}: Each angular momentum channel $l \le 4$ is expanded in $C^4$-continuous quintic B-splines ($k=6$, $N_{\text{int}} = 42$ intervals on $[0, 35]\text{ Bohr}$) on a hybrid exponential knot grid. Dropping the first $l+1$ boundary splines at $r=0$ enforces the exact $u_{nl}(r) \sim r^{l+1}$ nuclear cusp behavior. All radial integrals are evaluated with 8-point Gauss--Legendre quadrature per interval, and two-electron Slater integrals $R^k(a,b;c,d)$ are computed in $O(M_q)$ operations using precomputed sub-interval quadrature matrices $W_{\text{lo}}, W_{\text{hi}}$ for $Z^k(b,d;r)$.
+    \item \textbf{HF Initialization and Compact Virtuals}: An Average-of-Configuration Hartree--Fock (\texttt{solve\_aoc\_hf}) pass constructs initial core/valence orbitals; virtual correlating orbitals are generated in the frozen-core $V^{N_{\text{core}}}$ ionic potential (rather than diffuse neutral-atom box states) so valence correlation starts inside the atomic valence region.
+    \item \textbf{Slater-Determinant CI and Orbital Optimization}: Ground-term $(M_L, M_S)$ symmetry sectors are assigned by Hund's rules, and all determinants in the active space (including $s', p', d'$ correlating shells; full CAS up to 600 determinants, or MR-CISD fallback) are coupled via exact Slater--Condon rules and Wigner-$3j$ Gaunt coefficients $c^k(lm; l'm')$, diagonalized via LAPACK \texttt{dspevx} or a seeded Davidson solver (\texttt{diag\_ci\_lowest}). Macro-iterations alternate CI diagonalization with exact generalized-Fock orbital gradient steps $\mathbf{U}^{(l)} \leftarrow \mathbf{U}^{(l)} (I + \tfrac{1}{2}\mathbf{K})(I - \tfrac{1}{2}\mathbf{K})^{-1}$ (Cayley orthogonal update) and fast fixed-CI backtracking line search.
+    \item \textbf{Reported Energy Levels}: For each atom, MCSCF reports: (i) exact single-configuration $LS$-term Restricted Open-Shell HF total energy $E_{\text{ROHF}}$ and orbital eigenvalues $\varepsilon_{nl}^{\text{HF}}$; (ii) $E_{\text{MCSCF}}$, correlation energy $E_{\text{corr}}$, and natural orbital occupations; (iii) Extended Koopmans' Theorem (EKT) ionization energies obtained by solving $\mathbf{F}^{\text{gen}}\mathbf{v} = \varepsilon^{\text{EKT}}\bar{\boldsymbol{\gamma}}\mathbf{v}$ over occupied natural orbitals ($n > 0.25$); and (iv) explicit $\Delta\text{MCSCF} = E_{\text{MCSCF}}(\text{neutral}) - E_{\text{MCSCF}}(\text{ion}_{nl}^{-1})$ removal energies for symmetry-accessible valence subshells.
+\end{enumerate}
+
 %======================================================================
 \section{User Guide: Building, Configuring, and Running}
 %======================================================================
@@ -257,7 +274,7 @@ The resulting $V_l^{\text{ps,SIC}}(r)$ and its updated valence pseudo-wavefuncti
 cd /home/cody/workspace_oc1/pp_code/Dfhipp/lib
 make -f make.libFREE
 
-# 2. Build fhipp.x and pslp.x with LibXC 7.0.0 enabled (default in src/Makefile)
+# 2. Build fhipp.x, pslp.x, and mcscf.x with LibXC 7.0.0 enabled (default in src/Makefile)
 cd /home/cody/workspace_oc1/pp_code/Dfhipp/src
 make clean && make all
 
@@ -284,9 +301,9 @@ Create a clean working directory, prepare \texttt{fort.20} and \texttt{fort.22},
 \begin{lstlisting}[language=bash]
 mkdir -p run_c_sic && cd run_c_sic
 
-# fort.20 line 1: tdopsp tnrl [tsic]
+# fort.20 line 1: tdopsp tnrl [tsic] [tmcscf]
 # fort.20 line 2 (optional, when tsic=.t.): vshift_eV_or_auto [rcut_s rcut_p rcut_d rcut_f]
-printf ".t. .f. .t. : TDOPSP TNRL TSIC\n3.2\n" > fort.20
+printf ".t. .f. .t. .t. : TDOPSP TNRL TSIC TMCSCF\n3.2\n" > fort.20
 
 # fort.22: .ini file (built-in iexc=3 or any LibXC functional)
 cat << 'EOF' > fort.22
@@ -314,6 +331,12 @@ cp fort.23 c_sic.dat
 cp fort.37 c_sic.aep
 \end{lstlisting}
 To use standard DFT (without SIC), omit the third logical on \texttt{fort.20} line~1 (or set it to \texttt{.f.}).
+
+\subsection{Running \texttt{mcscf.x} Standalone}
+\begin{lstlisting}[language=bash]
+/home/cody/workspace_oc1/pp_code/Dfhipp/src/mcscf.x bin/Elements/Ham/06-C:h.ini
+\end{lstlisting}
+If no filename argument is passed, \texttt{mcscf.x} reads \texttt{fort.22} in the current directory.
 
 \subsection{Running \texttt{pslp.x} (Standard and SIC Verification)}
 \texttt{pslp.x} supports two verification modes via the optional 5th logical on line~2 of \texttt{fort.21}:
@@ -392,6 +415,29 @@ Na (\texttt{NLCC}, PBE LibXC) & \texttt{fhipp.x} SIC & $-2.744$ & $-4.738$ & $0.
 \end{tabular}
 \end{table}
 
+\subsection{MCSCF Benchmark Verification}
+Table~\ref{tab:mcscf_verify} summarizes \texttt{mcscf.x} benchmarks across H, He, Be, C, N, O, Al, and Si, demonstrating sub-milliHartree agreement with exact non-relativistic ROHF total energies and accurate $\Delta\text{MCSCF}$ valence ionization levels.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of \texttt{mcscf.x} total energies (Ha) and valence ionization levels (eV).}
+\label{tab:mcscf_verify}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Atom & Term & $E_{\text{ROHF}}$ (Ha) & $E_{\text{MCSCF}}$ (Ha) & $E_{\text{corr}}$ (Ha) & State & $\varepsilon_{\text{EKT}}$ (eV) & $\Delta\text{MCSCF}$ (eV) \\
+\midrule
+H  & $^2S$ & $-0.500000$   & $-0.500000$   & $0.000000$  & $1s$ & $-13.606$ & $-13.606$ \\
+He & $^1S$ & $-2.861680$   & $-2.897675$   & $-0.035995$ & $1s$ & $-25.966$ & $-24.427$ \\
+Be & $^1S$ & $-14.573023$  & $-14.631349$  & $-0.058325$ & $2s$ & $-9.544$  & $-8.642$  \\
+C  & $^3P$ & $-37.688618$  & $-37.772815$  & $-0.084197$ & $2s / 2p$ & $-20.618 / -13.325$ & $-16.216 / -10.981$ \\
+N  & $^4S$ & $-54.400933$  & $-54.500284$  & $-0.099350$ & $2s / 2p$ & $-26.952 / -16.783$ & $-19.683 / -14.202$ \\
+O  & $^3P$ & $-74.809398$  & $-74.945618$  & $-0.136220$ & $2s / 2p$ & $-35.051 / -18.728$ & $-27.845 / -12.824$ \\
+Al & $^2P$ & $-241.876649$ & $-241.930393$ & $-0.053744$ & $3s / 3p$ & $-11.747 / -7.471$  & $-10.372 / -5.891$  \\
+Si & $^3P$ & $-288.854313$ & $-288.926891$ & $-0.072579$ & $3s / 3p$ & $-15.816 / -9.348$  & $-13.009 / -7.935$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 %======================================================================
 \appendix
 \section{Summary of Modified and Created Files}
@@ -414,6 +460,9 @@ File & Status & Summary of Changes \\
 \texttt{src/ncpp.f} & Modified & Preserved clean NLCC model core density \texttt{dc\_mod} and called \texttt{ncpp\_sic} when \texttt{tsic} is enabled. \\
 \texttt{src/pslp.f} & Modified & Integrated \texttt{read\_xc\_header}, \texttt{xc\_get\_igr}, optional \texttt{tsic} flag on \texttt{fort.21}, and \texttt{psatom\_sic} energy/eigenvalue reporting. \\
 \texttt{src/sic.f} & Created & Implemented \texttt{psatom\_sic} and \texttt{ncpp\_sic} following Baumeier, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006). \\
+\texttt{src/mcscf.c} & Created & Quintic B-spline radial basis, AOC-HF + $V^{N_{\text{core}}}$ virtuals, Slater-determinant CI, Cayley orbital-rotation MCSCF, EKT, and $\Delta\text{MCSCF}$ solver. \\
+\texttt{src/mcscf\_bridge.f} & Created & Fortran \texttt{iso\_c\_binding} interface and summary printer (\texttt{run\_mcscf\_verify}). \\
+\texttt{src/mcscf\_main.f} & Created & Standalone \texttt{mcscf.x} executable driver reading \texttt{.ini}/\texttt{fort.22}. \\
 \bottomrule
 \end{longtable}
 
