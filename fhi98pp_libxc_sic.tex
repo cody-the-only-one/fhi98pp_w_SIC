@@ -247,8 +247,36 @@ Because $V_\alpha^{\text{SIC}}(r) \to -1/r\text{ Ha}$ ($-2/r\text{ Ry}$) asympto
 \end{itemize}
 The resulting $V_l^{\text{ps,SIC}}(r)$ and its updated valence pseudo-wavefunctions replace \texttt{vps} and \texttt{ups} prior to \texttt{outpot} (\texttt{fort.40}--\texttt{44}), so downstream DFT codes (including \texttt{pslp.x} with \texttt{tsic = .f.}) can use them with zero extra runtime cost.
 
-\subsubsection{All-Electron Reference vs.\ Pseudoatom SIC}
-In this implementation (and in Sec.~II.B of Baumeier, Kr\"uger, and Pollmann), \textbf{SIC is not applied to the all-electron reference atom} (\texttt{sratom} is invoked with \texttt{tsic = .false.} in \texttt{src/fhipp.f}). Standard norm-conserving pseudopotentials $V_l^{\text{ps}}(r)$ are first constructed from the standard all-electron LDA/GGA calculation so that $\varepsilon_\alpha^{\text{ps,LDA}} = \varepsilon_\alpha^{\text{ae,LDA}}$; the orbital-dependent self-interaction correction is then evaluated on the valence pseudoatom and incorporated into $V_l^{\text{ps,SIC}}(r)$ via \texttt{ncpp\_sic}.
+\subsubsection{All-Electron Reference State vs.\ Pseudoatom SIC: Why SIC Is Not Used to Construct \texorpdfstring{$V_l^{\text{ps}}(r)$}{Vl\^{}ps(r)}}
+\label{sec:sic_ref_state}
+In both Baumeier, Kr\"uger, and Pollmann (\textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006), Sec.~II.A--B) and this implementation (\texttt{src/fhipp.f}, \texttt{src/ncpp.f}, \texttt{src/sic.f}), \textbf{the all-electron reference atom used to construct the base norm-conserving pseudopotential is solved in standard (uncorrected) DFT (\texttt{tsic = .false.} in \texttt{sratom}), not with SIC}. Specifically, the workflow separates the problem into two distinct reference stages:
+\begin{enumerate}
+    \item \textbf{All-Electron Standard DFT Reference (PP Construction)}: First, \texttt{sratom} solves the standard all-electron LDA/GGA atom (e.g., C $1s^2 2s^2 2p^2$, Si $1s^2 2s^2 2p^6 3s^2 3p^2$) with a single, orbital-independent local effective potential $V_{\text{eff}}(r) = -Z/r + V_{\text{H}}[n] + V_{\text{xc}}[n]$. From these all-electron eigenvalues $\varepsilon_\alpha^{\text{ae,LDA}}$ and wavefunctions $u_\alpha^{\text{ae}}(r)$, Hamann or Troullier--Martins inversion constructs the standard semilocal ionic pseudopotentials $V_l^{\text{ps}}(r)$ so that the pseudoatom reproduces the all-electron valence eigenvalues ($\varepsilon_\alpha^{\text{ps,LDA}} = \varepsilon_\alpha^{\text{ae,LDA}}$) and outer scattering properties.
+    \item \textbf{Pseudoatom SIC Reference (Correction Construction)}: Next, holding the standard ionic core potential $V_l^{\text{ps}}(r)$ fixed, \texttt{psatom\_sic} solves the orbital-dependent Perdew--Zunger SIC pseudoatom equations [Eqs.~\eqref{eq:sic_etot}--\eqref{eq:sic_veff}] for the valence orbitals only, yielding $\varepsilon_\alpha^{\text{ps,SIC}}$ and $V_\alpha^{\text{SIC}}([n_\alpha], r)$.
+\end{enumerate}
+
+\noindent\textbf{Why the SIC-corrected all-electron state is not used directly to construct $V_l^{\text{ps}}(r)$:}
+\begin{itemize}
+    \item \textit{Orbital-dependence breaks single-potential inversion:} In an all-electron SIC calculation, every orbital $\alpha = (n, l)$ experiences a different effective potential $V_{\alpha,\text{eff}}^{\text{SIC}}(r)$. Core orbitals ($1s$, $2s$, $2p$) are strongly localized and carry large negative self-interaction potentials, so orbitals of the same angular momentum $l$ (e.g., core $1s$ vs.\ valence $2s$) no longer share a common radial Hamiltonian. Standard norm-conserving pseudopotential inversion (Hamann / Troullier--Martins) assumes a single local all-electron reference potential $V_{\text{eff}}(r)$ to guarantee orthogonality, norm conservation, and consistent unscreening.
+    \item \textit{Core vs.\ valence separation:} The purpose of $V_l^{\text{ps}}(r)$ is to replace the nucleus and frozen inner core electrons with a transferable, smooth ionic core potential. Standard LDA/GGA all-electron references already give accurate core--valence screening and logarithmic derivatives; the physically relevant SIC effects on chemical bonding, band gaps, and term-value splittings come from the \emph{valence} electrons, which are cleanly captured at the pseudoatom stage and added to $V_l^{\text{ps}}(r)$ via $\Delta V_l^{\text{SIC}}(r) \hat{P}_l$.
+    \item \textit{Control over the asymptotic tail:} Keeping $V_\alpha^{\text{SIC}}(r)$ as an explicit additive correction on top of $V_l^{\text{ps}}(r)$ allows it to be shifted ($V_{\text{shift}}$) and smoothly truncated ($\exp[-(r/r_l)^7]$) for solid-state transferability without disturbing the norm-conserving core region ($r < r_c$).
+\end{itemize}
+
+\subsubsection{Modifying Atomic SIC Pseudopotentials for Solids: The \texorpdfstring{$-2/r$}{-2/r} Tail, \texorpdfstring{$V_{\text{shift}}$}{V\_shift}, and Cutoff Function}
+As noted in Sec.~II.B of \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006) (and detailed in Vogel, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{54}, 5495 (1996), Ref.~21), the raw atomic SIC potentials $V_\alpha^{\text{SIC}}([n_\alpha], r)$ cannot be used directly in extended solids:
+\begin{equation}
+V_\alpha^{\text{SIC}}([n_\alpha], r) = -V_{\text{Coul}}([n_\alpha], r) - V_{\text{xc}}^{\text{LDA}}([n_\alpha], r) \xrightarrow{\,r \to \infty\,} -\frac{2}{r}\;\text{Ry} = -\frac{1}{r}\;\text{Ha}.
+\end{equation}
+\begin{itemize}
+    \item \textbf{Origin of the $-2/r$ tail:} Each single-electron orbital density $n_\alpha(r)$ integrates to unity ($\int n_\alpha(\mathbf{r})\,d^3r = 1$). Outside the orbital's spatial extent, Gauss's law gives a positive monopole Coulomb potential $V_{\text{Coul}}([n_\alpha], r) \to +1/r\text{ Ha} = +2/r\text{ Ry}$ (in Rydberg atomic units where $e^2 = 2$), while $V_{\text{xc}}([n_\alpha], r)$ decays exponentially with $n_\alpha^{1/3}$. Subtracting $V_{\text{Coul}}([n_\alpha], r)$ leaves an unscreened long-range attractive $-2/r$ (Ry) tail.
+    \item \textbf{Why the $-2/r$ tail fails in solids:} First, because $1/r$ is long-ranged, summing atomic SIC tails from every lattice site $\mathbf{R}_i$ produces large, unphysical inter-atomic potential overlaps across bonds and neighboring cells, contradicting the premise that atomic SIC acts only locally around each ion. Second, applying the raw attractive atomic $V_\alpha^{\text{SIC}}$ in a solid shifts \emph{all} states downward---including delocalized conduction-band states, which physically experience negligible self-interaction (Refs.~11--18 of the paper). Third, a $1/r$ tail on each nonlocal angular-momentum channel $\hat{P}_l$ spoils short-range projector localization and complicates Fourier-space representations.
+\end{itemize}
+
+To make $V_\alpha^{\text{ps,SIC}}$ meaningful and transferable to solids, two modifications (Eqs.~9--12 of PRB~73, 195205; Ref.~21) are applied:
+\begin{enumerate}
+    \item \textbf{Common energy shift $V_{\text{shift}}$:} All orbital SIC potentials across all atomic species in the compound are shifted upward by a single constant referenced to the energetically highest atomic valence state of the system (for SiC, this is Si~$3p$, giving $V_{\text{shift}} \equiv \varepsilon_{\text{Si }3p}^{\text{LDA}} - \varepsilon_{\text{Si }3p}^{\text{SIC}} = +3.2\text{ eV}$). Shifting every channel by the same constant leaves all \emph{relative} level spacings (e.g., C~$2s$--C~$2p$ and C~$2p$--Si~$3p$) invariant, suppresses the net SIC shift on the delocalized conduction-band states derived from the highest valence states, and lifts the negative $-2/r$ potential well so that $V_\alpha^{\text{SIC}}(r) + V_{\text{shift}}$ crosses zero at finite radius, reducing inter-site overlap.
+    \item \textbf{Short-range smooth cutoff $f(x_\alpha) = \exp(-x_\alpha^7)$:} Because adding $+V_{\text{shift}}$ would leave a nonzero constant $+V_{\text{shift}}$ as $r \to \infty$, the shifted correction is multiplied by the steep, smooth cutoff factor $f(x_l) = \exp\!\big(-(r/r_l)^7\big)$ [Eq.~\eqref{eq:sic_pp}]. The 7th-power exponent preserves the inner atomic correction nearly unchanged ($f \approx 1$) for $r < r_l$ and drives $\Delta V_l^{\text{SIC}}(r) \to 0$ rapidly around $r_l$ without introducing high-frequency Fourier ringing. The cutoff radius $r_l$ is chosen as small as possible while still reproducing the atomic SIC term values within $10^{-2}\text{ Ry}$ ($3.84, 4.36\text{ a.u.}$ for C~$2s, 2p$; $4.72, 5.87\text{ a.u.}$ for Si~$3s, 3p$ in PRB~73, 195205).
+\end{enumerate}
 
 %======================================================================
 \section{Atomic MCSCF Energy-Level Verification}
@@ -263,6 +291,64 @@ To provide an independent, correlated wavefunction benchmark for atomic valence 
     \item \textbf{Slater-Determinant CI and Orbital Optimization}: Ground-term $(M_L, M_S)$ symmetry sectors are assigned by Hund's rules, and all determinants in the active space (including $s', p', d'$ correlating shells; full CAS up to 600 determinants, or MR-CISD fallback) are coupled via exact Slater--Condon rules and Wigner-$3j$ Gaunt coefficients $c^k(lm; l'm')$, diagonalized via LAPACK \texttt{dspevx} or a seeded Davidson solver (\texttt{diag\_ci\_lowest}). Macro-iterations alternate CI diagonalization with exact generalized-Fock orbital gradient steps $\mathbf{U}^{(l)} \leftarrow \mathbf{U}^{(l)} (I + \tfrac{1}{2}\mathbf{K})(I - \tfrac{1}{2}\mathbf{K})^{-1}$ (Cayley orthogonal update) and fast fixed-CI backtracking line search.
     \item \textbf{Reported Energy Levels}: For each atom, MCSCF reports: (i) exact single-configuration $LS$-term Restricted Open-Shell HF total energy $E_{\text{ROHF}}$ and orbital eigenvalues $\varepsilon_{nl}^{\text{HF}}$; (ii) $E_{\text{MCSCF}}$, correlation energy $E_{\text{corr}}$, and natural orbital occupations; (iii) Extended Koopmans' Theorem (EKT) ionization energies obtained by solving $\mathbf{F}^{\text{gen}}\mathbf{v} = \varepsilon^{\text{EKT}}\bar{\boldsymbol{\gamma}}\mathbf{v}$ over occupied natural orbitals ($n > 0.25$); and (iv) explicit $\Delta\text{MCSCF} = E_{\text{MCSCF}}(\text{neutral}) - E_{\text{MCSCF}}(\text{ion}_{nl}^{-1})$ removal energies for symmetry-accessible valence subshells.
 \end{enumerate}
+
+%======================================================================
+\section{Molecular (Non-Periodic) Calculations vs.\ Periodic Solids}
+%======================================================================
+
+While \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006) was formulated for periodic bulk crystals and surfaces (SiC polytypes), applying the same SIC pseudopotentials to \textbf{isolated molecules} (finite systems with open/free boundary conditions and no periodicity) introduces several important physical and practical differences:
+
+\subsection{Choice of \texorpdfstring{$V_{\text{shift}}$}{V\_shift} and the Vacuum Energy Zero}
+\begin{itemize}
+    \item \textbf{Periodic solid}: Because an infinite crystal has no vacuum reference and its cell-averaged potential is arbitrary, Baumeier et al.\ shift all channels across all atomic species by a common $V_{\text{shift}} = \varepsilon_{\text{highest}}^{\text{LDA}} - \varepsilon_{\text{highest}}^{\text{SIC}}$ (e.g., $+3.2\text{ eV}$ from Si~$3p$ in SiC). This preserves relative valence--valence and valence--conduction offsets while suppressing any artificial shift on delocalized conduction bands.
+    \item \textbf{Isolated molecule}: In a finite molecule with vacuum boundary conditions ($V(\infty) = 0$), the \emph{absolute} energy zero is physically meaningful: by Janak's / Koopmans' theorem, $-\varepsilon_{\text{HOMO}}$ directly approximates the first ionization potential (IP), and bound virtual orbitals (e.g., $\pi^*$ LUMO and Rydberg states) lie relative to vacuum ($0\text{ eV}$).
+    \begin{itemize}
+        \item Using a large positive $V_{\text{shift}}$ (or \texttt{auto} shift) shifts occupied molecular orbitals \emph{upward} toward $0\text{ eV}$, destroying absolute ionization potentials (unless one explicitly shifts eigenvalues back by $-V_{\text{shift}}$, and even then the self-consistent response of unoccupied/Rydberg levels differs).
+        \item For molecules, setting \textbf{$V_{\text{shift}} = 0.0\text{ eV}$} on line~2 of \texttt{fort.20} keeps each atom's SIC orbital eigenvalues anchored to vacuum (e.g., C~$2p \approx -10.6\text{ to }-11.1\text{ eV}$ vs.\ NIST $11.26\text{ eV}$ and \texttt{mcscf.x} $\Delta\text{MCSCF} = -10.98\text{ eV}$, compared to $-5.42\text{ eV}$ in standard LDA). If unoccupied antibonding MOs (LUMOs) with strong $s,p$ atomic weight are pulled too low by an unshifted $\Delta V_l^{\text{SIC}} < 0$, a small common shift $V_{\text{shift}}$ can still be tested selectively, though $V_{\text{shift}} = 0.0\text{ eV}$ is the natural starting point for absolute IPs and photoelectron spectra.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Cutoff Radius \texorpdfstring{$r_l$}{r\_l}, Why All-Electron \texorpdfstring{$-1/r$}{-1/r} Differs from Atom-Centered PP Tails, and Bond Overlap}
+At first sight, one might ask why the $-1/r$ (Ha) tail of $V_\alpha^{\text{SIC}}(r)$ must still be cut off in an isolated molecule: in an exact all-electron calculation of a neutral $M$-atom molecule with $N$ electrons, the nuclear attraction $-\sum_{A=1}^M Z_A / |\mathbf{r} - \mathbf{R}_A| \to -N/r$ and the electron Hartree repulsion $+\int \rho_{\text{tot}}(\mathbf{r}')/|\mathbf{r}-\mathbf{r}'|\,d^3r' \to +N/r$ cancel at large $r$, leaving a single $-1/r$ asymptotic self-interaction potential for an electron leaving the molecule.
+
+The crucial difference is that in an all-electron (or full molecular-orbital) SIC calculation, there is \emph{one} orbital self-interaction correction $-V_{\text{H}}[|\psi_j|^2](\mathbf{r}) \to -1/r$ per delocalized molecular orbital $\psi_j$ ($\int |\psi_j|^2 d^3r = 1$), whereas in a SIC pseudopotential scheme the correction is \textbf{baked into the static ionic pseudopotential of every atom $A$}:
+\begin{itemize}
+    \item \textbf{Multi-center $-M/r$ over-counting and neighbor attraction}: In a pseudopotential calculation of an $M$-atom molecule, the bare ionic potentials $-\sum_{A=1}^M Z_{v,A}/|\mathbf{r}-\mathbf{R}_A|$ already cancel the valence Hartree repulsion $+\sum_{A=1}^M Z_{v,A}/r$ at large $r$. If every atom $A$ additionally carried an uncut $-1/|\mathbf{r}-\mathbf{R}_A|$ tail in $V_{A,l}^{\text{ps,SIC}}$, an electron would see $M$ separate $-1/r$ tails rather than one: inside the molecule, an electron near atom~$A$ would feel unphysical $-1/|\mathbf{r}-\mathbf{R}_B|$ attractions from every other atom~$B$, and a shared covalent bonding orbital $\psi_j$ would be corrected with the full $1$-electron atomic potential around every participating nucleus simultaneously.
+    \item \textbf{Finite-radius Kleinman--Bylander projector spheres}: Real-space and plane-wave DFT codes evaluate nonlocal KB projectors inside finite atomic spheres (e.g., \texttt{r .lt. Core\_radius} in \texttt{dft\_code\_book/code/pseudopotential.f90:496}). Any uncut $-1/r$ tail extending beyond the projector cutoff radius would be abruptly chopped at \texttt{Core\_radius} (or force huge overlapping projector spheres across the entire molecular box).
+    \item \textbf{Asymptotic trade-off}: Truncating $\Delta V_l^{\text{SIC}}(r)$ via $\exp\!\big(-(r/r_l)^7\big)$ keeps the SIC correction localized to each atom's valence region ($r \lesssim r_l$), preserving accurate occupied valence levels, ionization potentials, and chemical bonding without multi-center $-M/r$ artifacts. The trade-off is that at $r \gg r_l$ outside the molecule, the potential returns to $0$ (as in standard LDA/GGA) rather than a single $-1/r$, which mainly affects high-lying diffuse Rydberg states rather than occupied valence orbitals or geometries.
+    \item \textbf{Typical molecular bond lengths vs.\ $r_l$}: With $V_{\text{shift}} = 0.0\text{ eV}$, the automatic $10^{-2}\text{ Ry}$ criterion in \texttt{ncpp\_sic} yields slightly larger cutoff radii than the shifted solid-state case (e.g., $r_s \approx 4.46\text{ Bohr}$, $r_p \approx 5.77\text{ Bohr}$ for C~$2s, 2p$ under PZ81). Because covalent bond lengths are shorter (e.g., C--H $\approx 2.06\text{ Bohr}$, C--C $\approx 2.9\text{ Bohr}$), $\Delta V_l^{\text{SIC}}(r)$ can overlap across the bond midpoint; \texttt{fort.20} line~2 allows explicit tuning of \texttt{rcut\_s rcut\_p ...} to test sensitivity of molecular geometries and excitation energies.
+\end{itemize}
+
+\subsection{Local Channel Selection (\texorpdfstring{$L_{\text{ref}}$}{L\_ref}) in Molecular Real-Space Codes}
+A critical technical detail arises when exporting SIC pseudopotentials to molecular real-space or grid-based DFT codes such as \texttt{dft\_code\_book} (\texttt{/shared/varga\_prog/book/dft\_code\_book/code/pseudopotential.f90}):
+\begin{itemize}
+    \item In \texttt{ncpp\_sic} and PRB~73, 195205 (Eqs.~10--11), $\Delta V_l^{\text{SIC}}(r)$ is added only to the \emph{occupied} valence channels ($s$ for H; $s$ and $p$ for C/Si), while the highest unoccupied channel ($l_{\text{loc}} = 2$, $d$) acts as the local potential $V_{\text{loc}}(r)$ with $\Delta V_d^{\text{SIC}} = 0$.
+    \item In \texttt{dft\_code\_book/code/pseudopotential.f90:92}, however, \texttt{L\_ref(atom) = 1} ($p$-local) is hard-coded. For \textbf{H} ($1s^1$, $l=0$ only), $l=1$ has $\Delta V_1^{\text{SIC}} = 0$, so $p$-local works cleanly. For \textbf{C, N, O, Si} (which have occupied $p$ states with $\Delta V_1^{\text{SIC}} \ne 0$), using $L_{\text{ref}} = 1$ would fold $\Delta V_p^{\text{SIC}}(r)$ into the global local potential $V_{\text{loc}}(r)$ seen by all angular momenta ($s, p, d, f, \dots$). Therefore, for heavy atoms with $p$ valence electrons, the downstream solver should set $L_{\text{ref}} = l_{\max} = 2$ ($d$-local) so that $\Delta V_s^{\text{SIC}}$ and $\Delta V_p^{\text{SIC}}$ remain strictly confined to their respective angular-momentum projectors.
+\end{itemize}
+
+\subsection{Boundary Conditions, Spin Polarization, and Verification}
+\begin{itemize}
+    \item \textbf{Electrostatics and asymptotic density}: Non-periodic molecular calculations have no Brillouin-zone $k$-sampling and no $G=0$ Ewald average ambiguity; however, real-space/box grids must either enforce open multipole boundary conditions or use a sufficiently large box so the $-Z_v/r$ ionic tail and molecular HOMO tail decay cleanly before the box boundary. (If using a GGA in LibXC, \texttt{c\_xc\_eval} automatically masks $n(r) \le 10^{-15}$ cleanly in the vacuum tail.)
+    \item \textbf{Spin polarization and radicals}: Periodic closed-gap solids (such as SiC) are spin-unpolarized, whereas open-shell molecules, radicals, and dissociation limits require spin-polarized molecular DFT calculations even when using spin-unpolarized SIC ionic pseudopotentials.
+    \item \textbf{Covalent over-localization and benchmarking}: Just as SIC slightly increases lattice constants in SiC ($\sim 1\%$), full atomic SIC on shared covalent bonds can slightly lengthen bonds and lower highest occupied levels; benchmarking atomic/molecular valence removal energies against \texttt{mcscf.x} (\texttt{Delta\_MCSCF} and \texttt{eps\_EKT}, which naturally operate under vacuum boundary conditions) provides an immediate, non-periodic check on $V_{\text{shift}}$ and $r_l$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of differences between periodic solids and isolated molecules for SIC pseudopotentials.}
+\label{tab:solid_vs_mol}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.35\textwidth}p{0.35\textwidth}@{}}
+\toprule
+Aspect & Periodic Solid (PRB 73, 195205) & Isolated Molecule (Non-Periodic) \\
+\midrule
+Energy zero & Arbitrary cell average; no vacuum zero & Vacuum $V(\infty) = 0$; $-\varepsilon_{\text{HOMO}} \approx \text{IP}$ \\
+Choice of $V_{\text{shift}}$ & $\varepsilon_{\text{highest}}^{\text{LDA}} - \varepsilon_{\text{highest}}^{\text{SIC}}$ (e.g.\ $+3.2\text{ eV}$ for SiC) & $0.0\text{ eV}$ recommended to preserve absolute vacuum-referenced IPs \\
+Cutoff $f(r/r_l)$ & Required to prevent lattice-site $-2/r$ overlap and conduction shifts & Required to prevent multi-center $-1/|\mathbf{r}-\mathbf{R}_B|$ overlap across covalent bonds \\
+Local channel $l_{\text{loc}}$ & $l_{\text{loc}} = 2$ ($d$) in KB form (Eqs.~10--13) & Must also use $l_{\text{loc}} = 2$ ($d$) for $p$-valence atoms (update \texttt{L\_ref=2} if hard-coded to $1$) \\
+Verification target & Bulk band gap, band widths, $a_0$, $B_0$ & Vacuum IPs, HOMO--LUMO gap, bond lengths, \texttt{mcscf.x} $\Delta\text{MCSCF}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %======================================================================
 \section{User Guide: Building, Configuring, and Running}
@@ -303,7 +389,8 @@ mkdir -p run_c_sic && cd run_c_sic
 
 # fort.20 line 1: tdopsp tnrl [tsic] [tmcscf]
 # fort.20 line 2 (optional, when tsic=.t.): vshift_eV_or_auto [rcut_s rcut_p rcut_d rcut_f]
-printf ".t. .f. .t. .t. : TDOPSP TNRL TSIC TMCSCF\n3.2\n" > fort.20
+#   Use 3.2 (or auto) for solids; use 0.0 for isolated molecules (vacuum reference)
+printf ".t. .f. .t. .t. : TDOPSP TNRL TSIC TMCSCF\n0.0\n" > fort.20
 
 # fort.22: .ini file (built-in iexc=3 or any LibXC functional)
 cat << 'EOF' > fort.22
