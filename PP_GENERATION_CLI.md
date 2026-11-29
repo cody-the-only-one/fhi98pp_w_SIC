@@ -97,6 +97,37 @@ Notes:
 * `fort.23` gains a `=== SIC pseudoatom (PRB 73, 195205) ===` block:
   per-state `eps_LDA/eps_SIC/delta` and the fitted `rcut_SIC` table.
 
+**SIC as the all-electron reference state (`tsicref`):** put `tsicref` as the
+5th token on line 1 (after `tsic tmcscf`). The all-electron atom is then solved
+self-consistently with Perdew–Zunger SIC (per-orbital potentials
+`v_eff − v_H[n_i] − v_xc[n_i]`, all occupied orbitals), and the PP inversion
+uses the SIC orbitals/eigenvalues as reference:
+
+```bash
+printf ".t. .f. .f. .f. .t.\n0.0\n"          > fort.20  # auto radii, V_shift = 0
+printf ".t. .f. .f. .f. .t.\n0.0 4.5 5.0\n"  > fort.20  # explicit rcut_s rc_p (Bohr)
+printf ".t. .f. .f. .f. .t.\n3.2\n"          > fort.20  # uniform +3.2 eV shift on all channels
+```
+
+* Line 2: `vshift` (eV; a uniform constant added to **all** ionic channels, so
+  every downstream eigenvalue moves by `vshift`) followed by up to four
+  per-channel SIC-term cutoff radii `rcut_l` (Bohr; `0`/omitted = automatic).
+  `auto` is not defined here (it references an LDA level) → treated as 0.
+* Automatic radii: per occupied channel, `rcut_l` is bisected (10⁻² Ry
+  criterion) to the **smallest** radius for which the channel orbital in
+  `v_AE − v_sic,ref(r)·exp(−(r/rcut_l)⁷)` still reproduces the pure AE-SIC
+  eigenvalue. The SIC term is therefore short-ranged; ionic tails stay
+  `−Z_val/r` (no raw `−1/r` SIC tail). `tsicref` gives radii ≈ 3.9/4.4 (Bohr,
+  C 2s/2p) and ≈ 4.7/5.9 (Si 3s/3p), close to the BKP auto values.
+* `tsic` and `tsicref` are **exclusive** (fhipp stops if both are set); run
+  them in separate directories to compare.
+* `fort.23` gains two blocks: `=== SIC all-electron reference atom (PZ-SIC) ===`
+  (per-state `eps_SIC`, `E_SIC_orb`, `SIC energy correction`) and
+  `=== SIC reference state: inversion vs AE-SIC ===`
+  (per-channel `rcut_SIC`, `eps_SIC_AE` vs `eps_match`, `V_shift`).
+* The `=== pseudo atom ===` table then reproduces the SIC eigenvalues
+  (all-electron column = SIC reference), norm/slope tests = 1.000.
+
 ## 4. Optional MCSCF benchmark (same fort.22)
 
 ```bash
@@ -153,6 +184,8 @@ channel, log derivatives AE vs semilocal vs KB, `ck` cutoff energies.
 | Si TM pseudoatom (pslp) | pseudo-atom E_tot | ≈ −3.75 Ha, 2 channels, no ghosts |
 | C, SIC, V_shift = 3.2 eV | fort.23 SIC block | rcut_s ≈ 4.13, rcut_p ≈ 4.72 Bohr; ε_SIC ≈ −19.55/−10.23 eV (Hamann ini) |
 | C, pslp TSIC on standard .cpi | sic energy correction | E_sic = −5.36067 Ha, ε = −19.256/−10.207 eV |
+| C, `tsicref` (TM, V_shift 0) | fort.23 AE-SIC atom | ε_SIC ≈ −18.98 (2s) / −10.66 (2p) eV, E_corr ≈ −0.466 Ha; rcut ≈ 3.88/4.42 Bohr |
+| Si, `tsicref` (V_shift 3.2 eV) | fort.23 inversion block | rcut ≈ 4.75/5.92 Bohr; pseudoatom matches ε_SIC + shift, no ghosts |
 
 ## 8. Failure handling for scripts
 
@@ -172,15 +205,17 @@ channel, log derivatives AE vs semilocal vs KB, `ck` cutoff energies.
 ```bash
 python3 ppgen.py C                      # TM + LDA-PZ (iexc 3), scalar-relativistic
 python3 ppgen.py C --sic                # also SIC pass; V_shift = 0 (non-periodic default)
+python3 ppgen.py C --sicref             # also SIC-reference pass (AE-SIC inversion)
+python3 ppgen.py C --sicref --sicrc 4.5 5.0   # explicit SIC-term cutoff radii
 python3 ppgen.py Si --sic --vshift 3.2  # periodic-solid shift
 python3 ppgen.py C --xc GGA_X_PBE+GGA_C_PBE --rc 1.5   # any xc token, fixed radii
 python3 ppgen.py C --compare input_files/c_pp.dat      # verify vs a reference file
 ```
 
 Uses `bin/Elements` presets (TM preferred), writes `fort.22/fort.20` in
-`./ppgen_<sym>/{std,sic}/`, runs fhipp.x, assembles `.cpi`, runs the pslp.x
-ghost check, and additionally writes **dft_code_book-format** potential files
-`<sym>_pp.dat` / `sic_<sym>_pp.dat` (units **eV and Angstrom**, 1000 points,
+`./ppgen_<sym>/{std,sic,sicref}/`, runs fhipp.x, assembles `.cpi`, runs the
+pslp.x ghost check, and additionally writes **dft_code_book-format** potential
+files `<sym>_pp.dat` / `sic_<sym>_pp.dat` / `sicref_<sym>_pp.dat` (units **eV and Angstrom**, 1000 points,
 0.01 Å step; blocks: header, core-radius row, V_l(r) for l=0..MaxL, u_l(r)).
 This reproduces the reference `dft_code_simple_gs_solver/input_files/*_pp.dat`
 (TM, LDA-PZ, scalar-relativistic, default radii) to ≤0.06 eV max deviation

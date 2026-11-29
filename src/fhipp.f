@@ -77,10 +77,10 @@ c-----------------------------------------------------------------------
       include 'parameter.h'
       include 'default.h'
 
-      logical tcore,tdopsp,tnrl,tsic,tmcscf
+      logical tcore,tdopsp,tnrl,tsic,tmcscf,tsicref
       logical tinopt(ms)
       character*2 symz,symxc*40,srev*10,spptype*25
-      character*1 sppopt(ms),spp
+      character*1 sppopt(ms),spp,sn,sl,sm
       integer i,iu,iexc,it,l1,lmax,lt,irl,igr,nopt,ierr_xc,xc_get_igr
       integer nin,mmax,nc,nv,itype,ltmx,i_pp_type_def,j,nstart
       integer n(ms),l(ms),ninu(ms),igrmap(20),i_pp_type(ms),np(ms)
@@ -97,7 +97,7 @@ c-----------------------------------------------------------------------
       integer ivshift_auto
       real*8  vshift_in,rcut_sic(5)
       character*256 line20,line20_2
-      common/sicopt/vshift_in,rcut_sic,ivshift_auto
+      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref
 c
 c &&&&&&&&&&&&& REVISION &&&&&&&&&&&&&
       parameter(srev='rev 1998')
@@ -146,6 +146,10 @@ c              t  Troullier-Martins type
 c
 c sample input fort.20
 c > .t. .f.         : tdopsp tnrl
+c   optional 3rd/4th/5th tokens on line 1: tsic (additive SIC), tmcscf,
+c   tsicref (SIC as all-electron reference state; line 2: vshift [rc_l..],
+c   rc_l = SIC-term cutoff radius per channel in Bohr, 0 = automatic
+c   bisection down to the PP core radius)
 c
 c sample input fort.22 for silicon (LDA, linearized CV XC)
 c > 14.0 3 2 8 0.0  : z nc nv iexc rnlc
@@ -164,6 +168,7 @@ c defaults
       tnrl  =.false.
       tsic  =.false.
       tmcscf=.false.
+      tsicref=.false.
       tcore =.true.
       ivshift_auto=1
       vshift_in=0.d0
@@ -176,6 +181,9 @@ c defaults
 
 c input 
       read(20,'(a)',end=10,err=10) line20
+      read(line20,*,end=6,err=6) tdopsp,tnrl,tsic,tmcscf,tsicref
+      goto 9
+    6 tsicref=.false.
       read(line20,*,end=7,err=7) tdopsp,tnrl,tsic,tmcscf
       goto 9
     7 tmcscf=.false.
@@ -184,17 +192,28 @@ c input
     8 tsic=.false.
       read(line20,*,end=10,err=10) tdopsp,tnrl
     9 continue
-      if(tsic) then
-        read(20,'(a)',end=10,err=10) line20_2
+      if(tsic .and. tsicref) 
+     1  stop 'fhipp - stop: tsic and tsicref are exclusive'
+      if(tsic .or. tsicref) then
+        read(20,'(a)',end=95,err=95) line20_2
         if(index(line20_2,'auto') .gt. 0 .or.
      1     index(line20_2,'AUTO') .gt. 0) then
           ivshift_auto=1
         else
-          read(line20_2,*,end=10,err=10) vshift_in
+          read(line20_2,*,end=95,err=95) vshift_in
           ivshift_auto=0
         endif
-        read(line20_2,*,end=10,err=10)
+        read(line20_2,*,end=95,err=95)
      1    line20,(rcut_sic(i),i=1,4)
+   95 continue
+      endif
+      if(tsicref .and. ivshift_auto .ne. 0) then
+c       auto shift is defined w.r.t. an LDA reference, not available in
+c       sicref mode: keep the vacuum energy zero (V_shift = 0)
+        ivshift_auto=0
+        vshift_in=0.d0
+        write(ie,*) '& fhipp - warning: tsicref ignores auto',
+     &  ' shift, using V_shift = 0'
       endif
 
    10 sf=0.d0
@@ -263,12 +282,15 @@ c for frozen core calculation read core density
         tcore=.false.
       endif
 
-c all-electron calculation (always standard DFT; SIC applied in ncpp)
+c all-electron calculation
+c   standard mode:      tsic=.false., SIC applied additively in ncpp (BKP)
+c   tsicref mode:       AE atom solved self-consistently with Perdew-Zunger
+c                       SIC -> SIC orbitals/eigenvalues are the PP reference
       it=itmx
       call sratom(
      1    it,irl,igr,iexc,tcore,z,nc,nv,n,l,f,e,ninu,de
      1,   mmax,r,rpk,vi,rho,rhop,rhopp,dc,dcp,dcpp,uu
-     1,   .false.,e_sic,vorb)
+     1,   tsicref,e_sic,vorb)
 
       if(it.gt.itmx) 
      1   write(ie,*) '& fhipp - warning: potential not converged'
@@ -295,7 +317,7 @@ c core
         ekin_core=0.d0
         do i=1,nc
           ekin_core=ekin_core+f(i)*e(i)
-          if(tsic) then 
+          if(tsicref) then 
             ekin_core=ekin_core
      1        +f(i)*gltfmv(mmax,al,r,uu(1,i),vorb(1,i),uu(1,i))
             esic_core=esic_core+f(i)*e_sic(i)
@@ -308,7 +330,7 @@ c valence
       esic=0.d0
       do i=nc+1,nc+nv
         ekin=ekin+f(i)*e(i)
-        if(tsic) then 
+        if(tsicref) then 
           ekin=ekin+f(i)*gltfmv(mmax,al,r,uu(1,i),vorb(1,i),uu(1,i))
           esic=esic+f(i)*e_sic(i)
         endif
@@ -335,7 +357,8 @@ c output for all-electron calculation
      1    'exchange-correlation model', iexc,symxc 
       endif
 
-      if(tsic) write(iu,'(a30)')'self-interaction correction'
+      if(tsicref) write(iu,'(a30)')'SIC ref state (AE-SIC atom)'
+      if(tsic) write(iu,'(a30)')'self-interaction correction (additive)'
       if(tnrl) then
          write(iu,'(a30)')    'non-relativistic mode'
       else
@@ -351,6 +374,22 @@ c output for all-electron calculation
       do i=nstart,nc+nv
         write(iu,630) i,n(i),l(i),f(i),e(i)*ry2
       enddo
+
+      if(tsicref) then
+        write(iu,'(/a)')
+     &  '    === SIC all-electron reference atom (PZ-SIC) ==='
+        write(iu,'(/a,a)')
+     &  '  state   l     eps_SIC(eV)',
+     &  '    E_SIC_orb(Ha)'
+        do i=nstart,nc+nv
+          if(f(i) .gt. 0.d0) then
+            call labels(n(i),l(i),1,sn,sl,sm)
+            write(iu,'(3x,a2,4x,i2,3x,f13.4,3x,f12.5)')
+     &      sn//sl,l(i),e(i)*ry2,e_sic(i)
+          endif
+        enddo
+        write(iu,'(a30,2x,f16.5)') 'SIC energy correction',esic
+      endif
       
       write(iu,631) 
 c
@@ -615,8 +654,8 @@ c pseudopotentials
       call ncpp(iu,irl,iexc,z,zc,zv,lmax,i_pp_type,np,ep,fp,rc,vi
      1,  mmax,r
      1,  rnlc,dc,dcp,dcpp,rho,rhop,rhopp
-     1,  tsic,vsic,ups
-     1,  nv,n(nc+1),l(nc+1),e(nc+1),f(nc+1))
+     1,  tsic,vorb,ups
+     1,  nv,nc,n(nc+1),l(nc+1),e(nc+1),f(nc+1))
 
       write(iu,*) 
       write(iu,*) 'fhipp - done for input @'

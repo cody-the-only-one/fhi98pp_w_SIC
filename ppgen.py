@@ -5,14 +5,17 @@ Designed for minimal-input CLI use (e.g. by agents):
 
     python3 ppgen.py C                      # TM, LDA-PZ, scalar-relativistic, no SIC
     python3 ppgen.py C --sic                # also runs the SIC pass, V_shift = 0 (non-periodic default)
+    python3 ppgen.py C --sicref             # SIC as all-electron reference state (AE-SIC inversion)
     python3 ppgen.py Si --sic --vshift 3.2  # solid-state shift (periodic SiC-style setups)
+    python3 ppgen.py C --sicref --sicrc 4.0 4.5   # explicit SIC-term cutoff radii (Bohr, per l)
     python3 ppgen.py C --xc GGA_X_PBE+GGA_C_PBE --rc 1.5
     python3 ppgen.py C --compare input_files/c_pp.dat   # verify against a reference pp.dat
 
-For each pass (standard, plus SIC if --sic) it writes fort.22/fort.20 into an
+For each pass (standard, plus SIC if --sic, plus SIC-reference if --sicref)
+it writes fort.22/fort.20 into an
 isolated directory, runs fhipp.x, assembles the .cpi (psgen format), runs
 pslp.x (pseudoatom + ghost check), and writes a dft_code_book-format potential
-file <symbol>_pp.dat / sic_<symbol>_pp.dat:
+file <symbol>_pp.dat / sic_<symbol>_pp.dat / sicref_<symbol>_pp.dat:
     units **eV and Angstrom**, uniform grid r = 0 .. 10 A, step 0.01 A,
     layout: header (npoints step MaxL Zval), core-radius row,
     V_l(r) block (l = 0..MaxL), u_l(r) pseudo-wavefunction block.
@@ -211,6 +214,24 @@ def sic_summary(work):
     return (m.group(1) if m else None), rows
 
 
+def sicref_summary(work):
+    """Parse the sicref (SIC-as-reference-state) blocks of fort.23.
+
+    Returns (E_SIC_correction_Ha, [(l, label, eps_SIC_eV, rcut_bohr,
+             eps_match_eV, diff_mRy)] for occupied valence channels).
+    """
+    log = (work / "fort.23").read_text()
+    m = re.search(r"SIC energy correction\s+(-?[\d.]+)", log)
+    labels = {int(r[1]): r[0] for r in re.findall(
+        r"^\s*(\d[a-z])\s+(\d)\s+(-?[\d.]+)\s+(-?[\d.]+)", log, re.M)}
+    rc = re.findall(r"(?m)^\s*(\d)\s+(\d+\.\d+)\s+(-?\d+\.\d+)\s+"
+                    r"(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$",
+                    log.split("SIC reference state: inversion")[-1])
+    out = [(int(c[0]), labels.get(int(c[0]), f"l{c[0]}"), c[2], c[1], c[3], c[4])
+           for c in rc]
+    return (m.group(1) if m else None), out
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Minimal-input Troullier-Martins PP generation (see examples in --help)")
@@ -218,6 +239,12 @@ def main():
     ap.add_argument("--xc", default="3", help="iexc token; default 3 = LDA-PZ "
                                               "(also 8=PW91, 6=PBE, or any LibXC name/pair)")
     ap.add_argument("--sic", action="store_true", help="also run the SIC pass")
+    ap.add_argument("--sicref", action="store_true",
+                    help="also run the SIC-reference pass: all-electron atom solved with "
+                         "Perdew-Zunger SIC and used as the PP reference state")
+    ap.add_argument("--sicrc", nargs="*", type=float, default=[],
+                    help="up to 4 SIC-term cutoff radii (Bohr) for --sicref, one per l "
+                         "(0 or omitted = automatic bisection to 1e-2 Ry eigenvalue match)")
     ap.add_argument("--vshift", default="0", help="SIC V_shift in eV, or 'auto' "
                                                   "(default 0 — correct for non-periodic systems)")
     ap.add_argument("--rc", type=float, default=None,
@@ -238,24 +265,38 @@ def main():
     base = Path(args.outdir) if args.outdir else Path.cwd() / f"ppgen_{sym}"
     base.mkdir(parents=True, exist_ok=True)
 
-    for tag, sic in [("std", False)] + ([("sic", True)] if args.sic else []):
+    passes = [("std", False, False)]
+    if args.sic:
+        passes.append(("sic", True, False))
+    if args.sicref:
+        passes.append(("sicref", False, True))
+    for tag, sic, sicref in passes:
         wd = base / tag
         wd.mkdir(exist_ok=True)
         (wd / "fort.22").write_text(ini_text)
         (wd / f"{sym}.ini").write_text(ini_text)
-        tokens = [".t.", ".t." if args.nonrel else ".f."] + ([" .t."] if sic else [])
-        (wd / "fort.20").write_text(" ".join(tokens) + "\n" + (f"{args.vshift}\n" if sic else ""))
+        if sicref:
+            nrl = ".t." if args.nonrel else ".f."
+            radii = (args.sicrc + [0.0] * 4)[:4]
+            (wd / "fort.20").write_text(
+                f".t. {nrl} .f. .f. .t.\n{args.vshift} " +
+                " ".join(f"{r:.2f}" for r in radii) + "\n")
+        else:
+            tokens = [".t.", ".t." if args.nonrel else ".f."] + ([" .t."] if sic else [])
+            (wd / "fort.20").write_text(" ".join(tokens) + "\n"
+                                        + (f"{args.vshift}\n" if sic else ""))
         run_exe(SRC / "fhipp.x", wd)
         log = (wd / "fort.23").read_text()
         ae = re.search(r"=== all-electron atom ===.*?total energy\s+(-?[\d.]+)", log, re.S)
         chans, max_rc, zval = read_channels(wd)
-        stem = f"{sym}_sic" if sic else sym
+        stem = f"{sym}_sicref" if sicref else (f"{sym}_sic" if sic else sym)
+        ppname = (f"sicref_{sym}_pp.dat" if sicref
+                  else (f"sic_{sym}_pp.dat" if sic else f"{sym}_pp.dat"))
         cpi = base / f"{stem}.cpi"
         npot = assemble_cpi(wd, cpi)
         aep = base / f"{stem}.aep"
         shutil.copy(wd / "fort.37", aep)
-        write_dftcode_pp(chans, base / (f"sic_{sym}_pp.dat" if sic else f"{sym}_pp.dat"),
-                         zval, max_rc)
+        write_dftcode_pp(chans, base / ppname, zval, max_rc)
         pa_e, ngood, nbad = pslp_check(base, stem, wd / "fort.22", cpi, aep, npot)
         line = (f"SUMMARY[{tag}] xc={args.xc} AE_Etot={ae.group(1) if ae else '?'} Ha "
                 f"pseudoatom={pa_e} Ha channels={npot} ghost_ok={ngood} ghost_bad={nbad}")
@@ -263,8 +304,13 @@ def main():
             sE, rows = sic_summary(wd)
             line += (f" E_SIC={sE} Ha [" +
                      " ".join(f"{r[0]}:LDA{r[2]}/SIC{r[3]}eV" for r in rows) + "]")
+        if sicref:
+            sE, chans_sic = sicref_summary(wd)
+            line += (f" E_SIC_corr={sE} Ha [" +
+                     " ".join(f"{c[1]}:eps{c[2]}/match{c[4]}/rc{c[3]}"
+                              for c in chans_sic) + "]")
         print(line)
-        print(f"  files: {(base / (f'sic_{sym}_pp.dat' if sic else f'{sym}_pp.dat')).name}, "
+        print(f"  files: {(base / ppname).name}, "
               f"{stem}.cpi, {stem}.aep, {stem}.test (in {base})")
 
     if args.compare:

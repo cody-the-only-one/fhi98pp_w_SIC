@@ -262,6 +262,34 @@ In both Baumeier, Kr\"uger, and Pollmann (\textit{Phys.\ Rev.\ B} \textbf{73}, 1
     \item \textit{Control over the asymptotic tail:} Keeping $V_\alpha^{\text{SIC}}(r)$ as an explicit additive correction on top of $V_l^{\text{ps}}(r)$ allows it to be shifted ($V_{\text{shift}}$) and smoothly truncated ($\exp[-(r/r_l)^7]$) for solid-state transferability without disturbing the norm-conserving core region ($r < r_c$).
 \end{itemize}
 
+\paragraph{Update: \texttt{tsicref} mode --- SIC \emph{as} the reference state.}
+The objections above motivated the default BKP workflow, but the package now
+also implements the direct alternative as an opt-in mode (\texttt{fort.20}
+line~1, 5th token \texttt{tsicref}, exposed as \texttt{ppgen.py --sicref}):
+the all-electron atom is solved self-consistently with Perdew--Zunger SIC
+(\texttt{sratom} with \texttt{tsic = .true.}, per-orbital potentials
+$V_{\alpha,\text{eff}}^{\text{SIC}} = V_{\text{eff}} - V_{\text{H}}[n_\alpha] - V_{\text{xc}}[n_\alpha]$,
+all occupied orbitals), and the Hamann/Troullier--Martins inversion is
+carried out \emph{against the SIC orbitals and eigenvalues}. The orbital
+dependence is handled channel by channel: each occupied $l$ channel inverts
+against its own reference potential
+$V_l^{\text{ref}}(r) = V_{\text{eff}}(r) - V_{\alpha}^{\text{SIC}}(r)\exp[-(r/r_{\text{cut},l})^7]$,
+where $r_{\text{cut},l}$ is bisected (same $10^{-2}\,\text{Ry}$ criterion as
+\texttt{ncpp\_sic}) to the smallest radius whose truncated channel orbital
+still reproduces the pure AE-SIC eigenvalue. Because the reference orbital
+solves exactly this cutoff potential, the inversion is self-consistent by
+construction: the pseudoatom reproduces the (cutoff) SIC eigenvalue and the
+SIC orbital outside $r_c$, the SIC term dies out smoothly before the bond
+region, and the ionic tail remains the plain $-Z_{\text{val}}/r$ (the
+$-1/r$ objection is resolved by the same truncation argument as above).
+$V_{\text{shift}}$ is applied as a uniform constant to all channels. Verified:
+C~$2s/2p$ $\varepsilon^{\text{SIC}} = -18.98/-10.66\,\text{eV}$
+($r_{\text{cut}} \approx 3.88/4.42$~Bohr); Si~$3s/3p$
+$r_{\text{cut}} \approx 4.75/5.92$~Bohr (close to the BKP auto radii); no
+ghost states in \texttt{pslp.x}. The additive \texttt{tsic} (BKP) mode is
+unchanged; the two modes are mutually exclusive per run and can be compared
+by running both.
+
 \subsubsection{Modifying Atomic SIC Pseudopotentials for Solids: The \texorpdfstring{$-2/r$}{-2/r} Tail, \texorpdfstring{$V_{\text{shift}}$}{V\_shift}, and Cutoff Function}
 As noted in Sec.~II.B of \textit{Phys.\ Rev.\ B} \textbf{73}, 195205 (2006) (and detailed in Vogel, Kr\"uger, and Pollmann, \textit{Phys.\ Rev.\ B} \textbf{54}, 5495 (1996), Ref.~21), the raw atomic SIC potentials $V_\alpha^{\text{SIC}}([n_\alpha], r)$ cannot be used directly in extended solids:
 \begin{equation}

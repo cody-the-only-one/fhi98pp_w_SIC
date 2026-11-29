@@ -28,8 +28,10 @@ c
 
       logical  tsic
       real*8   esic(ms),vsic(mx,ms),dorb(mx,2),dnil(mx,2)
-      real*8   blcom
-      real*8   vxc_spin(mx,2),vglob(mx),vsic_old(mx,ms)
+      real*8   blcom,blsic
+      real*8   vglob(mx)
+      real*8   veso(mx),vxco(mx),dorbp(mx),dorbpp(mx)
+      real*8   eeelo,exo,eco,evxco
       external dmelm
 c
       imx=it
@@ -43,6 +45,12 @@ c sic initialize
         dorb(i,2)=0.d0
         dnil(i,1)=0.d0
         dnil(i,2)=0.d0
+      enddo
+      do i=1,nc+nv
+        esic(i)=0.d0
+        do j=1,mmax
+          vsic(j,i)=0.d0
+        enddo
       enddo
 c
 c begin, bl is the mxing factor for the potential in the
@@ -95,6 +103,46 @@ c radial variable
      1               -3.d0*u(j)) +(upp(j)-al*up(j))*u(j)/als )
             enddo
           endif
+c
+c sic: self-repulsion potential of orbital i, v_sic_i = v_H[n_i] + v_xc[n_i]
+c      (subtracted from the global potential when solving orbital i).
+c      Perdew-Zunger SIC, fully (spin-)polarized orbital density,
+c      same machinery as psatom_sic (src/sic.f).
+          if(tsic .and. f(i) .gt. 0.d0) then
+            do j=1,nin
+              dorb(j,1)=(u(j)/r(j))**2
+            enddo
+            do j=nin+1,mmax
+              dorb(j,1)=0.d0
+            enddo
+            if(igr .eq. 1) then
+              do j=1,nin
+                dorbp(j)=2.d0*(up(j)/al-u(j))*u(j)/r(j)**3
+                dorbpp(j)=2.d0*((up(j)/al-u(j))*(up(j)/al-3.d0*u(j))
+     &              +(upp(j)-al*up(j))*u(j)/als)/r(j)**4
+              enddo
+              do j=nin+1,mmax
+                dorbp(j)=0.d0
+                dorbpp(j)=0.d0
+              enddo
+            else
+              do j=1,mmax
+                dorbp(j)=0.d0
+                dorbpp(j)=0.d0
+              enddo
+            endif
+            call vestat(mmax,1.d0,eeelo,r,dorb(1,1),veso,.true.)
+            call vexcor_pol(iexc,mmax,r,dorb(1,1),dorbp,dorbpp,
+     &                      vxco,evxco,exo,eco,.true.)
+            blsic=1.d0
+            if(it .gt. 1) blsic=min(0.70d0,0.4d0*sqrt(float(it)))
+            do j=1,mmax
+              vsic(j,i)=blsic*(veso(j)+vxco(j))
+     &            +(1.d0-blsic)*vsic(j,i)
+            enddo
+            esic(i)=-(0.5d0*eeelo+exo+eco)
+          endif
+c
 
           if(i .eq. nc) then
             do j=1,ninmx
@@ -128,27 +176,6 @@ c make total density rho()
           rhop(i)=rhop(i)/r(i)**3 +dcp(i)
           rhopp(i)=rhopp(i)/r(i)**4 +dcpp(i)
         enddo
-c
-c sic potentials
-        if(tsic) then
-          do i=nstart,nc+nv
-            do j=1,mmax
-              dorb(j,1)=(uu(j,i)/r(j))**2
-            enddo
-            call vestat(mmax,1.d0,eeel,r,dorb(1,1),ves,tconv)
-c only LSDA no GGA here, 3 corresponds to xc option 8 
-c           call vexcos(3,ninu(i),mmax,r,dorb,dnil,dnil,
-c    1        vxc_spin,eexc,ex,ec,tconv)
-            call dadv(mx,1,mmax,ves,vxc_spin(1,1),vsic(1,i))
-            if(it .gt. 1) then
-              do j=1,mmax
-                vsic(j,i)=bl*vsic(j,i)+blcom*vsic_old(j,i)
-              enddo
-            endif
-            call dcpv(mx,1,mmax,vsic(1,i),vsic_old(1,i))
-            esic(i)=-(0.5*eeel+ex+ec)
-          enddo
-        endif
 c
 c global effective potential
         call vestat(mmax,sf-z,eeel,r,rho,ves,.false.)

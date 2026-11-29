@@ -30,7 +30,12 @@ c dc() .......... core charge density
 c dcp() ......... dto. 1st derivative
 c dcpp() ........ dto. 2nd derivative
 c tsic .......... flag for self-interaction corrected pseudopotentials
-c vorb() ........ orbitwise sic corrections to the effective potential
+c                 (additive BKP correction on standard LDA-based PPs)
+c tsicref ....... via common/sicopt: SIC as all-electron reference state.
+c                 The AE atom (sratom) was solved with Perdew-Zunger SIC;
+c                 inversion uses the SIC channel potential
+c                 v - v_sic,ref(r)*exp(-(r/rcut_sic)^7) per occupied channel
+c vorb() ........ orbitwise sic self-repulsion potentials v_H[n_i]+v_xc[n_i]
 c
 c output
 c dc() .......... model core charge density (if any)
@@ -53,7 +58,7 @@ c***********************************************************************
      1,  mmax,r
      1,  rnlc,dc,dcp,dcpp,rho,rhop,rhopp
      1,  tsic,vorb,ups
-     1,  nval,nae,lae,eae,fae)
+     1,  nval,ncore,nae,lae,eae,fae)
 
       implicit none
       include  'parameter.h'
@@ -61,10 +66,14 @@ c***********************************************************************
    
       real*8    eps_cut
       parameter (eps_cut=1.d-3)
+c     sicref: bisection tolerance 10^-2 Ry = 0.005 Ha for reproducing the
+c     pure AE-SIC eigenvalue with the cutoff SIC channel potential
+      real*8    tol_sic
+      parameter (tol_sic=0.005d0)
 
       character spp*20,symz*2,symxc*40
       integer   iu,i,iexc,j,l,l1,lmax,mch,mchf,mmax,mode,nin,ninmx,nrc
-      integer   irl,iequidensity,io
+      integer   irl,iequidensity,io,ist
       integer   np(ms),i_pp_type(ms),ninu(ms),modmap(7)
       real*8    al,als,amesh,ekin,ex,ec,eeel,eeig,eexc,etest,gam,gpr
       real*8    umch,uld,etot,evps,zin,zc,zv,cval,tc,t1,t2,fmom,dmelm
@@ -75,11 +84,13 @@ c***********************************************************************
       real*8    drh(mx,ms),drhp(mx,ms),drhpp(mx,ms),ups(mx,ms)
       real*8    vps(mx,ms),wa(mx),wb(mx),uu(mx,ms),vscr(mx,ms)
       real*8    vunscr(mx),vl,vh,bl,bh
+      real*8    vch(mx),ubin(mx),sic_rc(5),sic_ep(5)
+      real*8    rcsic,eps_p,rc_lo,rc_hi,rc_mid,xval,etrial_s
 
-      integer   nval,nae(ms),lae(ms)
+      integer   nval,ncore,nae(ms),lae(ms)
       real*8    eae(ms),fae(ms)
 
-      logical   tsic,tdo(10)
+      logical   tsic,tsicref,tdo(10)
       integer   icut(10)
       real*8    rshift,rcut,e_sic,epot_sic,epot_sic_ref,emax,fwidth
       real*8    vesi(mx),vxc_spin(mx,2),dorb(mx,2),dnil(mx,2)
@@ -87,7 +98,7 @@ c***********************************************************************
       real*8    dc_mod(mx),dcp_mod(mx),dcpp_mod(mx)
       integer   ivshift_auto
       real*8    vshift_in,rcut_sic(5)
-      common/sicopt/vshift_in,rcut_sic,ivshift_auto
+      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref
 
 csic exchange-correlation energy pp
       real*8    des
@@ -158,6 +169,21 @@ c null charge accumulator & derivatives
      1      /'                                 all-electron     pseudo')
 
 c loop to construct pseudopotential for each state
+c
+c sicref: uniform reference shift (Hartree); 'auto' is not defined for a
+c pure SIC reference (fhipp already forces V_shift = 0 in that case)
+      if(tsicref) then
+        if(ivshift_auto .ne. 0) then
+          rshift=0.d0
+        else
+          rshift=vshift_in/ry2
+        endif
+        do l1=1,lmax+1
+          sic_rc(l1)=0.d0
+          sic_ep(l1)=0.d0
+        enddo
+      endif
+c
       do l1=1,lmax+1
         l=l1-1
         etest=e(l1)
@@ -170,8 +196,93 @@ c loop to construct pseudopotential for each state
           if(i_pp_type(l1) .eq. 2) mch=nrc+1
         endif
 
-c full potential solution
-        call dftseq(mode,zin,mmax,r,np(l1),l,wm,v,wa,wb,
+c --- sicref: reference channel potential
+c     v_l(r) = v_AE(r) - v_sic,ref(r) * exp(-(r/rcut_l)^7)
+c     using the AE-SIC (Perdew-Zunger) self-repulsion potential of the
+c     occupied reference state of this channel. rcut_l (input rcut_sic,
+c     Bohr) is reduced by bisection to the smallest radius whose truncated
+c     channel potential still reproduces the pure AE-SIC eigenvalue within
+c     1e-2 Ry, so the SIC term vanishes smoothly beyond rcut_l and the
+c     ionic pseudopotential keeps the plain -Z_val/r Coulomb tail.
+c     With this v_l the Troullier-Martins / Hamann inversion below is
+c     exact: the pseudoatom reproduces the reference eigenvalue and the
+c     SIC orbital by construction.
+        do i=1,mmax
+          vch(i)=v(i)
+        enddo
+        if(tsicref .and. f(l1) .gt. 0.d0) then
+          ist=0
+          do i=1,nval
+            if(lae(i) .eq. l) ist=i
+          enddo
+c         vorb columns are indexed by full state number: add core offset
+          if(ist .gt. 0) ist=ist+ncore
+          if(ist .gt. 0) then
+            eps_p=e(l1)
+            sic_ep(l1)=eps_p
+            if(rcut_sic(l1) .gt. 0.d0) then
+c             user-specified cutoff radius: use as given
+              rcsic=rcut_sic(l1)
+            else
+              rc_lo=rc(l1)
+              rc_hi=20.0d0
+c             shallow end: SIC term truncated at the PP core radius
+              do i=1,mmax
+                xval=r(i)/rc_lo
+                if(xval .gt. 5.d0) then
+                  fcut(i)=0.d0
+                else
+                  fcut(i)=exp(-xval**7)
+                endif
+                vch(i)=v(i)-vorb(i,ist)*fcut(i)
+              enddo
+              etrial_s=eps_p
+              call dftseq(irl,zin,mmax,r,np(l1),l,wm,vch,wa,wb,
+     1          nin,mch,uldf,etrial_s,ubin,up,upp)
+              if(abs(etrial_s-eps_p) .gt. tol_sic) then
+c               bisect for the smallest radius within tolerance
+                do j=1,30
+                  rc_mid=0.5d0*(rc_lo+rc_hi)
+                  do i=1,mmax
+                    xval=r(i)/rc_mid
+                    if(xval .gt. 5.d0) then
+                      fcut(i)=0.d0
+                    else
+                      fcut(i)=exp(-xval**7)
+                    endif
+                    vch(i)=v(i)-vorb(i,ist)*fcut(i)
+                  enddo
+                  etrial_s=eps_p
+                  call dftseq(irl,zin,mmax,r,np(l1),l,wm,vch,wa,wb,
+     1              nin,mch,uldf,etrial_s,ubin,up,upp)
+                  if(abs(etrial_s-eps_p) .le. tol_sic) then
+                    rc_hi=rc_mid
+                  else
+                    rc_lo=rc_mid
+                  endif
+                enddo
+                rcsic=rc_hi
+              else
+                rcsic=rc_lo
+              endif
+            endif
+            sic_rc(l1)=rcsic
+c           final channel potential at the selected cutoff radius
+            do i=1,mmax
+              xval=r(i)/rcsic
+              if(xval .gt. 5.d0) then
+                fcut(i)=0.d0
+              else
+                fcut(i)=exp(-xval**7)
+              endif
+              vch(i)=v(i)-vorb(i,ist)*fcut(i)
+            enddo
+          endif
+        endif
+
+c full potential solution (in the reference channel potential vch,
+c equal to v except for sicref occupied channels)
+        call dftseq(mode,zin,mmax,r,np(l1),l,wm,vch,wa,wb,
      1    ninu(l1),mch,uldf,e(l1),uu(1,l1),up,upp)
 
         ninmx=max(ninmx,ninu(l1))
@@ -193,9 +304,9 @@ c call potential subroutines
         call dcpv(mx,1,mmax,uu(1,l1),u)
         if(i_pp_type(l1) .eq. 1) then
           call hamann(iu,0.d0,epspp,l,rc(l1),e(l1),mode,mchf,mmax,r,
-     1      u,up,upp,v,vps(1,l1))
+     1      u,up,upp,vch,vps(1,l1))
         else if(i_pp_type(l1) .eq. 2) then
-          call tromar(l,rc(l1),nrc,e(l1),mmax,r,u,up,upp,v,vps(1,l1))
+          call tromar(l,rc(l1),nrc,e(l1),mmax,r,u,up,upp,vch,vps(1,l1))
         else
           stop 'ncpp - pseudopotential scheme not implemented'
         endif
@@ -244,7 +355,8 @@ c excess occupied states
      1        nin,mch,uldf,etest,u,up,upp)
             gam=etest
 c for consistent unscreening: augment density w/ full potential wavefunction
-            call dftseq(irl,0.d0,mmax,r,nae(i),l,wm,v,wa,wb,
+c (in sicref mode use the SIC channel potential, as for the reference state)
+            call dftseq(irl,0.d0,mmax,r,nae(i),l,wm,vch,wa,wb,
      1        nin,mch,uldf,gam,u,up,upp)
 
             do j=1,nin
@@ -266,6 +378,24 @@ c for consistent unscreening: augment density w/ full potential wavefunction
         enddo
 
       enddo
+
+c sicref: summary of SIC reference-state channel construction
+      if(tsicref) then
+        write(iu,'(/a)')
+     &  '     === SIC reference state: inversion vs AE-SIC ==='
+        write(iu,'(/a,a)')
+     &  '  l   rcut_SIC(Bohr)  eps_SIC_AE(eV)',
+     &  '  eps_match(eV)   diff(mRy)   target+V_shift(eV)'
+        do l1=1,lmax+1
+          if(sic_rc(l1) .gt. 0.d0) then
+            write(iu,'(i3,3x,f10.4,4x,f14.4,3x,f14.4,'
+     &      // '3x,f10.3,3x,f14.4)')
+     &      l1-1,sic_rc(l1),sic_ep(l1)*ry2,e(l1)*ry2,
+     &      2000.d0*(e(l1)-sic_ep(l1)),(e(l1)+rshift)*ry2
+          endif
+        enddo
+        write(iu,'(a30,2x,f16.5)') 'SIC V_shift (eV)',rshift*ry2
+      endif
 
 c pseudopotentials done
 
@@ -357,6 +487,19 @@ c enforce coulomb like tail beyond rcut_global
           dcp_mod(i)=0.d0
           dcpp_mod(i)=0.d0
         enddo
+      endif
+
+c sicref: uniform reference shift V_shift on all ionic channels (constant
+c potential offset -> every downstream eigenvalue moves by V_shift; the
+c SIC term itself is already contained in the channel potentials above)
+      if(tsicref .and. abs(rshift) .gt. 0.d0) then
+        do l1=1,lmax+1
+          do i=1,mmax
+            vps(i,l1)=vps(i,l1)+rshift
+            vscr(i,l1)=vscr(i,l1)+rshift
+          enddo
+        enddo
+        evps=evps+rshift*cval
       endif
 
 c apply self-interaction correction (PRB 73, 195205) to ionic pseudopotentials
