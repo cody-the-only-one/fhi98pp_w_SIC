@@ -125,9 +125,10 @@ async function initForm() {
   $("#f_vshiftmode").addEventListener("change", () =>
     $("#f_vshift").disabled = $("#f_vshiftmode").value === "auto");
   document.querySelectorAll("input[name=sic_mode]").forEach(rb =>
-    rb.addEventListener("change", () =>
-      $("#sicref_hint").style.display =
-        (document.querySelector("input[name=sic_mode]:checked") || {}).value === "sicref" ? "" : "none"));
+    rb.addEventListener("change", () => {
+      $("#f_sic").checked = true;  // picking a mode implies enabling SIC
+      $("#sicref_hint").style.display = rb.value === "sicref" ? "" : "none";
+    }));
   $("#f_sppdef").addEventListener("change", () => renderChannels());
   $("#f_lmax").addEventListener("change", () => renderChannels());
   states = [{ n: 1, l: 0, f: 2 }, { n: 2, l: 0, f: 2 }, { n: 2, l: 1, f: 2 }];
