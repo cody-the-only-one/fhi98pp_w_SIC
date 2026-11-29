@@ -74,6 +74,14 @@ exp[&minus;(r/r<sub>l</sub>)<sup>7</sup>]. Cutoff radii r<sub>l</sub> are found
 automatically by bisection unless explicit values (in Bohr) are given.</p>
 <p>The resulting transferable SIC pseudopotentials are written to the normal
 output (fort.40-44 &rarr; .cpi), so downstream DFT codes use them with zero extra cost.</p>
+<p><b>Two modes:</b> <i>additive</i> (default, BKP 2006) - the all-electron reference stays
+standard DFT and the SIC term is added on top in the pseudoatom (fort.20 third logical
+<code>.t.</code>). <i>SIC reference state</i> (<code>tsicref</code>, fifth logical) - the
+all-electron atom itself is solved with Perdew&ndash;Zunger SIC and the PP is inverted against
+V<sub>AE</sub><sup>SIC</sup>&minus;V<sub>SIC,ref</sub>&middot;exp[&minus;(r/r<sub>cut,l</sub>)<sup>7</sup>],
+so the pseudoatom reproduces the <b>AE-SIC eigenvalues</b> directly; r<sub>cut,l</sub> is
+bisected to a 10<sup>&minus;2</sup> Ry match and an <code>auto</code> shift is ignored
+(V_shift = 0). The two modes are exclusive.</p>
 """
 
 NOTES = {

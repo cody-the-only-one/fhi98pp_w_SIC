@@ -108,6 +108,16 @@
   <h3>4 &middot; Self-interaction correction (SIC)</h3>
   <label class="rowline" style="margin-top:0"><input type="checkbox" id="f_sic"> enable
     orbital-dependent SIC (fort.20: third logical = .t.)</label>
+  <div class="rowline" style="margin:2px 0 8px; flex-wrap:wrap">
+    <label style="margin:0 12px 0 0"><input type="radio" name="sic_mode" value="additive" checked>
+      <b>additive</b> (BKP 2006: standard DFT atom reference + SIC pseudoatom)</label>
+    <label style="margin:0"><input type="radio" name="sic_mode" value="sicref">
+      <b>SIC reference state</b> (AE atom solved with PZ-SIC; PP inverted against it)</label>
+  </div>
+  <p class="muted" id="sicref_hint" style="display:none;margin:0 0 8px">In reference-state mode the
+    all-electron reference itself is SIC-corrected; the SIC term is subtracted from the AE potential
+    and smoothly cut off at r<sub>cut,&#8203;l</sub> (automatic bisection to a 10<sup>&minus;2</sup> Ry
+    eigenvalue match). <code>auto</code> shift is ignored — V_shift = 0 keeps the vacuum energy zero.</p>
   <div class="grid2">
     <div><label>V_shift</label>
       <select id="f_vshiftmode"><option value="auto">auto</option><option value="num">number (eV)</option></select></div>

@@ -124,6 +124,10 @@ async function initForm() {
     derivatives.</p>`;
   $("#f_vshiftmode").addEventListener("change", () =>
     $("#f_vshift").disabled = $("#f_vshiftmode").value === "auto");
+  document.querySelectorAll("input[name=sic_mode]").forEach(rb =>
+    rb.addEventListener("change", () =>
+      $("#sicref_hint").style.display =
+        (document.querySelector("input[name=sic_mode]:checked") || {}).value === "sicref" ? "" : "none"));
   $("#f_sppdef").addEventListener("change", () => renderChannels());
   $("#f_lmax").addEventListener("change", () => renderChannels());
   states = [{ n: 1, l: 0, f: 2 }, { n: 2, l: 0, f: 2 }, { n: 2, l: 1, f: 2 }];
@@ -238,6 +242,7 @@ function collect() {
     tnrl: $("#f_tnrl").checked,
     sic: sicOn ? {
       enabled: true,
+      mode: (document.querySelector("input[name=sic_mode]:checked") || { value: "additive" }).value,
       vshift: $("#f_vshiftmode").value === "auto" ? "auto" : String($("#f_vshift").value),
       rcuts,
     } : { enabled: false },
@@ -304,7 +309,8 @@ function renderResults(res) {
   if (res.pslp) tabs.push(["check", "Transferability check"]);
   const pslpSic = res.pslp && res.pslp.log &&
     (res.pslp.log.info.modes || []).some(m => m.startsWith("self-interaction"));
-  if ((res.fhipp && res.fhipp.log.sic) || (res.pslp && res.pslp.log && res.pslp.log.sic) || pslpSic)
+  if ((res.fhipp && (res.fhipp.log.sic || res.fhipp.log.sicref)) ||
+      (res.pslp && res.pslp.log && res.pslp.log.sic) || pslpSic)
     tabs.push(["sic", "SIC"]);
   tabs.push(["logs", "Logs & files"]);
 
@@ -687,6 +693,8 @@ function drawCheck(el, res) {
 }
 
 function drawSic(el, res) {
+  const sr = res.fhipp && res.fhipp.log && res.fhipp.log.sicref;
+  if (sr) { drawSicRef(el, res, sr); return; }
   const sic = (res.fhipp && res.fhipp.log.sic) || (res.pslp && res.pslp.log && res.pslp.log.sic);
   if (!sic) {
     const pl = res.pslp && res.pslp.log;
@@ -753,6 +761,80 @@ function drawSic(el, res) {
       xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: true,
       series: res.plots.ionic_pp.map((ch, i) => ({
         name: `l=${ch.l}`, color: SERIES_COLORS[i % 5], pts: ch.r.map((r, j) => [r, ch.v[j]]) })) });
+  }
+}
+
+function drawSicRef(el, res, sr) {
+  const fl = res.fhipp.log, pl = res.pslp && res.pslp.log;
+  let html = `<p class="muted"><b>SIC reference-state mode (tsicref):</b> the all-electron atom is
+    solved self-consistently with Perdew&ndash;Zunger SIC (per-orbital
+    &minus;V<sub>H</sub>[n<sub>i</sub>]&minus;V<sub>xc</sub>[n<sub>i</sub>] terms, ramped mixing).
+    The pseudopotential is then inverted against
+    V<sub>AE</sub><sup>SIC</sup>(r) = V<sub>AE</sub>(r) &minus; V<sub>SIC,ref</sub>(r)&middot;exp[&minus;(r/r<sub>cut</sub>)<sup>7</sup>],
+    so the <b>SIC eigenvalues themselves become the norm-conservation matching targets</b> —
+    the pseudoatom reproduces the AE-SIC levels (unlike additive-SIC mode, where the PP matches
+    the standard LDA eigenvalues and the SIC term is added on top).</p>`;
+  cards(el, [
+    ["AE-SIC total energy", fmt(fl.energies["total energy"], 6), "Ha"],
+    ["SIC energy correction", fmt(sr.e_sic_corr_Ha, 6), "Ha"],
+    ["V_shift applied", fmt(sr.vshift_eV, 4), "eV"],
+  ]);
+  if (sr.states.length) {
+    html += `<h4 style="margin:8px 0">All-electron SIC reference atom (PZ-SIC)</h4>
+      <table class="mini"><tr><th>state</th><th>l</th><th>&epsilon;<sub>SIC</sub> (eV)</th>
+      <th>E<sub>SIC,orb</sub> (Ha)</th></tr>`;
+    for (const s of sr.states)
+      html += `<tr><td>${s.state}</td><td>${s.l}</td><td>${fmt(s.e_sic_eV, 6)}</td>
+        <td>${fmt(s.e_sic_orb_Ha, 6)}</td></tr>`;
+    html += `</table>`;
+  }
+  if (sr.channels.length) {
+    html += `<h4 style="margin:10px 0">Inversion vs AE-SIC: SIC-term cutoff radii</h4>
+      <table class="mini"><tr><th>l</th><th>r<sub>cut,SIC</sub> (Bohr)</th>
+      <th>&epsilon;<sub>SIC,AE</sub> (eV)</th><th>&epsilon;<sub>match</sub> (eV)</th>
+      <th>diff (mRy)</th><th>target+V<sub>shift</sub> (eV)</th></tr>`;
+    for (const c of sr.channels)
+      html += `<tr><td>${c.l}</td><td>${fmt(c.rcut_bohr, 5)}</td><td>${fmt(c.e_sic_ae_eV, 6)}</td>
+        <td>${fmt(c.e_match_eV, 6)}</td><td>${fmt(c.diff_mRy, 3)}</td>
+        <td>${fmt(c.target_vshift_eV, 6)}</td></tr>`;
+    html += `</table>`;
+  }
+  if (res.plots && res.plots.ionic_pp)
+    html += `<h4 style="margin:10px 0">Ionic pseudopotentials (SIC-reference inversion)</h4>
+      <div class="chartwrap" id="ch_sicrefpp"></div>`;
+  if (pl && pl.states && pl.states.length && sr.states.length)
+    html += `<h4 style="margin:10px 0">Level diagram: AE-SIC reference vs pseudoatom</h4>
+      <div class="chartwrap" id="ch_sicreflv"></div>`;
+  el.insertAdjacentHTML("beforeend", html);
+  if (res.plots && res.plots.ionic_pp)
+    new FChart(document.getElementById("ch_sicrefpp"), {
+      title: "Ionic pseudopotentials from SIC-reference inversion V_l^ps(r) — Hartree",
+      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: false,
+      series: res.plots.ionic_pp.map((ch, i) => ({
+        name: `l=${ch.l}`, color: SERIES_COLORS[i % 5], pts: ch.r.map((r, j) => [r, ch.v[j]]) })) });
+  if (pl && pl.states && pl.states.length && sr.states.length) {
+    const lbl = s => `${s.n}${"spdf"[s.l]}`;
+    const paVal = pl.states.map(s => ({ label: lbl(s), eV: s.eV, l: s.l }));
+    const srVal = sr.states.filter(s => s.e_sic_eV != null);
+    // pseudoatom labels restart at n=1 (pseudo-2s shows as "1s"), so pair by
+    // same l and closest eigenvalue instead of by label
+    const pairs = [];
+    paVal.forEach((p, i) => {
+      let bj = -1, bd = Infinity;
+      srVal.forEach((s, j) => {
+        if (s.l !== p.l) return;
+        const d = Math.abs(s.e_sic_eV - p.eV);
+        if (d < bd) { bd = d; bj = j; }
+      });
+      if (bj >= 0) pairs.push([bj, i]);
+    });
+    new FLevels(document.getElementById("ch_sicreflv"), {
+      title: "AE-SIC reference eigenvalues vs pseudoatom eigenvalues — eV",
+      log: true,
+      columns: [
+        { name: "AE-SIC atom", color: "#d1611d", levels: srVal.map(s => ({ label: s.state, eV: s.e_sic_eV })) },
+        { name: "pseudoatom", color: "#0b6e99", levels: paVal },
+      ], pairs });
   }
 }
 

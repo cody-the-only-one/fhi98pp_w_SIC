@@ -164,15 +164,19 @@ def build_ini(cfg: dict) -> str:
 
 
 def build_fort20(cfg: dict) -> str:
-    """fort.20: 'tdopsp tnrl [tsic]' + optional SIC parameter line."""
+    """fort.20: 'tdopsp tnrl [tsic] [tmcscf] [tsicref]' + optional SIC parameter line."""
     tdopsp = not cfg.get("all_electron_only", False)   # .f. = all-electron only
     tnrl = bool(cfg.get("tnrl", False))                # .t. = non-relativistic
     sic = cfg.get("sic") or {}
     line1 = f"{LNUM[tdopsp]} {LNUM[tnrl]}"
     if sic.get("enabled"):
-        line1 += " .t."
         vshift = str(sic.get("vshift", "auto")).strip()
         rcuts = [str(x) for x in (sic.get("rcuts") or []) if str(x).strip() != ""]
+        if sic.get("mode") == "sicref":
+            # tsicref is the 5th token and exclusive with tsic; earlier tokens must be explicit
+            line1 += " .f. .f. .t."
+        else:
+            line1 += " .t."
         line2 = vshift + (" " + " ".join(rcuts) if rcuts else "")
         return line1 + "\n" + line2 + "\n"
     return line1 + "\n"
@@ -305,6 +309,39 @@ def parse_common_log(text: str) -> dict:
     return out
 
 
+SICREF_STATE_RE = re.compile(
+    r"^\s*(\d[a-z])\s+(\d)\s+(-?\d+\.\d+)\s+(-?[\d.]+)\s*$")
+SICREF_CHAN_RE = re.compile(
+    r"^\s*(\d)\s+(\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
+
+
+def parse_sicref_block(text: str) -> dict | None:
+    """SIC-reference-state mode (tsicref): AE atom solved with PZ-SIC; the PP
+    inversion references the AE-SIC eigenvalues, with the SIC term cut off at
+    rcut_l (bisection to 1e-2 Ry). Returns None unless the sicref blocks exist."""
+    if "SIC all-electron reference atom" not in text and "SIC reference state: inversion" not in text:
+        return None
+    d = {"e_sic_corr_Ha": grab(text, "SIC energy correction"),
+         "vshift_eV": grab(text, "SIC V_shift (eV)"),
+         "states": [], "channels": []}
+    seg = text.split("SIC reference state: inversion")[0]
+    seg = seg.split("SIC all-electron reference atom")[-1]
+    for line in seg.splitlines():
+        m = SICREF_STATE_RE.match(line)
+        if m:
+            d["states"].append({"state": m.group(1), "l": int(m.group(2)),
+                                "e_sic_eV": _f(m.group(3)), "e_sic_orb_Ha": _f(m.group(4))})
+    if "SIC reference state: inversion" in text:
+        seg = text.split("SIC reference state: inversion", 1)[1]
+        for line in seg.splitlines():
+            m = SICREF_CHAN_RE.match(line)
+            if m:
+                d["channels"].append({"l": int(m.group(1)), "rcut_bohr": _f(m.group(2)),
+                                      "e_sic_ae_eV": _f(m.group(3)), "e_match_eV": _f(m.group(4)),
+                                      "diff_mRy": _f(m.group(5)), "target_vshift_eV": _f(m.group(6))})
+    return d
+
+
 def parse_fhipp_log(text: str) -> dict:
     d = parse_common_log(text)
     d["pp_mode"] = None
@@ -331,6 +368,7 @@ def parse_fhipp_log(text: str) -> dict:
                 "slope_test": _f(m.group(8)),
             })
     d["sic"] = parse_sic_block(text)
+    d["sicref"] = parse_sicref_block(text)
     return d
 
 
