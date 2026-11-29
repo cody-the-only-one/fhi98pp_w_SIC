@@ -23,6 +23,16 @@ app = Flask(__name__, static_folder="static")
 app.json.sort_keys = False
 
 
+@app.after_request
+def _static_no_cache(resp):
+    """Revalidate JS/CSS on every load: browsers otherwise apply heuristic
+    caching to Flask dev-server static files and can serve stale scripts
+    after an app update (index.html itself is a navigation, so it is fresh)."""
+    if request.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
