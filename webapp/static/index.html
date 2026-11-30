@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FHI98PP Pseudopotential Workshop — LibXC + SIC</title>
 <link rel="stylesheet" href="/static/style.css">
-<script src="/static/charts.js?v=20261129b"></script>
+<script src="/static/charts.js?v=20261129c"></script>
 </head>
 <body>
 <header>
@@ -125,7 +125,10 @@
     channel potential, but the self-repulsion term is <b>added back</b> after unscreening: the ionic PP
     is a plain norm-conserving pseudopotential (tail &minus;Z<sub>val</sub>/r, no SIC operator, no
     cutoff, V_shift fixed 0). A self-consistent SIC pseudoatom verifies that the bare PP reproduces the
-    AE-SIC levels, so a downstream SIC calculation applies the self-repulsion exactly once.</p>
+    AE-SIC levels, so a downstream SIC calculation applies the self-repulsion exactly once.
+    <b>This is the correct mode for the grid-based DFT code's <code>full_sic</code> mode</b>,
+    which applies the SIC operator itself: feed it the bare PP, never an additive/sicref PP
+    (that double-counts the self-repulsion and grossly over-binds).</p>
     <label class="rowline" style="margin:0"><input type="checkbox" id="f_sicpsavg">
       invert against the occupation-weighted <b>spherical-average</b> SIC potential
       (default: per-orbital Janak potential)</label>
@@ -327,6 +330,6 @@ settings in a total-energy code.</p>
 </section>
 
 </main>
-<script src="/static/app.js?v=20261129b"></script>
+<script src="/static/app.js?v=20261129c"></script>
 </body>
 </html>

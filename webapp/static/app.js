@@ -858,7 +858,8 @@ function drawSicPs(el, res, sp) {
     envelope, V_shift&nbsp;=&nbsp;0. A self-consistent full-range SIC pseudoatom built from the bare
     PP verifies the construction: its SIC eigenvalues reproduce the AE-SIC reference (small residuals
     from pseudization / nonlinear core), while its plain (no-SIC) eigenvalues sit near the LDA values.
-    A downstream SIC calculation then applies the self-repulsion exactly once &mdash; no double counting.</p>`;
+    A downstream SIC calculation then applies the self-repulsion exactly once &mdash; no double counting.
+    <b>Bare-PP SIC is the correct PP choice for the grid-based DFT code's <code>full_sic</code> mode.</b></p>`;
   cards(el, [
     ["AE-SIC total energy", fmt(fl.energies["total energy"], 6), "Ha"],
     ["SIC energy correction", fmt(sp.e_sic_corr_Ha, 6), "Ha"],

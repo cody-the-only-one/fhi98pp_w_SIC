@@ -57,6 +57,11 @@ nonzero shift is only correct for periodic solids.
   code applies its own SIC per valence orbital — the self-repulsion then enters
   exactly once; adding SIC on top of a BKP-style (`--sic`) or SIC-in-the-
   reference (`--sicref`) PP would double-count it.
+  **In particular, `--sicps` is the correct method for the grid-based DFT code's
+  `full_sic` mode**, which applies the orbital-dependent SIC operator itself:
+  feed it the bare potential (`sicps_<sym>_pp.dat` / `<sym>_sicps.cpi`). Feeding
+  it a `--sic` or `--sicref` PP counts the self-repulsion twice and grossly
+  over-binds (C 2s/2p come out at −24.7/−16.0 eV instead of −19.0/−10.7 eV).
 
 **Mutually exclusive per run.** A single `fhipp.x` invocation cannot do both
 (`fort.20` with `tsic` *and* `tsicref` stops; `tsicps` is likewise exclusive

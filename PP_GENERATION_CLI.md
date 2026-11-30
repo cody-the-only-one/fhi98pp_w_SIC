@@ -152,6 +152,12 @@ printf ".t. .f. .f. .f. .f. .t.\navg\n" > fort.20  # spherical-average inversion
 * Use this mode when the downstream solver applies its own SIC per valence
   orbital: the self-repulsion then enters exactly once. An SIC-in-the-PP mode
   (`tsic` or `tsicref`) combined with downstream SIC double-counts it.
+* **`full_sic` pairing:** the grid-based DFT code's `full_sic` mode applies the
+  SIC operator itself, so it **must** be used with bare-PP (`tsicps`)
+  pseudopotentials. Never feed `full_sic` a `tsic`- or `tsicref`-generated PP —
+  the self-repulsion is then counted twice and orbitals are grossly over-bound
+  (demonstrated on C: 2s/2p at −24.7/−16.0 eV with a sicref PP + downstream SIC,
+  versus the correct AE-SIC −19.0/−10.7 eV).
 
 ## 4. Optional MCSCF benchmark (same fort.22)
 

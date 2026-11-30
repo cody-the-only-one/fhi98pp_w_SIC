@@ -74,14 +74,28 @@ exp[&minus;(r/r<sub>l</sub>)<sup>7</sup>]. Cutoff radii r<sub>l</sub> are found
 automatically by bisection unless explicit values (in Bohr) are given.</p>
 <p>The resulting transferable SIC pseudopotentials are written to the normal
 output (fort.40-44 &rarr; .cpi), so downstream DFT codes use them with zero extra cost.</p>
-<p><b>Two modes:</b> <i>additive</i> (default, BKP 2006) - the all-electron reference stays
+<p><b>Three modes:</b> <i>additive</i> (default, BKP 2006) - the all-electron reference stays
 standard DFT and the SIC term is added on top in the pseudoatom (fort.20 third logical
 <code>.t.</code>). <i>SIC reference state</i> (<code>tsicref</code>, fifth logical) - the
 all-electron atom itself is solved with Perdew&ndash;Zunger SIC and the PP is inverted against
 V<sub>AE</sub><sup>SIC</sup>&minus;V<sub>SIC,ref</sub>&middot;exp[&minus;(r/r<sub>cut,l</sub>)<sup>7</sup>],
 so the pseudoatom reproduces the <b>AE-SIC eigenvalues</b> directly; r<sub>cut,l</sub> is
 bisected to a 10<sup>&minus;2</sup> Ry match and an <code>auto</code> shift is ignored
-(V_shift = 0). The two modes are exclusive.</p>
+(V_shift = 0). <i>Bare-PP SIC</i> (<code>tsicps</code>, sixth logical) - the all-electron
+reference is again PZ-SIC, but the SIC is <b>not</b> baked into the PP: each occupied channel
+is inverted in the AE-SIC channel potential (per-orbital Janak potential, or the
+occupation-weighted spherical average with the <code>avg</code> keyword) and the
+self-repulsion term is added back after unscreening, leaving a plain norm-conserving PP
+(tail &minus;Z<sub>val</sub>/r, no cutoff envelope, V_shift fixed 0). fhipp verifies the
+construction with a self-consistent SIC pseudoatom of the bare PP, which reproduces the
+AE-SIC levels. The three modes are exclusive.</p>
+<p><b>Bare-PP SIC is the correct mode to use with the grid-based DFT code's
+<code>full_sic</code> mode.</b> <code>full_sic</code> applies the orbital-dependent
+self-repulsion itself, so the pseudopotential must contain <b>no</b> SIC &mdash; using an
+additive- or sicref-generated PP there counts the self-repulsion twice and grossly
+over-binds (e.g. C 2s/2p at &minus;24.7/&minus;16.0 eV instead of &minus;19.0/&minus;10.7 eV).
+The <i>additive</i> and <i>sicref</i> modes bake SIC into the PP and are meant for
+downstream codes that run plain (no-SIC) DFT.</p>
 """
 
 NOTES = {
