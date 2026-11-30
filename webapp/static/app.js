@@ -127,7 +127,11 @@ async function initForm() {
   document.querySelectorAll("input[name=sic_mode]").forEach(rb =>
     rb.addEventListener("change", () => {
       $("#f_sic").checked = true;  // picking a mode implies enabling SIC
+      const sicps = rb.value === "sicps";
       $("#sicref_hint").style.display = rb.value === "sicref" ? "" : "none";
+      $("#sicps_hint").style.display = sicps ? "" : "none";
+      $("#vshift_grid").style.display = sicps ? "none" : "";   // V_shift fixed 0 in bare-PP mode
+      $("#rcut_block").style.display = sicps ? "none" : "";    // no cutoff radii in bare-PP mode
     }));
   $("#f_sppdef").addEventListener("change", () => renderChannels());
   $("#f_lmax").addEventListener("change", () => renderChannels());
@@ -246,6 +250,7 @@ function collect() {
       mode: (document.querySelector("input[name=sic_mode]:checked") || { value: "additive" }).value,
       vshift: $("#f_vshiftmode").value === "auto" ? "auto" : String($("#f_vshift").value),
       rcuts,
+      psavg: !!$("#f_sicpsavg") && $("#f_sicpsavg").checked,
     } : { enabled: false },
     pslp: {
       enabled: $("#f_chk").checked,
@@ -310,7 +315,7 @@ function renderResults(res) {
   if (res.pslp) tabs.push(["check", "Transferability check"]);
   const pslpSic = res.pslp && res.pslp.log &&
     (res.pslp.log.info.modes || []).some(m => m.startsWith("self-interaction"));
-  if ((res.fhipp && (res.fhipp.log.sic || res.fhipp.log.sicref)) ||
+  if ((res.fhipp && (res.fhipp.log.sic || res.fhipp.log.sicref || res.fhipp.log.sicps)) ||
       (res.pslp && res.pslp.log && res.pslp.log.sic) || pslpSic)
     tabs.push(["sic", "SIC"]);
   tabs.push(["logs", "Logs & files"]);
@@ -694,6 +699,8 @@ function drawCheck(el, res) {
 }
 
 function drawSic(el, res) {
+  const sp = res.fhipp && res.fhipp.log && res.fhipp.log.sicps;
+  if (sp) { drawSicPs(el, res, sp); return; }
   const sr = res.fhipp && res.fhipp.log && res.fhipp.log.sicref;
   if (sr) { drawSicRef(el, res, sr); return; }
   const sic = (res.fhipp && res.fhipp.log.sic) || (res.pslp && res.pslp.log && res.pslp.log.sic);
@@ -836,6 +843,65 @@ function drawSicRef(el, res, sr) {
         { name: "AE-SIC atom", color: "#d1611d", levels: srVal.map(s => ({ label: s.state, eV: s.e_sic_eV })) },
         { name: "pseudoatom", color: "#0b6e99", levels: paVal },
       ], pairs });
+  }
+}
+
+function drawSicPs(el, res, sp) {
+  const fl = res.fhipp.log;
+  const inv = sp.inversion === "avg"
+    ? "v<sub>AE</sub> &minus; &langle;v<sub>H</sub>+v<sub>xc</sub>&rangle; (occupation-weighted spherical average)"
+    : "v<sub>AE</sub> &minus; (v<sub>H</sub>+v<sub>xc</sub>)[n<sub>i</sub>] (per-orbital Janak potential)";
+  let html = `<p class="muted"><b>Bare-PP SIC mode (tsicps):</b> the all-electron reference atom is
+    solved with Perdew&ndash;Zunger SIC and each channel is inverted in ${inv}. The self-repulsion
+    term is then <b>added back after unscreening</b>, so the ionic PP is a plain norm-conserving
+    pseudopotential with <b>no SIC anywhere in it</b>: tail &minus;Z<sub>val</sub>/r, no cutoff
+    envelope, V_shift&nbsp;=&nbsp;0. A self-consistent full-range SIC pseudoatom built from the bare
+    PP verifies the construction: its SIC eigenvalues reproduce the AE-SIC reference (small residuals
+    from pseudization / nonlinear core), while its plain (no-SIC) eigenvalues sit near the LDA values.
+    A downstream SIC calculation then applies the self-repulsion exactly once &mdash; no double counting.</p>`;
+  cards(el, [
+    ["AE-SIC total energy", fmt(fl.energies["total energy"], 6), "Ha"],
+    ["SIC energy correction", fmt(sp.e_sic_corr_Ha, 6), "Ha"],
+    ["inversion potential", sp.inversion, ""],
+    ["SIC pseudoatom iterations", sp.iterations, ""],
+  ]);
+  if (sp.rows && sp.rows.length) {
+    html += `<h4 style="margin:8px 0">Verification: SIC pseudoatom vs AE-SIC reference (bare PP)</h4>
+      <table class="mini"><tr><th>state</th><th>l</th><th>&epsilon;<sub>AE-SIC</sub> (eV)</th>
+      <th>&epsilon;<sub>ps,plain</sub> (eV)</th><th>&epsilon;<sub>ps,SIC</sub> (eV)</th><th>diff (eV)</th></tr>`;
+    for (const r of sp.rows)
+      html += `<tr><td>${r.state}</td><td>${r.l}</td><td>${fmt(r.e_ae_sic_eV, 6)}</td>
+        <td>${fmt(r.e_ps_plain_eV, 6)}</td><td>${fmt(r.e_ps_sic_eV, 6)}</td>
+        <td>${fmt(r.diff_eV, 4)}</td></tr>`;
+    html += `</table>`;
+  }
+  if (res.plots && res.plots.ionic_pp)
+    html += `<h4 style="margin:10px 0">Bare ionic pseudopotentials (SIC-free)</h4>
+      <div class="chartwrap" id="ch_sicpspp"></div>`;
+  if (sp.rows && sp.rows.length)
+    html += `<h4 style="margin:10px 0">Level diagram: AE-SIC reference vs pseudoatom (with / without SIC)</h4>
+      <div class="chartwrap" id="ch_sicpslv"></div>`;
+  el.insertAdjacentHTML("beforeend", html);
+  if (res.plots && res.plots.ionic_pp)
+    new FChart(document.getElementById("ch_sicpspp"), {
+      title: "Bare ionic pseudopotentials V_l^ps(r) — Hartree (no SIC in the PP; tail −Z_val/r)",
+      xlab: "r (Bohr)", ylab: "V (Ha)", xlog: true, ylog: false,
+      series: res.plots.ionic_pp.map((ch, i) => ({
+        name: `l=${ch.l}`, color: SERIES_COLORS[i % 5], pts: ch.r.map((r, j) => [r, ch.v[j]]) })) });
+  if (sp.rows && sp.rows.length) {
+    new FLevels(document.getElementById("ch_sicpslv"), {
+      title: "AE-SIC reference vs bare-PP pseudoatom eigenvalues — eV",
+      log: true,
+      columns: [
+        { name: "AE-SIC atom", color: "#d1611d",
+          levels: sp.rows.map(r => ({ label: r.state, eV: r.e_ae_sic_eV })) },
+        { name: "pseudoatom + SIC", color: "#0b6e99",
+          levels: sp.rows.map(r => ({ label: r.state, eV: r.e_ps_sic_eV })) },
+        { name: "pseudoatom plain", color: "#546e7a",
+          levels: sp.rows.map(r => ({ label: r.state, eV: r.e_ps_plain_eV })) },
+      ],
+      pairs: sp.rows.map((_, i) => [i, i]),
+    });
   }
 }
 

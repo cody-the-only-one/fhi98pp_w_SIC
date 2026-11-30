@@ -77,7 +77,7 @@ c-----------------------------------------------------------------------
       include 'parameter.h'
       include 'default.h'
 
-      logical tcore,tdopsp,tnrl,tsic,tmcscf,tsicref
+      logical tcore,tdopsp,tnrl,tsic,tmcscf,tsicref,tsicps,tsicae
       logical tinopt(ms)
       character*2 symz,symxc*40,srev*10,spptype*25
       character*1 sppopt(ms),spp,sn,sl,sm
@@ -94,10 +94,11 @@ c-----------------------------------------------------------------------
       real*8  e_sic(ms),vorb(mx,ms),vsic(mx,ms),rxx(mx)
       real*8  r(mx),vi(mx),vae(mx),rctopt(ms),ectopt(ms)
       real*8  dc(mx),dcp(mx),dcpp(mx),rho(mx),rhop(mx),rhopp(mx)
-      integer ivshift_auto
+      integer ivshift_auto,sicps_avg
       real*8  vshift_in,rcut_sic(5)
       character*256 line20,line20_2
-      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref
+      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref,
+     1            tsicps,sicps_avg
 c
 c &&&&&&&&&&&&& REVISION &&&&&&&&&&&&&
       parameter(srev='rev 1998')
@@ -146,10 +147,16 @@ c              t  Troullier-Martins type
 c
 c sample input fort.20
 c > .t. .f.         : tdopsp tnrl
-c   optional 3rd/4th/5th tokens on line 1: tsic (additive SIC), tmcscf,
+c   optional 3rd/4th/5th/6th tokens on line 1: tsic (additive SIC), tmcscf,
 c   tsicref (SIC as all-electron reference state; line 2: vshift [rc_l..],
 c   rc_l = SIC-term cutoff radius per channel in Bohr, 0 = automatic
-c   bisection down to the PP core radius)
+c   bisection down to the PP core radius), or
+c   tsicps (SIC reference atom AND SIC pseudoatom; the ionic PP is kept
+c   bare: inverted against the SIC channel potential with the self-repulsion
+c   added back after unscreening. V_shift fixed 0; optional line 2 keyword
+c   'avg' = spherical-average inversion potential. Matching is verified with
+c   a self-consistent SIC pseudoatom. tsic/tsicref/tsicps are mutually
+c   exclusive)
 c
 c sample input fort.22 for silicon (LDA, linearized CV XC)
 c > 14.0 3 2 8 0.0  : z nc nv iexc rnlc
@@ -169,6 +176,8 @@ c defaults
       tsic  =.false.
       tmcscf=.false.
       tsicref=.false.
+      tsicps=.false.
+      sicps_avg=0
       tcore =.true.
       ivshift_auto=1
       vshift_in=0.d0
@@ -181,6 +190,10 @@ c defaults
 
 c input 
       read(20,'(a)',end=10,err=10) line20
+      read(line20,*,end=57,err=57)
+     1  tdopsp,tnrl,tsic,tmcscf,tsicref,tsicps
+      goto 9
+   57 tsicps=.false.
       read(line20,*,end=6,err=6) tdopsp,tnrl,tsic,tmcscf,tsicref
       goto 9
     6 tsicref=.false.
@@ -194,6 +207,8 @@ c input
     9 continue
       if(tsic .and. tsicref) 
      1  stop 'fhipp - stop: tsic and tsicref are exclusive'
+      if(tsicps .and. (tsic .or. tsicref))
+     1  stop 'fhipp - stop: tsicps is exclusive with tsic and tsicref'
       if(tsic .or. tsicref) then
         read(20,'(a)',end=95,err=95) line20_2
         if(index(line20_2,'auto') .gt. 0 .or.
@@ -215,6 +230,20 @@ c       sicref mode: keep the vacuum energy zero (V_shift = 0)
         write(ie,*) '& fhipp - warning: tsicref ignores auto',
      &  ' shift, using V_shift = 0'
       endif
+c     tsicps: SIC reference atom + SIC pseudoatom, bare (SIC-free) PP.
+c     V_shift is fixed 0 (vacuum energy zero). Line 2 is optional and may
+c     contain the keyword 'avg' to invert against the occupation-weighted
+c     spherical average of the per-orbital self-repulsion potential instead
+c     of the per-orbital (Janak) potential itself.
+      if(tsicps) then
+        ivshift_auto=0
+        vshift_in=0.d0
+        read(20,'(a)',end=96,err=96) line20_2
+        if(index(line20_2,'avg').gt.0.or.index(line20_2,'AVG').gt.0)
+     1    sicps_avg=1
+   96 continue
+      endif
+      tsicae=tsicref.or.tsicps
 
    10 sf=0.d0
       call read_xc_header(22,z,nc,nv,iexc,rnlc,ierr_xc)
@@ -286,11 +315,15 @@ c all-electron calculation
 c   standard mode:      tsic=.false., SIC applied additively in ncpp (BKP)
 c   tsicref mode:       AE atom solved self-consistently with Perdew-Zunger
 c                       SIC -> SIC orbitals/eigenvalues are the PP reference
+c   tsicps  mode:       same AE-SIC reference atom; PP inverted against the
+c                       SIC channel potentials but kept bare (self-repulsion
+c                       added back after unscreening). Matching is checked
+c                       with a self-consistent SIC pseudoatom in ncpp.
       it=itmx
       call sratom(
      1    it,irl,igr,iexc,tcore,z,nc,nv,n,l,f,e,ninu,de
      1,   mmax,r,rpk,vi,rho,rhop,rhopp,dc,dcp,dcpp,uu
-     1,   tsicref,e_sic,vorb)
+     1,   tsicae,e_sic,vorb)
 
       if(it.gt.itmx) 
      1   write(ie,*) '& fhipp - warning: potential not converged'
@@ -317,7 +350,7 @@ c core
         ekin_core=0.d0
         do i=1,nc
           ekin_core=ekin_core+f(i)*e(i)
-          if(tsicref) then 
+          if(tsicae) then 
             ekin_core=ekin_core
      1        +f(i)*gltfmv(mmax,al,r,uu(1,i),vorb(1,i),uu(1,i))
             esic_core=esic_core+f(i)*e_sic(i)
@@ -330,7 +363,7 @@ c valence
       esic=0.d0
       do i=nc+1,nc+nv
         ekin=ekin+f(i)*e(i)
-        if(tsicref) then 
+        if(tsicae) then 
           ekin=ekin+f(i)*gltfmv(mmax,al,r,uu(1,i),vorb(1,i),uu(1,i))
           esic=esic+f(i)*e_sic(i)
         endif
@@ -357,7 +390,16 @@ c output for all-electron calculation
      1    'exchange-correlation model', iexc,symxc 
       endif
 
-      if(tsicref) write(iu,'(a30)')'SIC ref state (AE-SIC atom)'
+      if(tsicae) write(iu,'(a30)')'SIC ref state (AE-SIC atom)'
+      if(tsicps) then
+        if(sicps_avg.eq.0) then
+          write(iu,'(a30,a)') 'SIC ps inversion potential:',
+     1      ' per-orbital v_AE-(v_H+v_xc)[n_i]'
+        else
+          write(iu,'(a30,a)') 'SIC ps inversion potential:',
+     1      ' v_AE - occupation-weighted <v_H+v_xc>'
+        endif
+      endif
       if(tsic) write(iu,'(a30)')'self-interaction correction (additive)'
       if(tnrl) then
          write(iu,'(a30)')    'non-relativistic mode'
@@ -375,7 +417,7 @@ c output for all-electron calculation
         write(iu,630) i,n(i),l(i),f(i),e(i)*ry2
       enddo
 
-      if(tsicref) then
+      if(tsicae) then
         write(iu,'(/a)')
      &  '    === SIC all-electron reference atom (PZ-SIC) ==='
         write(iu,'(/a,a)')

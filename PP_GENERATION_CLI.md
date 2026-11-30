@@ -55,9 +55,9 @@ Ready-made inputs: `bin/Elements/TM/*.ini` (TM) and `bin/Elements/Ham/*.ini`.
 
 ## 3. `fort.20` — run options
 
-Line 1: `tdopsp  tnrl  [tsic]  [tmcscf]`
+Line 1: `tdopsp  tnrl  [tsic]  [tmcscf]  [tsicref]  [tsicps]`
 `tdopsp=.t.` generate PPs (`.f.` = all-electron atom only); `tnrl=.t.`
-non-relativistic; `tsic` / `tmcscf` optional extras.
+non-relativistic; `tsic` / `tmcscf` / `tsicref` / `tsicps` optional extras.
 
 **Troullier–Martins, no SIC:**
 
@@ -128,6 +128,31 @@ printf ".t. .f. .f. .f. .t.\n3.2\n"          > fort.20  # uniform +3.2 eV shift 
 * The `=== pseudo atom ===` table then reproduces the SIC eigenvalues
   (all-electron column = SIC reference), norm/slope tests = 1.000.
 
+**SIC reference atom AND SIC pseudoatom, bare PP (`tsicps`):** put `tsicps` as
+the 6th token on line 1 (after `tsicref`). The AE atom is again solved with
+PZ-SIC, but the PP is kept **bare** — no SIC anywhere inside it:
+
+```bash
+printf ".t. .f. .f. .f. .f. .t.\n"     > fort.20  # per-orbital (Janak) inversion potential
+printf ".t. .f. .f. .f. .f. .t.\navg\n" > fort.20  # spherical-average inversion potential
+```
+
+* Each occupied channel is inverted in `v_AE − (v_H+v_xc)[n_ref]` (per-orbital)
+  or `v_AE − Σ_i f_i (v_H+v_xc)[n_i] / Σ_i f_i` (`avg` keyword on line 2), with
+  **no cutoff envelope**; after unscreening the same self-repulsion term is
+  **added back**, so the ionic PP is a plain norm-conserving PP: tail
+  `−Z_val/r`, no SIC operator, `V_shift` fixed 0 (line 2 carries only the
+  optional `avg` keyword).
+* `tsicps` is **exclusive** with `tsic` and `tsicref` (fhipp stops if combined).
+* `fort.23` gains `=== SIC pseudoatom vs AE-SIC reference (bare PP) ===`: per
+  occupied state `eps_AE-SIC`, `eps_ps-plain` (self-consistent pseudoatom
+  without SIC), `eps_ps-SIC` (full-range per-orbital SIC pseudoatom) and
+  `diff` (eV). The plain column reproduces `pslp.x` exactly; the SIC column
+  reproduces the AE-SIC levels to ≈0.1 eV (per-orbital) or ≈0.4 eV (`avg`).
+* Use this mode when the downstream solver applies its own SIC per valence
+  orbital: the self-repulsion then enters exactly once. An SIC-in-the-PP mode
+  (`tsic` or `tsicref`) combined with downstream SIC double-counts it.
+
 ## 4. Optional MCSCF benchmark (same fort.22)
 
 ```bash
@@ -186,6 +211,8 @@ channel, log derivatives AE vs semilocal vs KB, `ck` cutoff energies.
 | C, pslp TSIC on standard .cpi | sic energy correction | E_sic = −5.36067 Ha, ε = −19.256/−10.207 eV |
 | C, `tsicref` (TM, V_shift 0) | fort.23 AE-SIC atom | ε_SIC ≈ −18.98 (2s) / −10.66 (2p) eV, E_corr ≈ −0.466 Ha; rcut ≈ 3.88/4.42 Bohr |
 | Si, `tsicref` (V_shift 3.2 eV) | fort.23 inversion block | rcut ≈ 4.75/5.92 Bohr; pseudoatom matches ε_SIC + shift, no ghosts |
+| C, `tsicps` (TM) | fort.23 SIC pseudoatom block | ps-SIC ε ≈ −18.90/−10.68 vs AE-SIC −18.98/−10.66 eV (Δ ≈ 0.08/0.02); ps-plain ≈ −13.34/−5.52 (= pslp.x); no ghosts |
+| Si, `tsicps` (TM) | fort.23 SIC pseudoatom block | ps-SIC ε ≈ −14.84/−7.28 vs AE-SIC −14.87/−7.29 eV (Δ ≈ 0.04/0.02); no ghosts |
 
 ## 8. Failure handling for scripts
 
@@ -207,15 +234,18 @@ python3 ppgen.py C                      # TM + LDA-PZ (iexc 3), scalar-relativis
 python3 ppgen.py C --sic                # also SIC pass; V_shift = 0 (non-periodic default)
 python3 ppgen.py C --sicref             # also SIC-reference pass (AE-SIC inversion)
 python3 ppgen.py C --sicref --sicrc 4.5 5.0   # explicit SIC-term cutoff radii
+python3 ppgen.py C --sicps              # bare-PP SIC (SIC ref atom + SIC pseudoatom)
+python3 ppgen.py C --sicpsavg           # bare-PP SIC, spherical-average inversion potential
 python3 ppgen.py Si --sic --vshift 3.2  # periodic-solid shift
 python3 ppgen.py C --xc GGA_X_PBE+GGA_C_PBE --rc 1.5   # any xc token, fixed radii
 python3 ppgen.py C --compare input_files/c_pp.dat      # verify vs a reference file
 ```
 
 Uses `bin/Elements` presets (TM preferred), writes `fort.22/fort.20` in
-`./ppgen_<sym>/{std,sic,sicref}/`, runs fhipp.x, assembles `.cpi`, runs the
+`./ppgen_<sym>/{std,sic,sicref,sicps,sicpsavg}/`, runs fhipp.x, assembles `.cpi`, runs the
 pslp.x ghost check, and additionally writes **dft_code_book-format** potential
-files `<sym>_pp.dat` / `sic_<sym>_pp.dat` / `sicref_<sym>_pp.dat` (units **eV and Angstrom**, 1000 points,
+files `<sym>_pp.dat` / `sic_<sym>_pp.dat` / `sicref_<sym>_pp.dat` /
+`sicps_<sym>_pp.dat` / `sicpsavg_<sym>_pp.dat` (units **eV and Angstrom**, 1000 points,
 0.01 Å step; blocks: header, core-radius row, V_l(r) for l=0..MaxL, u_l(r)).
 This reproduces the reference `dft_code_simple_gs_solver/input_files/*_pp.dat`
 (TM, LDA-PZ, scalar-relativistic, default radii) to ≤0.06 eV max deviation

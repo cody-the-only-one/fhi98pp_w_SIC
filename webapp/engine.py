@@ -172,6 +172,12 @@ def build_fort20(cfg: dict) -> str:
     if sic.get("enabled"):
         vshift = str(sic.get("vshift", "auto")).strip()
         rcuts = [str(x) for x in (sic.get("rcuts") or []) if str(x).strip() != ""]
+        if sic.get("mode") == "sicps":
+            # tsicps is the 6th token; exclusive with tsic/tsicref. V_shift is
+            # fixed 0; optional line 2 keyword 'avg' selects the
+            # spherical-average inversion potential.
+            line1 += " .f. .f. .f. .t."
+            return line1 + "\n" + ("avg\n" if sic.get("psavg") else "\n")
         if sic.get("mode") == "sicref":
             # tsicref is the 5th token and exclusive with tsic; earlier tokens must be explicit
             line1 += " .f. .f. .t."
@@ -342,6 +348,31 @@ def parse_sicref_block(text: str) -> dict | None:
     return d
 
 
+SICPS_ROW_RE = re.compile(
+    r"^\s*(\d[a-z])\s+(\d)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s*$")
+
+
+def parse_sicps_block(text: str) -> dict | None:
+    """Bare-PP SIC mode (tsicps): SIC reference atom AND SIC pseudoatom; the
+    ionic PP carries no SIC. Returns None unless the verification block exists."""
+    if "SIC pseudoatom vs AE-SIC reference" not in text:
+        return None
+    seg = text.split("=== SIC pseudoatom vs AE-SIC reference", 1)[1]
+    seg = seg.split("SIC pseudoatom:", 1)[0]
+    rows = []
+    for line in seg.splitlines():
+        m = SICPS_ROW_RE.match(line)
+        if m:
+            rows.append({"state": m.group(1), "l": int(m.group(2)),
+                         "e_ae_sic_eV": _f(m.group(3)), "e_ps_plain_eV": _f(m.group(4)),
+                         "e_ps_sic_eV": _f(m.group(5)), "diff_eV": _f(m.group(6))})
+    d = {"rows": rows,
+         "iterations": grab(text, "SIC pseudoatom iterations"),
+         "inversion": "avg" if "occupation-weighted" in text else "per-orbital",
+         "e_sic_corr_Ha": grab(text, "SIC energy correction")}
+    return d
+
+
 def parse_fhipp_log(text: str) -> dict:
     d = parse_common_log(text)
     d["pp_mode"] = None
@@ -369,6 +400,7 @@ def parse_fhipp_log(text: str) -> dict:
             })
     d["sic"] = parse_sic_block(text)
     d["sicref"] = parse_sicref_block(text)
+    d["sicps"] = parse_sicps_block(text)
     return d
 
 

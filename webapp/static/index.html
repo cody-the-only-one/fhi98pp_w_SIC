@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FHI98PP Pseudopotential Workshop — LibXC + SIC</title>
 <link rel="stylesheet" href="/static/style.css">
-<script src="/static/charts.js?v=20261129"></script>
+<script src="/static/charts.js?v=20261129b"></script>
 </head>
 <body>
 <header>
@@ -113,16 +113,29 @@
       <b>additive</b> (BKP 2006: standard DFT atom reference + SIC pseudoatom)</label>
     <label style="margin:0"><input type="radio" name="sic_mode" value="sicref">
       <b>SIC reference state</b> (AE atom solved with PZ-SIC; PP inverted against it)</label>
+    <label style="margin:0 0 0 12px"><input type="radio" name="sic_mode" value="sicps">
+      <b>bare-PP SIC</b> (SIC ref atom + SIC pseudoatom; the PP itself stays SIC-free)</label>
   </div>
   <p class="muted" id="sicref_hint" style="display:none;margin:0 0 8px">In reference-state mode the
     all-electron reference itself is SIC-corrected; the SIC term is subtracted from the AE potential
     and smoothly cut off at r<sub>cut,&#8203;l</sub> (automatic bisection to a 10<sup>&minus;2</sup> Ry
     eigenvalue match). <code>auto</code> shift is ignored — V_shift = 0 keeps the vacuum energy zero.</p>
-  <div class="grid2">
+  <div id="sicps_hint" style="display:none;margin:0 0 8px">
+    <p class="muted" style="margin:0 0 6px">In bare-PP mode each channel is inverted in the AE-SIC
+    channel potential, but the self-repulsion term is <b>added back</b> after unscreening: the ionic PP
+    is a plain norm-conserving pseudopotential (tail &minus;Z<sub>val</sub>/r, no SIC operator, no
+    cutoff, V_shift fixed 0). A self-consistent SIC pseudoatom verifies that the bare PP reproduces the
+    AE-SIC levels, so a downstream SIC calculation applies the self-repulsion exactly once.</p>
+    <label class="rowline" style="margin:0"><input type="checkbox" id="f_sicpsavg">
+      invert against the occupation-weighted <b>spherical-average</b> SIC potential
+      (default: per-orbital Janak potential)</label>
+  </div>
+  <div class="grid2" id="vshift_grid">
     <div><label>V_shift</label>
       <select id="f_vshiftmode"><option value="auto">auto</option><option value="num">number (eV)</option></select></div>
     <div><label>shift value (eV)</label><input type="number" id="f_vshift" step="0.01" value="3.2" disabled></div>
   </div>
+  <div id="rcut_block">
   <label>Optional fixed cutoff radii r<sub>l</sub> (Bohr) for s / p / d / f
     <span class="muted">— empty = automatic bisection</span></label>
   <div class="grid4">
@@ -130,6 +143,7 @@
     <div><input type="number" id="f_rcut1" step="0.01" min="0" placeholder="p"></div>
     <div><input type="number" id="f_rcut2" step="0.01" min="0" placeholder="d"></div>
     <div><input type="number" id="f_rcut3" step="0.01" min="0" placeholder="f"></div>
+  </div>
   </div>
   <div class="why"><details><summary>&#9432; How the SIC works here</summary>
     <div id="sic_notes">loading…</div></details></div>
@@ -313,6 +327,6 @@ settings in a total-energy code.</p>
 </section>
 
 </main>
-<script src="/static/app.js?v=20261129"></script>
+<script src="/static/app.js?v=20261129b"></script>
 </body>
 </html>

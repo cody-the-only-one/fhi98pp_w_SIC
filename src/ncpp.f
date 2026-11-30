@@ -35,6 +35,13 @@ c tsicref ....... via common/sicopt: SIC as all-electron reference state.
 c                 The AE atom (sratom) was solved with Perdew-Zunger SIC;
 c                 inversion uses the SIC channel potential
 c                 v - v_sic,ref(r)*exp(-(r/rcut_sic)^7) per occupied channel
+c tsicps ........ via common/sicopt: SIC reference atom AND SIC pseudoatom.
+c                 Inversion uses the SIC channel potential without cutoff
+c                 (per-orbital, or occupation-weighted spherical average if
+c                 sicps_avg/=0); the self-repulsion term is added back to the
+c                 ionic PP after unscreening so the PP itself is bare. A
+c                 self-consistent SIC pseudoatom then verifies that the SIC
+c                 levels of the pseudoatom reproduce the AE-SIC reference.
 c vorb() ........ orbitwise sic self-repulsion potentials v_H[n_i]+v_xc[n_i]
 c
 c output
@@ -73,9 +80,10 @@ c     pure AE-SIC eigenvalue with the cutoff SIC channel potential
 
       character spp*20,symz*2,symxc*40
       integer   iu,i,iexc,j,l,l1,lmax,mch,mchf,mmax,mode,nin,ninmx,nrc
+      integer   it
       integer   irl,iequidensity,io,ist
       integer   np(ms),i_pp_type(ms),ninu(ms),modmap(7)
-      real*8    al,als,amesh,ekin,ex,ec,eeel,eeig,eexc,etest,gam,gpr
+      real*8    al,als,amesh,de,ekin,ex,ec,eeel,eeig,eexc,etest,gam,gpr
       real*8    umch,uld,etot,evps,zin,zc,zv,cval,tc,t1,t2,fmom,dmelm
       real*8    rnlc,wm,upmch,uldf,sgrad,pi4,rcut_global
       real*8    f(ms),e(ms),rc(ms)
@@ -90,21 +98,30 @@ c     pure AE-SIC eigenvalue with the cutoff SIC channel potential
       integer   nval,ncore,nae(ms),lae(ms)
       real*8    eae(ms),fae(ms)
 
-      logical   tsic,tsicref,tdo(10)
+      logical   tsic,tsicref,tsicps,tdo(10)
       integer   icut(10)
       real*8    rshift,rcut,e_sic,epot_sic,epot_sic_ref,emax,fwidth
       real*8    vesi(mx),vxc_spin(mx,2),dorb(mx,2),dnil(mx,2)
       real*8    esic(5),vorb(mx,5),vsic(mx,5),wsic(mx,5),fcut(mx)
       real*8    dc_mod(mx),dcp_mod(mx),dcpp_mod(mx)
-      integer   ivshift_auto
+      integer   ivshift_auto,sicps_avg
       real*8    vshift_in,rcut_sic(5)
-      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref
+      common/sicopt/vshift_in,rcut_sic,ivshift_auto,tsicref,
+     1            tsicps,sicps_avg
+c     sicps: bare-PP SIC-reference mode
+      integer   sicps_has(5),norb2,mup
+      integer   nps(ms),lps(ms),icnt(5),npref(ms)
+      real*8    sicps_corr(mx,ms),vsph(mx),wt
+      real*8    f2(ms),epl(ms),esi(ms),eae_sic_p(ms)
+      real*8    vip(mx),rho_t(mx),rhop_t(mx),rhopp_t(mx),dcz(mx)
+      real*8    uu_t(mx,ms),vsic_t(mx,ms),esic_t(ms)
+      character*1 psn,psl,psm
 
 csic exchange-correlation energy pp
       real*8    des
       common/xcpp/des(mx)
 
-      external  fmom,dmelm,spp
+      external  fmom,dmelm,spp,psatom,psatom_sic,labels
       data (modmap(i),i=1,7)/2,2,4,4,5,7,7/
 
       al=0.1d0*log(r(11)/r(1))
@@ -182,6 +199,32 @@ c pure SIC reference (fhipp already forces V_shift = 0 in that case)
           sic_rc(l1)=0.d0
           sic_ep(l1)=0.d0
         enddo
+      endif
+
+c sicps: initialize channel flags; for sicps_avg/=0 precompute the
+c occupation-weighted spherical average of the occupied-valence-state
+c self-repulsion potentials <v_H+v_xc> = sum_i f_i v_i / sum_i f_i
+      do l1=1,5
+        sicps_has(l1)=0
+      enddo
+      do i=1,mmax
+        vsph(i)=0.d0
+      enddo
+      if(tsicps .and. sicps_avg .ne. 0) then
+        wt=0.d0
+        do i=1,nval
+          if(fae(i) .gt. 0.d0) then
+            wt=wt+fae(i)
+            do j=1,mmax
+              vsph(j)=vsph(j)+fae(i)*vorb(j,i+ncore)
+            enddo
+          endif
+        enddo
+        if(wt .gt. 0.d0) then
+          do j=1,mmax
+            vsph(j)=vsph(j)/wt
+          enddo
+        endif
       endif
 c
       do l1=1,lmax+1
@@ -276,6 +319,35 @@ c           final channel potential at the selected cutoff radius
                 fcut(i)=exp(-xval**7)
               endif
               vch(i)=v(i)-vorb(i,ist)*fcut(i)
+            enddo
+          endif
+        endif
+
+c sicps: SIC-at-both-ends construction with a bare ionic pseudopotential.
+c     Invert in the AE-SIC channel potential without any cutoff/shift:
+c       per-orbital:  v_l(r) = v_AE(r) - (v_H+v_xc)[n_ref](r)      (default)
+c       avg          :  v_l(r) = v_AE(r) - <v_H+v_xc>_avg(r)        (sicps_avg)
+c     so dftseq reproduces the AE-SIC reference orbital/eigenvalue and the
+c     TM/Hamann pseudopotential is node-conserving w.r.t. the SIC orbital.
+c     After unscreening, the same self-repulsion term is added back (see
+c     below) so the ionic PP contains no SIC at all: the per-orbital SIC
+c     operator acts only at the pseudoatom level (here) and, in use, at the
+c     level of the downstream SIC calculation. No double counting.
+        if(tsicps .and. f(l1) .gt. 0.d0) then
+          ist=0
+          do i=1,nval
+            if(lae(i) .eq. l) ist=i
+          enddo
+          if(ist .gt. 0) then
+            ist=ist+ncore
+            sicps_has(l1)=1
+            do i=1,mmax
+              if(sicps_avg .eq. 0) then
+                sicps_corr(i,l1)=vorb(i,ist)
+              else
+                sicps_corr(i,l1)=vsph(i)
+              endif
+              vch(i)=v(i)-sicps_corr(i,l1)
             enddo
           endif
         endif
@@ -481,6 +553,18 @@ c enforce coulomb like tail beyond rcut_global
   110     continue  
         enddo
 
+c sicps: add the self-repulsion term back -> bare ionic PP (tail restored
+c to plain -Z_val/r, no SIC anywhere in the pseudopotential)
+      if(tsicps) then
+        do l1=1,lmax+1
+          if(sicps_has(l1) .eq. 1) then
+            do i=1,mmax
+              vps(i,l1)=vps(i,l1)+sicps_corr(i,l1)
+            enddo
+          endif
+        enddo
+      endif
+
       else
         do i=1,mmax
           dc_mod(i)=0.d0
@@ -507,6 +591,77 @@ c apply self-interaction correction (PRB 73, 195205) to ionic pseudopotentials
         call ncpp_sic(iu,1,iexc,mmax,r,zc,zv,lmax,vps,
      1    dc_mod,dcp_mod,dcpp_mod,rnlc,nval,lae,fae,eae,
      1    ivshift_auto,vshift_in,rcut_sic,ups)
+      endif
+
+c sicps: verification -- self-consistent SIC pseudoatom (full-range
+c per-orbital -(v_H+v_xc)[rho_i] operator, V_shift = 0) evaluated with the
+c bare ionic pseudopotentials, compared against the AE-SIC reference
+c eigenvalues. The plain (non-SIC) pseudoatom is also shown: its levels sit
+c near the LDA values while the SIC pseudoatom should reproduce the AE-SIC
+c levels to within pseudization / nonlinear-core effects.
+      if(tsicps) then
+c       state list with hydrogenic effective n = l + (occurrence index),
+c       the pslp.x / ncpp_sic convention: dftseq matches the number of
+c       radial nodes n-l-1, so each channel takes its lowest bound state
+c       (pseudo states carry the PP nodes inside the matching radius)
+        norb2=0
+        do l1=1,5
+          icnt(l1)=0
+        enddo
+        do l1=1,lmax+1
+          if(f(l1) .gt. 0.d0 .and. sicps_has(l1) .eq. 1) then
+            norb2=norb2+1
+            icnt(l1)=icnt(l1)+1
+            nps(norb2)=icnt(l1)+l1-1
+            lps(norb2)=l1-1
+            npref(norb2)=np(l1)
+            f2(norb2)=f(l1)
+            epl(norb2)=e(l1)
+            esi(norb2)=e(l1)
+            eae_sic_p(norb2)=e(l1)
+          endif
+        enddo
+        if(norb2 .gt. 0) then
+          do i=1,mmax
+            vip(i)=-max(1.d0,sqrt(cval))/r(i)
+            dcz(i)=0.d0
+          enddo
+c         robust hydrogen-like initial eigenvalues (as in pslp.x); the
+c         AE-SIC targets are kept separately in eae_sic_p() for comparison
+          do i=1,norb2
+            epl(i)=-0.5d0*max(1.d0,sqrt(cval))
+            esi(i)=-0.5d0*max(1.d0,sqrt(cval))
+          enddo
+          it=itmx
+          call psatom(it,1,iexc,0.d0,0,norb2,nps,lps,f2,epl,mup,de,
+     1      mmax,r,vip,vps,rho_t,rhop_t,rhopp_t,dcz,dcz,dcz,uu_t)
+          do i=1,mmax
+            vip(i)=-max(1.d0,sqrt(cval))/r(i)
+          enddo
+          do i=1,norb2
+            esi(i)=-0.5d0*max(1.d0,sqrt(cval))
+          enddo
+          it=itmx
+          call psatom_sic(it,1,iexc,0.d0,0,norb2,nps,lps,f2,esi,mup,de,
+     1      mmax,r,vip,vps,rho_t,rhop_t,rhopp_t,dcz,dcz,dcz,uu_t,
+     1      vsic_t,esic_t)
+          write(iu,'(/a)')
+     &    '    === SIC pseudoatom vs AE-SIC reference (bare PP) ==='
+          write(iu,'(/a,a)')
+     &    '  state   l    eps_AE-SIC(eV)  eps_ps-plain(eV)',
+     &    '  eps_ps-SIC(eV)   diff(eV)'
+          do i=1,norb2
+            call labels(npref(i),lps(i),1,psn,psl,psm)
+            write(iu,'(3x,a2,4x,i2,3(3x,f13.4),3x,f10.4)')
+     &      psn//psl,lps(i),eae_sic_p(i)*ry2,epl(i)*ry2,esi(i)*ry2,
+     &      (esi(i)-eae_sic_p(i))*ry2
+          enddo
+          write(iu,*)
+          write(iu,'(a30,i8,2x,a12,1pe9.1)')
+     &      'SIC pseudoatom iterations',it,'convergence',de
+          write(iu,'(a30,a)') 'SIC pseudoatom: full-range',
+     &      ' per-orbital SIC, V_shift = 0'
+        endif
       endif
 
 c external potential energy (i.e. unscreened pseudopotentials)
